@@ -190,6 +190,11 @@ main:has(.coachStudio){width:min(1000px,94%)}
 .coachAngles{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 8px}
 .coachAngle{font-size:13px;padding:6px 12px;border:1px solid #dce2d8;border-radius:6px;background:#f6f7f3}
 .coachAngle[aria-pressed=true]{background:#e4ede2;border-color:#7c9c83;color:#194f40}
+.coachAngle:disabled,.coachAngle[data-used=true]{opacity:1;background:#f0f1ed;border-color:#e2e5df;color:#8b958d;cursor:default}
+.coachAngle .usedLabel{font-size:10px;margin-left:5px;color:#8b958d}
+.coachPaper .coachInlinePrompt{margin:0;padding:18px 2px 0;color:#849186;font:italic clamp(23px,3vw,32px)/1.65 Georgia,serif;overflow-wrap:anywhere;user-select:none}
+.coachPaper .coachInlinePrompt+ .coachMarked,.coachPaper .coachInlinePrompt~textarea{padding-top:9px}
+@media(max-width:600px){.coachPaper .coachInlinePrompt{font-size:24px}}
 .coachAngleQuestion{font-size:14px;color:#53705e;min-height:20px;margin:6px 0 12px}
 .coachCustomAngle{display:flex;gap:8px;margin:0 0 8px}.coachCustomAngle input{margin:0;font-size:13px;padding:6px 9px;border-radius:6px;max-width:260px}.coachCustomAngle button{font-size:12px;padding:6px 9px;border-radius:6px}
 .coachPaper{border-top:1px solid #e2e7de;border-bottom:1px solid #e2e7de;margin:18px 0 12px}
@@ -1147,23 +1152,30 @@ function guidedHint(p,index,state){
  }
  return [kind==='叙事'?'What happens in this part of the story?':'What should the reader understand?',p.ids.map(id=>a.labels[id]?.[1]||'').filter(Boolean).join('；')]
 }
+function guidedAngleKey(v){return String(v||'').trim().toLowerCase()}
+function guidedUsedAngles(state,index){return new Set(state.steps.slice(0,index).map(p=>guidedAngleKey(p.angle)).filter(Boolean))}
+function guidedVisibleAngles(p,index,state){
+ const choices=guidedAngles(p,index,state),seen=new Set(choices.map(v=>guidedAngleKey(v[0])));
+ for(const prev of state.steps.slice(0,index)){const key=guidedAngleKey(prev.angle);if(key&&!seen.has(key)){choices.push([prev.angle,'自定义角度','Why does this angle matter?','idea']);seen.add(key)}}
+ return choices
+}
 function guidedAngleHTML(p,index,state){
- const choices=guidedAngles(p,index,state),selected=choices.find(v=>v[0]===p.angle);
+ const choices=guidedVisibleAngles(p,index,state),selected=choices.find(v=>v[0]===p.angle),used=guidedUsedAngles(state,index);
  const last=index===state.steps.length-1;
  if(/观点|议论/.test(skill()[0])&&last&&getPlan().end){
   const previous=[...new Set(state.steps.slice(0,index).map(v=>v.angle).filter(Boolean))];
-  return '<small>回顾自己的写作方向</small><div class="coachAngles">'+previous.map(v=>'<span class="coachAngle">'+esc(v)+'</span>').join('')+'</div>'
+  return '<small>回顾自己的写作方向</small><div class="coachAngles">'+previous.map(v=>'<span class="coachAngle" data-used="true">'+esc(v)+'</span>').join('')+'</div>'
  }
- return '<small>Thinking directions · 可选思考方向</small><div class="coachAngles">'+choices.map((v,i)=>'<button type="button" class="coachAngle" aria-pressed="'+(p.angle===v[0])+'" onclick="guidedSelectAngle('+i+')">'+esc(v[0])+' · '+esc(v[1])+'</button>').join('')+'</div><p class="coachAngleQuestion">'+(selected?esc(selected[2]):'先想一想，再选择一个角度，或者使用自己的想法。')+'</p><details><summary style="font-size:12px;color:#718278">＋ 自定义角度</summary><div class="coachCustomAngle"><input id="guidedCustom" maxlength="48" placeholder="Your own angle…" aria-label="自定义写作方向"><button type="button" onclick="guidedAddAngle()">添加</button></div></details>'
+ return '<small>Thinking directions · 可选思考方向</small><div class="coachAngles">'+choices.map((v,i)=>{const locked=used.has(guidedAngleKey(v[0]));return '<button type="button" class="coachAngle" aria-pressed="'+(!locked&&p.angle===v[0])+'" '+(locked?'disabled data-used="true"':'onclick="guidedSelectAngle('+i+')"')+'>'+esc(v[0])+' · '+esc(v[1])+(locked?'<span class="usedLabel">✓ 已使用</span>':'')+'</button>'}).join('')+'</div><p class="coachAngleQuestion">'+(selected?esc(selected[2]):'先想一想，再选择一个角度，或者使用自己的想法。')+'</p><details><summary style="font-size:12px;color:#718278">＋ 自定义角度</summary><div class="coachCustomAngle"><input id="guidedCustom" maxlength="48" placeholder="Your own angle…" aria-label="自定义写作方向"><button type="button" onclick="guidedAddAngle()">添加</button></div></details>'
 }
 function guidedSelectAngle(i){
- const state=guidedState(),p=state.steps[state.index],angle=guidedAngles(p,state.index,state)[i];
- if(!angle)return;p.angle=p.angle===angle[0]?null:angle[0];save();$('#guidedAngles').innerHTML=guidedAngleHTML(p,state.index,state)
+ const state=guidedState(),p=state.steps[state.index],angle=guidedVisibleAngles(p,state.index,state)[i];
+ if(!angle||guidedUsedAngles(state,state.index).has(guidedAngleKey(angle[0])))return;p.angle=p.angle===angle[0]?null:angle[0];save();$('#guidedAngles').innerHTML=guidedAngleHTML(p,state.index,state)
 }
 function guidedAddAngle(){
  const state=guidedState(),p=state.steps[state.index],input=$('#guidedCustom'),v=input?.value.trim();
  if(!v)return;
- if(guidedAngles(p,state.index,state).some(x=>x[0].toLowerCase()===v.toLowerCase()))return;
+ if(guidedUsedAngles(state,state.index).has(guidedAngleKey(v))||guidedVisibleAngles(p,state.index,state).some(x=>guidedAngleKey(x[0])===guidedAngleKey(v)))return;
  if(p.custom.length>=8)return;
  p.custom.push(v);p.angle=v;save();$('#guidedAngles').innerHTML=guidedAngleHTML(p,state.index,state)
 }
@@ -1179,9 +1191,8 @@ function guidedAddReason(){
 }
 function renderCoach(){
  const state=guidedState();if(!guidedAccessible(state,state.index)){state.index=state.steps.findIndex(p=>!guidedApproved(p));if(state.index<0){guidedFinal();return}}const i=state.index,p=state.steps[i],hint=guidedHint(p,i,state),a=getPlan();
- const previous=state.steps.slice(0,i).filter(v=>v.text.trim());
  const notes=p.ids.map(id=>a.notes[id]||'').filter(meaningful);
- show('<div class="coachStudio"><div class="coachTop"><span class="coachOverline">QUILL / WRITING COACH · GRADE '+d.g+' · '+esc(skill()[0])+'</span><button type="button" onclick="setup()" style="font-size:12px;padding:6px 10px">返回选题</button></div><h1 class="coachTitle">'+esc(topic())+'</h1>'+guidedTimeline(state)+'<section class="coachSurface"><div class="coachTop"><small>STEP '+String(i+1).padStart(2,'0')+' / '+String(state.steps.length).padStart(2,'0')+'</small><small id="guidedCount"></small></div><h2 class="coachStepName">'+esc(p.name)+'</h2><p class="coachPrompt">'+esc(p.label)+'</p><div id="guidedAngles">'+guidedAngleHTML(p,i,state)+'</div>'+(previous.length?'<details><summary style="font-size:12px;color:#718278">回顾已写内容</summary>'+previous.map(v=>'<p style="font:16px/1.6 Georgia">'+esc(v.text)+'</p>').join('')+'</details>':'')+'<div id="guidedReviewBar" class="coachReviewBar" hidden><span>悬停或点击高亮词语查看纠错提示</span><button onclick="guidedEdit()">继续修改</button></div><div class="coachPaper"><div id="guidedMarked" class="coachMarked" aria-label="已批改的原文" hidden onpointerover="guidedMarkHover(event)" onclick="guidedMarkClick(event)" onkeydown="guidedMarkKey(event)" onscroll="guidedCloseCorrection()"></div><textarea id="guidedText" aria-label="当前段落英文写作" maxlength="12000" spellcheck="false" autocorrect="off" autocomplete="off" autocapitalize="off" placeholder="Start writing here…" oninput="guidedInput(this.value)">'+esc(p.text)+'</textarea></div><div id="guidedCorrection" class="coachCorrection" role="dialog" aria-label="纠错提示" hidden></div><div class="coachBottomHint"><b>'+esc(hint[0])+'</b><p>'+esc(hint[1])+'</p>'+(notes.length?'<details><summary>我之前记录的思路</summary>'+notes.map(v=>'<p>'+esc(v)+'</p>').join('')+'</details>':'')+'</div><div id="guidedReview"></div><div class="coachActions"><div>'+(i>0?'<button onclick="guidedGo('+(i-1)+')">← 上一段</button>':'')+(coachPlan()&&i===state.steps.length-2&&state.steps.length<7?'<button onclick="guidedAddReason()">＋ 增加一个理由</button>':'')+'</div><div><button id="guidedSubmit" class="go" onclick="guidedCheck()">提交本段 · Check →</button></div></div><p id="guidedStatus" class="coachFeedback" aria-live="polite"></p></section></div>');
+ show('<div class="coachStudio"><div class="coachTop"><span class="coachOverline">QUILL / WRITING COACH · GRADE '+d.g+' · '+esc(skill()[0])+'</span><button type="button" onclick="setup()" style="font-size:12px;padding:6px 10px">返回选题</button></div><h1 class="coachTitle">'+esc(topic())+'</h1>'+guidedTimeline(state)+'<section class="coachSurface"><div class="coachTop"><small>STEP '+String(i+1).padStart(2,'0')+' / '+String(state.steps.length).padStart(2,'0')+'</small><small id="guidedCount"></small></div><h2 class="coachStepName">'+esc(p.name)+'</h2><p class="coachPrompt">'+esc(p.label)+'</p><div id="guidedAngles">'+guidedAngleHTML(p,i,state)+'</div><div id="guidedReviewBar" class="coachReviewBar" hidden><span>悬停或点击高亮词语查看纠错提示</span><button onclick="guidedEdit()">继续修改</button></div><div class="coachPaper"><p class="coachInlinePrompt" id="guidedInlinePrompt" lang="en">'+esc(hint[0])+'</p><div id="guidedMarked" class="coachMarked" aria-label="已批改的原文" hidden onpointerover="guidedMarkHover(event)" onclick="guidedMarkClick(event)" onkeydown="guidedMarkKey(event)" onscroll="guidedCloseCorrection()"></div><textarea id="guidedText" aria-label="当前段落英文写作" aria-describedby="guidedInlinePrompt" maxlength="12000" spellcheck="false" autocorrect="off" autocomplete="off" autocapitalize="off" placeholder="" oninput="guidedInput(this.value)">'+esc(p.text)+'</textarea></div><div id="guidedCorrection" class="coachCorrection" role="dialog" aria-label="纠错提示" hidden></div><div class="coachBottomHint"><p>'+esc(hint[1])+'</p>'+(notes.length?'<details><summary>我之前记录的思路</summary>'+notes.map(v=>'<p>'+esc(v)+'</p>').join('')+'</details>':'')+'</div><div id="guidedReview"></div><div class="coachActions"><div>'+(i>0?'<button onclick="guidedGo('+(i-1)+')">← 上一段</button>':'')+(coachPlan()&&i===state.steps.length-2&&state.steps.length<7?'<button onclick="guidedAddReason()">＋ 增加一个理由</button>':'')+'</div><div><button id="guidedSubmit" class="go" onclick="guidedCheck()">提交本段 · Check →</button></div></div><p id="guidedStatus" class="coachFeedback" aria-live="polite"></p></section></div>');
  $('#guidedText').value=p.text;guidedCount();
  if(p.reviewed===p.text&&p.reviewed!==null)showGuidedReview(p,scan(p.text));
 }
