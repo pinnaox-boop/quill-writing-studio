@@ -169,6 +169,48 @@ main:has(.writing) header:not(.planHead){padding:18px 0 0}
 .largeTree .limb:not(:last-child):after{content:"";position:absolute;bottom:0;left:calc(50% - 1px);width:2px;height:37px;background:var(--line);pointer-events:none}
 .largeTree .addPart{line-height:20px;min-height:31px}
 @media(max-width:360px){.largeTree .addPart{font-size:12px;padding-inline:7px}}
+/* V3: one quiet page, one paragraph. */
+main:has(.coachStudio){width:min(1000px,94%)}
+.coachStudio{margin:22px 0 48px;color:#25483a}
+.coachStudio .coachOverline{font-size:11px;letter-spacing:1.5px;color:#738478;text-transform:uppercase}
+.coachStudio .coachTitle{font:normal clamp(25px,4vw,39px)/1.2 Georgia;margin:7px 0 14px;color:#194f40}
+.coachTimeline{display:flex;align-items:stretch;gap:0;overflow-x:auto;padding:8px 0 16px;scrollbar-width:thin}
+.coachStage{position:relative;flex:1;min-width:108px;display:flex;flex-direction:column;align-items:center;gap:6px;border:0;background:none;border-radius:0;padding:6px 4px;font-size:12px;text-align:center;line-height:1.4}
+.coachStage:before{content:'';position:absolute;top:17px;left:0;right:0;height:1px;background:#d6dfd4;z-index:0}
+.coachStage:first-child:before{left:50%}.coachStage:last-child:before{right:50%}
+.coachStage .coachDot{position:relative;z-index:1;display:grid;place-items:center;width:24px;height:24px;background:#f7f6ef;border:1px solid #bccbbd;border-radius:50%;color:#647a6b;font-size:11px}
+.coachStage[data-done=true] .coachDot{background:#2c674c;color:white;border-color:#2c674c}
+.coachStage[aria-current=step] .coachDot{background:#194f40;color:white;border-color:#194f40;box-shadow:0 0 0 4px #e1e9dd}
+.coachStage[aria-current=step]{font-weight:600;color:#194f40}
+.coachStage:disabled{opacity:.55}.coachStage:hover{background:none}
+.coachSurface{background:#fffefa;border:1px solid #dce2d8;border-radius:18px;padding:clamp(18px,4vw,42px);margin:0}
+.coachTop{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.coachStepName{font:normal clamp(24px,3vw,34px)/1.2 Georgia;margin:8px 0 4px;color:#194f40}
+.coachPrompt{font-size:14px;color:#617468;margin:0 0 12px}
+.coachAngles{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 8px}
+.coachAngle{font-size:13px;padding:6px 12px;border:1px solid #dce2d8;border-radius:6px;background:#f6f7f3}
+.coachAngle[aria-pressed=true]{background:#e4ede2;border-color:#7c9c83;color:#194f40}
+.coachAngleQuestion{font-size:14px;color:#53705e;min-height:20px;margin:6px 0 12px}
+.coachCustomAngle{display:flex;gap:8px;margin:0 0 8px}.coachCustomAngle input{margin:0;font-size:13px;padding:6px 9px;border-radius:6px;max-width:260px}.coachCustomAngle button{font-size:12px;padding:6px 9px;border-radius:6px}
+.coachPaper{border-top:1px solid #e2e7de;border-bottom:1px solid #e2e7de;margin:18px 0 12px}
+.coachPaper textarea{position:static;display:block;width:100%;height:clamp(300px,47vh,560px);min-height:260px;resize:vertical;background:transparent;color:#203d31;caret-color:#194f40;font:clamp(23px,3vw,32px)/1.65 Georgia,serif;padding:18px 2px;border:0;outline:none;overflow:auto}
+.coachPaper textarea::selection{color:#203d31;background:#dcebdc}
+.coachPaper textarea::placeholder{color:#a3b1a5;font-style:italic}
+.coachBottomHint{padding:8px 0;font-size:14px;color:#53705e}.coachBottomHint p{margin:4px 0}.coachBottomHint b{color:#194f40}
+.coachReview{margin-top:18px;border-top:1px solid #dce2d8;padding-top:18px}
+.coachReview h3{font:normal 23px Georgia;color:#194f40;margin:0 0 10px}
+.coachIssue{display:grid;grid-template-columns:minmax(90px,auto) minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid #e7ebe4;align-items:start}
+.coachIssue button{text-align:left;padding:5px 8px;font-size:13px;border-radius:6px;overflow-wrap:anywhere;max-width:200px}
+.coachIssue p{margin:0;font-size:14px;color:#466052}.coachIssue small{display:block}
+.coachIssue .issueType{font-size:11px;color:#7b897e}
+.coachReview .coachSelf{background:#f4f6f1;padding:12px;border-radius:8px;font-size:14px;color:#466052;margin:12px 0}
+.coachActions{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px}
+.coachActions button{font-size:14px;border-radius:8px}
+.coachResult{white-space:pre-wrap;font:23px/1.7 Georgia,serif;color:#203d31;margin:22px 0;overflow-wrap:anywhere}
+.coachSummaryText{position:static;display:block;width:100%;height:auto;min-height:320px;resize:vertical;color:#203d31;caret-color:#194f40;font:23px/1.65 Georgia,serif;padding:10px 0;border:0;background:none}
+.coachSummaryText::selection{color:#203d31;background:#dcebdc}
+.coachFeedback{font-size:13px;color:#607568;margin:8px 0}
+@media(max-width:600px){.coachStudio{margin-top:14px}.coachSurface{padding:18px 15px}.coachStage{min-width:88px;font-size:11px}.coachPaper textarea{font-size:24px;height:40vh}.coachIssue{grid-template-columns:1fr;gap:3px}.coachActions button{padding:9px 12px}}
 </style>
 <nav><b class=logo>Quill<em>.</em></b><small>本地检查 · 作文不上传</small><div><button onclick="setup()">写作室</button> <button id=bank onclick="library()"></button></div></nav><main></main><div id=tip hidden></div>
 <script src="./lexicon.js"></script>
@@ -469,7 +511,7 @@ function themeChanged(idx){
  chosenTheme=idx;getPlan().theme=idx;save();paintWords()
 }
 function draftKeys(){
- return [...new Set([d.currentKey,...Object.keys(d.plans),...Object.keys(d.projects)])].filter(k=>d.plans[k]?.notes.some(meaningful)||Object.values(d.plans[k]?.brainstorm?.notes||{}).some(meaningful)||d.plans[k]?.brainstorm?.custom?.length||d.plans[k]?.brainstorm?.selected?.length||d.plans[k]?.pins.some(a=>a?.length)||d.projects[k]?.a||(k===d.currentKey&&d.a))
+ return [...new Set([d.currentKey,...Object.keys(d.plans),...Object.keys(d.projects)])].filter(k=>d.plans[k]?.guided?.steps.some(p=>meaningful(p.text))||d.plans[k]?.notes.some(meaningful)||Object.values(d.plans[k]?.brainstorm?.notes||{}).some(meaningful)||d.plans[k]?.brainstorm?.custom?.length||d.plans[k]?.brainstorm?.selected?.length||d.plans[k]?.pins.some(a=>a?.length)||d.projects[k]?.a||(k===d.currentKey&&d.a))
 }
 function drafts(){
  let keys=draftKeys()
@@ -478,12 +520,12 @@ function drafts(){
 function loadDraft(i){
  const [grade,kind,title]=JSON.parse(draftKeys()[i])
  d.g=grade;d.k=kind;let index=skill().slice(2).indexOf(title);d.i=Math.max(0,index);d.t=index<0?title:''
- planLesson()
+ startCoach()
 }
-function setup(){let a=skill();show(`<header><small>01　/　选题与目标</small><h1>Find your <em>voice.</em></h1>选好题目，先画思维导图，再用英文写作。
+function setup(){let a=skill();show(`<header><small>01　/　选题与目标</small><h1>Find your <em>voice.</em></h1>选择题目，然后跟着写作教练逐段思考、写作和修改。
 <svg viewBox="0 0 220 150"><circle cx="110" cy="80" r="62" fill="#ffdd83"/><g stroke="#173f35" stroke-width="3" stroke-linejoin="round"><path fill="white" d="M18 102L187 19L135 132L86 105L60 129L64 100Z"/><path fill="#89bf9b" d="M60 129L64 100L187 19L86 105Z"/><path fill="none" d="M21 130Q30 110 47 133T87 138" stroke-dasharray="5 5"/><path d="M36 31v26M23 44h26M193 85v18M184 94h18"/></g></svg></header>
 <section><div class=row><select aria-label="年级" onchange="d.g=+this.value;d.k=d.i=0;d.t='';setup()">${Array.from({length:12},(_,j)=>`<option value=${j+1} ${d.g===j+1?'selected':''}>Grade ${j+1}</option>`).join('')}</select><div>${group().map((v,j)=>`<button class="${j===d.k?'on':''}" onclick="d.k=${j};d.i=0;d.t='';setup()">${v[0]}</button>`).join(' ')}</div></div><p class=hint>本次目标　${a[1]}</p>
-<h2>选择一个题目</h2><article>${a.slice(2).map((v,j)=>`<button class="${!d.t.trim()&&d.i===j?'choice':''}" onclick="d.i=${j};d.t='';setup()"><small>0${j+1}　${!d.t.trim()&&d.i===j?'✓':''}</small>${v}</button>`).join('')}</article><input spellcheck=false placeholder="或输入自己的英文题目…" oninput="d.t=this.value;document.querySelectorAll('article button').forEach((b,j)=>b.classList.toggle('choice',!d.t.trim()&&j===d.i));save()"></section><footer><small>建议写 ${d.g*20} 词左右 · 按题目分别保存导图和正文</small><button class=go onclick="planLesson()">制作思维导图　→</button></footer>${drafts()}${wordPanel()}`);$('input').value=d.t}
+<h2>选择一个题目</h2><article>${a.slice(2).map((v,j)=>`<button class="${!d.t.trim()&&d.i===j?'choice':''}" onclick="d.i=${j};d.t='';setup()"><small>0${j+1}　${!d.t.trim()&&d.i===j?'✓':''}</small>${v}</button>`).join('')}</article><input spellcheck=false placeholder="或输入自己的英文题目…" oninput="d.t=this.value;document.querySelectorAll('article button').forEach((b,j)=>b.classList.toggle('choice',!d.t.trim()&&j===d.i));save()"></section><footer><small>建议写 ${d.g*20} 词左右 · 按题目分别保存导图和正文</small><button class=go onclick="startCoach()">开始写作　→</button></footer>${drafts()}${wordPanel()}`);$('input').value=d.t}
 const rules=[
 ['句首大写',/(?:^|[.!?]\s+|\n)\s*([a-z])/g,'英文句子的第一个字母需要大写。','___ like music.','i','I'],
 ['代词大写',/\b(i)\b/g,'表示“我”的代词 I 在句中也要大写。','Sam and ___ ran home.','I','i'],
@@ -1025,6 +1067,171 @@ function refreshWritingOutline(){
    return '<div class="guideCheck">'+(manual?'<input type="checkbox" aria-label="确认'+esc(c.label)+'" '+(c.status==='confirmed'?'checked ':'')+'onchange="confirmWritingComponent('+active+','+j+',this.checked)">':'')+'<span><span class="guideLabel">'+esc(c.label)+'</span> · '+hint+'<small>'+status+'</small>'+c.ids.flatMap(id=>(a.pins[id]||[]).map((w,k)=>'<button type="button" class="guidePin" onmousedown="event.preventDefault()" onclick="insertExpression(getPlan().pins['+id+']['+k+'])">＋ '+esc(w)+'</button>')).join('')+'</span></div>'
   }).join('')+'<p class="guideReview">本地规则仅提供结构线索；没有匹配到并不代表写错。请按自己的意思表达。</p>';
  }
+}
+// Guided studio: persistent paragraph-level drafts, review snapshots and explicit approval.
+function guidedStageName(g,index,last){
+ const kind=skill()[0];
+ if(/观点|议论/.test(kind)){
+  if(index===0)return ['Introduction','开头 · 表明立场'];
+  if(last)return ['Conclusion','结尾 · 总结观点'];
+  return ['Body '+index,kind==='议论文'&&index===2?'回应不同观点':'理由 '+index+' · 论证']
+ }
+ if(kind==='叙事'){
+  if(index===0)return ['Opening','故事开头'];
+  if(last)return ['Ending','故事结尾'];
+  return ['Part '+index,g.title]
+ }
+ return [index===0?'Opening':last?'Ending':'Part '+index,g.title]
+}
+function buildGuidedSteps(a,oldText){
+ const groups=writingSections(a),old=String(oldText||'').split(/\r?\n+/).filter(v=>v.trim());
+ return groups.map((g,i)=>{
+  const last=i===groups.length-1,hasEnd=!!a.end||skill()[0]==='叙事';
+  const names=guidedStageName(g,i,last&&hasEnd);
+  return {name:names[0],label:names[1],ids:g.ids.slice(),text:last?old.slice(i).join('\n\n'):old[i]||'',reviewed:null,approved:false,angle:null,custom:[]}
+ })
+}
+function guidedState(){
+ const a=getPlan();
+ if(!a.guided){
+  a.guided={index:0,steps:buildGuidedSteps(a,d.a),finished:false};
+  if(d.a)a.guided.originalDraft=d.a;
+  save()
+ }
+ return a.guided
+}
+function guidedEssay(state){return state.steps.map(p=>p.text.trim()).filter(Boolean).join('\n\n')}
+function guidedApproved(p){return p.approved===true&&p.reviewed===p.text&&/[A-Za-z]/.test(p.text)}
+function guidedAccessible(state,index){return index>=0&&index<state.steps.length&&state.steps.slice(0,index).every(guidedApproved)}
+function startCoach(){
+ switchProject();const state=guidedState();
+ const first=state.steps.findIndex(p=>!guidedApproved(p));
+ if(first<0){guidedFinal();return}
+ state.index=Math.min(Math.max(0,state.index||0),first);
+ renderCoach()
+}
+function guidedAngles(p,index,state){
+ if(/观点|议论/.test(skill()[0]))return [...brainAngles(getPlan()),...p.custom.map(v=>[v,'我的角度','Why does this angle matter?','idea'])];
+ const kind=skill()[0],preset=kind==='叙事'?[['Character','人物','What does the character want or feel?'],['Action','行动','What happens or changes?'],['Setting','场景','What can the reader see or hear?'],['Conflict','冲突','What problem or choice matters?']]:kind==='描写'?[['Sight','视觉','What does it look like?'],['Sound','声音','What can you hear?'],['Touch','触感','What does it feel like?'],['Feeling','感受','How does it make you feel?']]:[['Facts','事实','What information matters most?'],['Examples','例子','Can you make it more concrete?'],['Causes','原因','Why does it happen?'],['Effects','影响','What happens as a result?']];
+ return [...preset,...p.custom.map(v=>[v,'我的角度','What could you say about this angle?'])]
+}
+function guidedTimeline(state,final=false){
+ return '<div class="coachTimeline" role="group" aria-label="写作阶段">'+state.steps.map((p,i)=>'<button type="button" class="coachStage" data-done="'+guidedApproved(p)+'" '+(!final&&state.index===i?'aria-current="step" ':'')+(!guidedAccessible(state,i)?'disabled ':'')+'onclick="guidedGo('+i+')"><span class="coachDot">'+(guidedApproved(p)?'✓':String(i+1).padStart(2,'0'))+'</span><span>'+esc(p.name)+'</span></button>').join('')+'<button type="button" class="coachStage" '+(final?'aria-current="step" ':'')+(!state.steps.every(guidedApproved)?'disabled ':'')+'onclick="guidedFinal()"><span class="coachDot">✓</span><span>Finish</span></button></div>'
+}
+function guidedHint(p,index,state){
+ const a=getPlan(),kind=skill()[0],last=index===state.steps.length-1;
+ if(/观点|议论/.test(kind)){
+  if(index===0)return ['What do you believe?','先直接回应题目，明确你的立场。可以用一两句话说明你为什么关心这个问题，不需要展开全部理由。'];
+  if(last&&a.end)return ['What should your reader remember?','用自己的话回到开头的立场，概括最重要的理由。不要引入全新的论据。'];
+  if(kind==='议论文'&&index===2)return ['What would someone who disagrees say?','先公平地说明不同观点，再解释你如何回应它。'];
+  return ['Why do you believe this?','写一个清楚的理由，举一个具体例子，再解释例子为什么能够支持你的观点。尽量与前一段使用不同的角度。']
+ }
+ return [kind==='叙事'?'What happens in this part of the story?':'What should the reader understand?',p.ids.map(id=>a.labels[id]?.[1]||'').filter(Boolean).join('；')]
+}
+function guidedAngleHTML(p,index,state){
+ const choices=guidedAngles(p,index,state),selected=choices.find(v=>v[0]===p.angle);
+ const last=index===state.steps.length-1;
+ if(/观点|议论/.test(skill()[0])&&last&&getPlan().end){
+  const previous=[...new Set(state.steps.slice(0,index).map(v=>v.angle).filter(Boolean))];
+  return '<small>回顾自己的写作方向</small><div class="coachAngles">'+previous.map(v=>'<span class="coachAngle">'+esc(v)+'</span>').join('')+'</div>'
+ }
+ return '<small>Thinking directions · 可选思考方向</small><div class="coachAngles">'+choices.map((v,i)=>'<button type="button" class="coachAngle" aria-pressed="'+(p.angle===v[0])+'" onclick="guidedSelectAngle('+i+')">'+esc(v[0])+' · '+esc(v[1])+'</button>').join('')+'</div><p class="coachAngleQuestion">'+(selected?esc(selected[2]):'先想一想，再选择一个角度，或者使用自己的想法。')+'</p><details><summary style="font-size:12px;color:#718278">＋ 自定义角度</summary><div class="coachCustomAngle"><input id="guidedCustom" maxlength="48" placeholder="Your own angle…" aria-label="自定义写作方向"><button type="button" onclick="guidedAddAngle()">添加</button></div></details>'
+}
+function guidedSelectAngle(i){
+ const state=guidedState(),p=state.steps[state.index],angle=guidedAngles(p,state.index,state)[i];
+ if(!angle)return;p.angle=p.angle===angle[0]?null:angle[0];save();$('#guidedAngles').innerHTML=guidedAngleHTML(p,state.index,state)
+}
+function guidedAddAngle(){
+ const state=guidedState(),p=state.steps[state.index],input=$('#guidedCustom'),v=input?.value.trim();
+ if(!v)return;
+ if(guidedAngles(p,state.index,state).some(x=>x[0].toLowerCase()===v.toLowerCase()))return;
+ if(p.custom.length>=8)return;
+ p.custom.push(v);p.angle=v;save();$('#guidedAngles').innerHTML=guidedAngleHTML(p,state.index,state)
+}
+function guidedGo(i){
+ const state=guidedState();if(!guidedAccessible(state,i))return;state.index=i;renderCoach()
+}
+function guidedAddReason(){
+ const state=guidedState(),a=getPlan();if(!coachPlan()||!a.end||state.steps.length>=7)return;
+ const i=state.steps.length-1;
+ state.steps.splice(i,0,{name:'Body '+i,label:'理由 '+i+' · 论证',ids:[],text:'',reviewed:null,approved:false,angle:null,custom:[]});
+ if(state.index>=i)state.index=i;
+ save();renderCoach()
+}
+function renderCoach(){
+ const state=guidedState(),i=state.index,p=state.steps[i],hint=guidedHint(p,i,state),a=getPlan();
+ const previous=state.steps.slice(0,i).filter(v=>v.text.trim());
+ const notes=p.ids.map(id=>a.notes[id]||'').filter(meaningful);
+ show('<div class="coachStudio"><div class="coachTop"><span class="coachOverline">QUILL / WRITING COACH · GRADE '+d.g+' · '+esc(skill()[0])+'</span><button type="button" onclick="setup()" style="font-size:12px;padding:6px 10px">返回选题</button></div><h1 class="coachTitle">'+esc(topic())+'</h1>'+guidedTimeline(state)+'<section class="coachSurface"><div class="coachTop"><small>STEP '+String(i+1).padStart(2,'0')+' / '+String(state.steps.length).padStart(2,'0')+'</small><small id="guidedCount"></small></div><h2 class="coachStepName">'+esc(p.name)+'</h2><p class="coachPrompt">'+esc(p.label)+'</p><div id="guidedAngles">'+guidedAngleHTML(p,i,state)+'</div>'+(previous.length?'<details><summary style="font-size:12px;color:#718278">回顾已写内容</summary>'+previous.map(v=>'<p style="font:16px/1.6 Georgia">'+esc(v.text)+'</p>').join('')+'</details>':'')+'<div class="coachPaper"><textarea id="guidedText" aria-label="当前段落英文写作" maxlength="12000" spellcheck="false" autocorrect="off" autocomplete="off" autocapitalize="off" placeholder="Start writing here…" oninput="guidedInput(this.value)">'+esc(p.text)+'</textarea></div><div class="coachBottomHint"><b>'+esc(hint[0])+'</b><p>'+esc(hint[1])+'</p>'+(notes.length?'<details><summary>我之前记录的思路</summary>'+notes.map(v=>'<p>'+esc(v)+'</p>').join('')+'</details>':'')+'</div><div id="guidedReview"></div><div class="coachActions"><div>'+(i>0?'<button onclick="guidedGo('+(i-1)+')">← 上一段</button>':'')+(coachPlan()&&i===state.steps.length-2&&state.steps.length<7?'<button onclick="guidedAddReason()">＋ 增加一个理由</button>':'')+'</div><div><button id="guidedSubmit" class="go" onclick="guidedCheck()">提交本段 · Check →</button></div></div><p id="guidedStatus" class="coachFeedback" aria-live="polite"></p></section></div>');
+ $('#guidedText').value=p.text;guidedCount();
+ if(p.reviewed===p.text&&p.reviewed!==null)showGuidedReview(p,scan(p.text));
+}
+function guidedCount(){
+ const p=guidedState().steps[guidedState().index];
+ $('#guidedCount').textContent=(p.text.match(/[A-Za-z]+(?:['-][A-Za-z]+)*/g)||[]).length+' words · '+(saved?'已保存':'仅本次有效')
+}
+function guidedInput(v){
+ const state=guidedState(),p=state.steps[state.index];p.text=v;p.approved=false;p.reviewed=null;
+ d.a=guidedEssay(state);save();guidedCount();$('#guidedReview').innerHTML='';$('#guidedSubmit').hidden=false;$('#guidedStatus').textContent='修改后请重新提交本段。';
+ const stage=document.querySelector('.coachStage[aria-current=step]');if(stage){stage.dataset.done='false';stage.querySelector('.coachDot').textContent=String(state.index+1).padStart(2,'0')}
+}
+function guidedCheck(){
+ const state=guidedState(),p=state.steps[state.index];
+ if(!/[A-Za-z]/.test(p.text)){ $('#guidedStatus').textContent='请先写下自己的英文内容。';$('#guidedText').focus();return }
+ const issues=scan(p.text);p.reviewed=p.text;p.approved=false;d.seen=[...new Set([...d.seen,...issues.map(x=>x.id)])];
+ d.spellWords??=[];for(const x of issues)if(x.id===6&&usual.has(x.w.toLowerCase())&&!d.spellWords.includes(x.w.toLowerCase()))d.spellWords.push(x.w.toLowerCase());
+ d.a=guidedEssay(state);save();showGuidedReview(p,issues);$('#guidedReview').scrollIntoView({block:'nearest',behavior:'smooth'})
+}
+let guidedIssues=[];
+function guidedLocate(j){
+ const issue=guidedIssues[j],t=$('#guidedText');if(!issue)return;t.focus();t.setSelectionRange(issue.p,issue.p+issue.w.length);t.scrollIntoView({block:'center',behavior:'smooth'})
+}
+function guidedIgnore(j){
+ const x=guidedIssues[j];if(!x?.ignore)return;const w=x.w.toLowerCase().replaceAll('’',"'");personal.add(w);d.personal=[...personal];d.spellWords=(d.spellWords||[]).filter(v=>v!==w);guidedCheck()
+}
+function guidedStructure(p,state){
+ if(!coachPlan())return '读一遍本段，检查是否完成了这一页的写作目标。';
+ const i=state.steps.indexOf(p),kind=i===0?'intro':i===state.steps.length-1?'end':'body';
+ const signals=structureSignals(p.text,kind,[]);
+ const labels=kind==='body'?['理由','例子','推理']:kind==='intro'?['明确立场']:['总结观点'];
+ const missing=labels.filter((_,j)=>!signals[j]);
+ return missing.length?'自查：系统尚未识别 '+missing.join('、')+' 的明显线索。请检查内容是否已经表达完整；不需要刻意使用固定句式。':'已检测到这一段的结构线索。请再确认表达是否清楚、合理。'
+}
+function showGuidedReview(p,issues){
+ const state=guidedState();guidedIssues=issues;
+ const kinds=['拼写','语法','写作规范'];
+ $('#guidedReview').innerHTML='<div class="coachReview"><h3>Review this paragraph.</h3><small>本地规则检查 · '+kinds.map((v,i)=>v+' '+issues.filter(x=>category(x)===i).length).join(' / ')+' · 可能漏检或误报</small>'+(issues.length?issues.map((x,j)=>'<div class="coachIssue"><div><button onclick="guidedLocate('+j+')">'+esc(x.w)+'</button><small class="issueType">'+esc(x.name)+'</small></div><p>'+esc(x.msg)+(x.ignore?' <button onclick="guidedIgnore('+j+')">加入个人词典</button>':'')+'</p></div>').join(''):'<p>当前规则未发现明显的拼写或语法问题。</p>')+'<div class="coachSelf">'+esc(guidedStructure(p,state))+'</div><p class="coachFeedback">点击词语定位，在上方自行修改，再提交检查。若确认提示不适用，可以保留自己的表达。</p><div class="coachActions"><button onclick="document.getElementById(\'guidedText\').focus();document.getElementById(\'guidedText\').scrollIntoView({block:\'center\'})">返回修改</button><button class="go" onclick="guidedApprove()">'+(issues.length?'我已逐项复核，继续 →':state.index===state.steps.length-1?'完成本段 →':'确认并进入下一段 →')+'</button></div></div>';
+ $('#guidedSubmit').hidden=true;$('#guidedStatus').textContent=''
+}
+function guidedApprove(){
+ const state=guidedState(),p=state.steps[state.index];
+ if(p.reviewed!==p.text||!/[A-Za-z]/.test(p.text))return;
+ p.approved=true;d.a=guidedEssay(state);save();
+ const next=state.steps.findIndex(v=>!guidedApproved(v));
+ if(next<0){guidedFinal();return}
+ state.index=next;renderCoach()
+}
+function guidedFinal(){
+ const state=guidedState();if(!state.steps.every(guidedApproved))return;
+ const text=guidedEssay(state);
+ show('<div class="coachStudio"><span class="coachOverline">QUILL / WRITING COACH · COMPLETE</span><h1 class="coachTitle">Your story. Your words.</h1>'+guidedTimeline(state,true)+'<section class="coachSurface"><small>YOUR FINISHED ESSAY · '+(text.match(/[A-Za-z]+(?:['-][A-Za-z]+)*/g)||[]).length+' words</small><h2 class="coachStepName">'+esc(topic())+'</h2><div class="coachResult">'+esc(text)+'</div><div class="coachBottomHint">通读全文，检查段落之间是否自然衔接、内容是否重复，确认后分享或保存。</div><div class="coachActions"><button onclick="guidedGo(0)">← 返回修改</button><div><button onclick="guidedCopy()">复制全文</button> <button onclick="guidedShare()">分享 / 导出</button> <button class="go" onclick="guidedFinish()">保存并完成 →</button></div></div><p id="guidedShareStatus" class="coachFeedback" aria-live="polite"></p></section></div>')
+}
+function guidedShareText(){return topic()+'\n\n'+guidedEssay(guidedState())}
+async function guidedCopy(){
+ const text=guidedShareText();try{if(!navigator.clipboard)throw Error();await navigator.clipboard.writeText(text);$('#guidedShareStatus').textContent='已复制全文。'}
+ catch{const result=document.querySelector('.coachResult');const range=document.createRange();range.selectNodeContents(result);const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);$('#guidedShareStatus').textContent='请使用系统复制快捷键复制选中的正文。'}
+}
+function guidedDownload(){
+ const blob=new Blob([guidedShareText()],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download='Quill-writing.txt';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);$('#guidedShareStatus').textContent='已发起文本文件导出。'
+}
+async function guidedShare(){
+ if(navigator.share){try{await navigator.share({title:topic(),text:guidedShareText()});return}catch(e){if(e?.name==='AbortError')return}}
+ guidedDownload()
+}
+function guidedFinish(){
+ const state=guidedState();if(!state.steps.every(guidedApproved))return;const text=guidedEssay(state),issues=scan(text);
+ d.queue=[...new Set([...d.queue,...d.seen])];d.history.unshift({title:topic(),a:text,seen:[...d.seen],left:issues.map(x=>x.id),goal:skill()[1],review:writing(text),plan:getPlan()});
+ delete d.plans[planKey()];delete d.projects[planKey()];d.a='';d.seen=[];d.spellFixed=false;save();library(true)
 }
 function openWritingEditor(){
  if(!coachPlan()&&remaining(getPlan()))return planLesson();
