@@ -212,6 +212,12 @@ main:has(.coachStudio){width:min(1000px,94%)}
 .coachMarked mark[data-kind="style"],.coachMarked mark[data-kind="wording"]{background:#eee8f4;text-decoration-color:#927da7}
 .coachMarked mark[data-kind="punctuation"]{background:#f5efdf;text-decoration-color:#a58a4f}
 .coachMarked mark[data-kind="capitalization"]{background:#e1eee5;text-decoration-color:#638b72}
+.coachMarked mark[data-kind="structure"]{background:#f0eee7;text-decoration-color:#9a937b}
+.coachMarked mark[data-kind="sentence"]{background:#e6edf1;text-decoration-color:#718797}
+.coachMarked mark[data-advice=true]{text-decoration-style:dotted}
+.coachReviewBar .reviewLegend{margin:0;gap:6px 10px}
+.reviewSwatch[data-kind=structure]{background:#ded8c8}.reviewSwatch[data-kind=sentence]{background:#c6d8df}
+.correctionItem[data-advice=true] small{color:#8a7855}
 .reviewLegend{display:flex;gap:6px 14px;flex-wrap:wrap;margin:10px 0;font-size:12px;color:#617568}
 .reviewLegend span{display:inline-flex;gap:6px;align-items:center}
 .reviewSwatch{display:inline-block;width:11px;height:11px;border-radius:2px;background:#e2e7df}
@@ -652,6 +658,14 @@ rules[7][2]='can、should、must 等情态动词后通常直接用动词原形�
 rules[8][2]='陈述句用句号，直接问句用问号，感叹句可用感叹号。'
 rules[4][2]='根据下一个词开头的读音选择 a 或 an，元音音素前用 an。'
 rules[2][2]='一般现在时里 he、she、it 后的动词通常用第三人称单数，I、you、we、they 后用原形。'
+const fragmentRule=addRule('句子完整性','单独的从句通常不能构成完整句子；检查是否需要补充主句。','Which is a complete sentence?','I rested because I was tired.','Because I was tired.')
+const verbPatternRule=addRule('动词搭配','有些动词后需要特定形式，例如 enjoy doing。','I enjoy ___ books.','reading','to read')
+const prepositionRule=addRule('介词搭配','检查固定搭配中的介词，例如 interested in。','She is interested ___ science.','in','on')
+const tenseShiftRule=addRule('时态连贯性','同一事件的叙述应保持合理的时态；如果时间发生改变，请明确说明。','Yesterday I went home and ___ dinner.','ate','eat')
+const sentenceLengthRule=addRule('句子清晰度','一个句子包含过多信息时，可以检查是否需要分成两句。','Which is easier to follow?','We were tired. We went home.','We were tired we went home.')
+const openingRepeatRule=addRule('句式多样性','连续用相同词语开头不一定错误，但可以尝试改变句子结构。','Which opening adds variety?','After school, I read.','I I read.')
+const vagueRule=addRule('用词具体性','过于笼统的词可能让读者不清楚你的意思。可以补充更具体的细节。','Which is more specific?','I packed a notebook.','I packed a thing.')
+const paragraphGoalRule=addRule('段落写作目标','检查本段是否完成了当前写作任务；论证时关注理由、例子及解释。','Which supports a reason with a detail?','I rested for an hour, so I could focus.','It is good.')
 const dictOK=typeof lexicon!=='undefined'
 const splitSet=s=>new Set(s.split(' '))
 const extra=splitSet("her hers us hi ok monday tuesday wednesday thursday friday saturday sunday mondays tuesdays wednesdays thursdays fridays saturdays sundays january february april june july august september october november december english french spanish chinese japanese london canada australia christmas halloween thanksgiving america american americans british shenzhen hong kong new york china i i'm i'll i'd i've online internet smartphone smartphones wifi rainforest rainforests ecosystem ecosystems biodiversity photosynthesis deforestation nonfiction teammate teammates homework lunchtime classroom classrooms recess recycling teamwork playground playgrounds minecraft ebook ebooks screen screens touchscreen colour colours coloured colouring favourite favourites behaviour centre centres organise organised organising organisation realise realised travelling travelled neighbour neighbours theatre metre metres practise practised practising maths grey programme programmes learnt learnt whilst mould labour flavour recognise recognised honour defence cancelled counsellor mum maths football badminton youtube ipad iphone emoji emojis video videos wasn't weren't isn't aren't doesn't don't can't couldn't wouldn't shouldn't didn't hasn't haven't hadn't won't let's there's that's what's it's you're they're we're we've you've they've he's she's who’s who's")
@@ -1309,9 +1323,9 @@ function guidedAddReason(){
 function renderCoach(){
  const state=guidedState();if(!guidedAccessible(state,state.index)){state.index=state.steps.findIndex(p=>!guidedApproved(p));if(state.index<0){guidedFinal();return}}const i=state.index,p=state.steps[i],hint=guidedHint(p,i,state),a=getPlan();
  const notes=p.ids.map(id=>a.notes[id]||'').filter(meaningful);
- show('<div class="coachStudio"><div class="coachTop"><span class="coachOverline">QUILL / WRITING COACH · GRADE '+d.g+' · '+esc(skill()[0])+'</span><button type="button" onclick="setup()" style="font-size:12px;padding:6px 10px">返回选题</button></div><h1 class="coachTitle">'+esc(topic())+'</h1>'+guidedTimeline(state)+'<section class="coachSurface"><div class="coachTop"><small>STEP '+String(i+1).padStart(2,'0')+' / '+String(state.steps.length).padStart(2,'0')+'</small><small id="guidedCount"></small></div><h2 class="coachStepName">'+esc(p.name)+'</h2><p class="coachPrompt">'+esc(p.label)+'</p><div id="guidedAngles">'+guidedAngleHTML(p,i,state)+'</div><div id="guidedReviewBar" class="coachReviewBar" hidden><span>悬停或点击高亮词语查看纠错提示</span><button onclick="guidedEdit()">继续修改</button></div><div class="coachPaper"><div id="guidedMarked" class="coachMarked" aria-label="已批改的原文" hidden onpointerover="guidedMarkHover(event)" onclick="guidedMarkClick(event)" onkeydown="guidedMarkKey(event)" onscroll="guidedCloseCorrection()"></div><textarea id="guidedText" aria-label="当前段落英文写作" maxlength="12000" spellcheck="false" autocorrect="off" autocomplete="off" autocapitalize="off" placeholder="" oninput="guidedInput(this.value)">'+esc(p.text)+'</textarea></div><div id="guidedCorrection" class="coachCorrection" role="dialog" aria-label="纠错提示" hidden></div><div class="coachBottomHint"><p>'+esc(hint[1])+'</p>'+(notes.length?'<details><summary>我之前记录的思路</summary>'+notes.map(v=>'<p>'+esc(v)+'</p>').join('')+'</details>':'')+'</div><div id="guidedReview"></div><div class="coachActions"><div>'+(i>0?'<button onclick="guidedGo('+(i-1)+')">← 上一段</button>':'')+(coachPlan()&&i===state.steps.length-2&&state.steps.length<7?'<button onclick="guidedAddReason()">＋ 增加一个理由</button>':'')+'</div><div class="coachNextActions"><button id="guidedSubmit" type="button" onclick="guidedCheck()">批改本段 · Check</button><button id="guidedNext" type="button" class="go" disabled onclick="guidedAdvance()">'+(i===state.steps.length-1?'完成写作 · Finish →':'下一段 · Next →')+'</button></div></div><p id="guidedStatus" class="coachFeedback" aria-live="polite"></p></section></div>');
+ show('<div class="coachStudio"><div class="coachTop"><span class="coachOverline">QUILL / WRITING COACH · GRADE '+d.g+' · '+esc(skill()[0])+'</span><button type="button" onclick="setup()" style="font-size:12px;padding:6px 10px">返回选题</button></div><h1 class="coachTitle">'+esc(topic())+'</h1>'+guidedTimeline(state)+'<section class="coachSurface"><div class="coachTop"><small>STEP '+String(i+1).padStart(2,'0')+' / '+String(state.steps.length).padStart(2,'0')+'</small><small id="guidedCount"></small></div><h2 class="coachStepName">'+esc(p.name)+'</h2><p class="coachPrompt">'+esc(p.label)+'</p><div id="guidedAngles">'+guidedAngleHTML(p,i,state)+'</div><div id="guidedReviewBar" class="coachReviewBar" hidden><span id="guidedReviewSummary" aria-live="polite"></span><button onclick="guidedEdit()">继续修改</button></div><div class="coachPaper"><div id="guidedMarked" class="coachMarked" aria-label="已批改的原文" hidden onpointerover="guidedMarkHover(event)" onclick="guidedMarkClick(event)" onkeydown="guidedMarkKey(event)" onscroll="guidedCloseCorrection()"></div><textarea id="guidedText" aria-label="当前段落英文写作" maxlength="12000" spellcheck="false" autocorrect="off" autocomplete="off" autocapitalize="off" placeholder="" oninput="guidedInput(this.value)">'+esc(p.text)+'</textarea></div><div id="guidedCorrection" class="coachCorrection" role="dialog" aria-label="纠错提示" hidden></div><div class="coachBottomHint"><p>'+esc(hint[1])+'</p>'+(notes.length?'<details><summary>我之前记录的思路</summary>'+notes.map(v=>'<p>'+esc(v)+'</p>').join('')+'</details>':'')+'</div><div id="guidedReview"></div><div class="coachActions"><div>'+(i>0?'<button onclick="guidedGo('+(i-1)+')">← 上一段</button>':'')+(coachPlan()&&i===state.steps.length-2&&state.steps.length<7?'<button onclick="guidedAddReason()">＋ 增加一个理由</button>':'')+'</div><div class="coachNextActions"><button id="guidedSubmit" type="button" onclick="guidedCheck()">批改本段 · Check</button><button id="guidedNext" type="button" class="go" disabled onclick="guidedAdvance()">'+(i===state.steps.length-1?'完成写作 · Finish →':'下一段 · Next →')+'</button></div></div><p id="guidedStatus" class="coachFeedback" aria-live="polite"></p></section></div>');
  guidedSyncPrompt(p,i,state);$('#guidedText').value=p.text;guidedCount();guidedUpdateActions(p);
- if(p.reviewed===p.text&&p.reviewed!==null)showGuidedReview(p,scan(p.text));
+ if(p.reviewed===p.text&&p.reviewed!==null){const issues=guidedScan(p,state);recordGuidedReview(p,issues,!p.reviewLog);save();showGuidedReview(p,issues);}
 }
 function guidedCount(){
  const p=guidedState().steps[guidedState().index];
@@ -1329,13 +1343,17 @@ const guidedCategories=[
  {key:'spelling',label:'单词拼写',en:'Spelling'},
  {key:'punctuation',label:'标点与空格',en:'Punctuation'},
  {key:'capitalization',label:'大小写',en:'Capitalization'},
- {key:'wording',label:'用词重复',en:'Word usage'}
+ {key:'wording',label:'用词与表达',en:'Word usage'},
+ {key:'sentence',label:'句子结构',en:'Sentence structure'},
+ {key:'structure',label:'段落内容',en:'Paragraph development'}
 ];
 function guidedCategory(x){
  if(x.id===6)return 'spelling';
  if([8,space,apost,join].includes(x.id))return 'punctuation';
  if([0,1,cap].includes(x.id))return 'capitalization';
- if(x.id===5)return 'wording';
+ if([5,vagueRule,prepositionRule].includes(x.id))return 'wording';
+ if([fragmentRule,sentenceLengthRule,openingRepeatRule].includes(x.id))return 'sentence';
+ if(x.id===paragraphGoalRule)return 'structure';
  return 'grammar'
 }
 function guidedCategoryLabel(key){return guidedCategories.find(c=>c.key===key)?.label||'其他'}
@@ -1348,9 +1366,9 @@ function reportFindings(text,issues){
  const counts=new Map(),seen=new Set(),out=[];
  for(const x of issues){
   const exact=JSON.stringify([x.id,x.p,x.w]);if(seen.has(exact))continue;seen.add(exact);
-  const base=JSON.stringify([x.id,String(x.w).toLowerCase().replaceAll('’',"'")]),n=(counts.get(base)||0)+1;counts.set(base,n);
+  const base=JSON.stringify([x.id,x.id===paragraphGoalRule?'paragraph-goal':String(x.w).toLowerCase().replaceAll('’',"'")]),n=(counts.get(base)||0)+1;counts.set(base,n);
   const key=JSON.stringify([base,n]);
-  out.push({key,id:x.id,word:x.w,kind:guidedCategory(x),name:x.name,msg:x.msg,soft:!!x.soft,context:reportContext(text,x)})
+  out.push({key,id:x.id,word:x.w,kind:guidedCategory(x),name:x.name,msg:x.msg,soft:!!x.soft,advice:!!x.advice,context:reportContext(text,x)})
  }
  return out
 }
@@ -1366,7 +1384,7 @@ function recordGuidedReview(p,issues,legacy=false){
 }
 function guidedReport(state){
  const paragraphs=state.steps.map(p=>{
-  if(!p.reviewLog)recordGuidedReview(p,scan(p.text),true);
+  if(!p.reviewLog)recordGuidedReview(p,guidedScan(p,state),true);
   const log=p.reviewLog,latest=new Set(log.latest);
   return {name:p.name,label:p.label,first:log.first,versions:log.versions,legacy:log.legacy,words:(p.text.match(/[A-Za-z]+(?:['-][A-Za-z]+)*/g)||[]).length,
    entries:log.entries.map(x=>({...x,remaining:latest.has(x.key)})),structure:guidedStructure(p,state)}
@@ -1375,8 +1393,8 @@ function guidedReport(state){
   const matches=entries.filter(x=>x.kind===c.key),remaining=matches.filter(x=>x.remaining).length;
   return {...c,total:matches.length,remaining,resolved:matches.length-remaining}
  });
- const total=entries.length,remaining=entries.filter(x=>x.remaining).length;
- return {version:1,paragraphs,categories,total,remaining,resolved:total-remaining,words:paragraphs.reduce((n,p)=>n+p.words,0),legacy:paragraphs.some(p=>p.legacy),reviewed:paragraphs.length}
+ const total=entries.length,remaining=entries.filter(x=>x.remaining).length,advice=entries.filter(x=>x.advice).length;
+ return {version:2,paragraphs,categories,total,remaining,advice,resolved:total-remaining,words:paragraphs.reduce((n,p)=>n+p.words,0),legacy:paragraphs.some(p=>p.legacy),reviewed:paragraphs.length}
 }
 function guidedLegend(issues){
  const findings=reportFindings(guidedState().steps[guidedState().index].text,issues);
@@ -1386,17 +1404,66 @@ function reportHTML(report,historyIndex=null){
  const top=report.categories.filter(c=>c.total>0).sort((a,b)=>b.total-a.total).slice(0,2);
  const focus=top.length?top.map(c=>c.label).join('、'):'继续保持，并检查文章的内容与逻辑。';
  const detail=report.paragraphs.map(p=>'<details class="reportGroup"><summary>'+esc(p.name)+' · '+p.words+' 词 · '+p.entries.length+' 条累计提示</summary><p class="reportNote">'+(p.legacy?'旧草稿：仅记录最近一次可用检查。':'首次检查 '+p.first+' 条 · 检查版本 '+p.versions)+' · '+p.entries.filter(x=>x.remaining).length+' 条仍待复核</p>'+
- (p.entries.length?p.entries.map(x=>'<div class="reportError"><div class="row"><span><i class="reviewSwatch" data-kind="'+x.kind+'"></i> '+esc(guidedCategoryLabel(x.kind))+' / '+esc(x.name)+'</span><span class="reportStatus">'+(x.remaining?'仍待复核':'未再检出')+(x.soft?' · 原提示需复核':'')+'</span></div><p class="reportOriginal">'+esc(x.context.before)+'<mark>'+esc(x.context.word)+'</mark>'+esc(x.context.after)+'</p><p>'+esc(x.msg)+'</p></div>').join(''):'<p class="reportNote">未记录规则提示。</p>')+'<p class="reportNote">'+esc(p.structure)+'</p></details>').join('');
- return '<section class="coachReport"><small>WRITING REVIEW / 学习报告</small><h2>See your progress.</h2><p class="reportNote">'+report.words+' words · '+report.reviewed+' 个写作阶段已复核</p><div class="reportMetrics"><div class="reportMetric"><b>'+report.total+'</b><small>累计提示</small></div><div class="reportMetric"><b>'+report.resolved+'</b><small>未再检出</small></div><div class="reportMetric"><b>'+report.remaining+'</b><small>仍待复核</small></div></div><h3>分类统计</h3><table class="reportTable"><thead><tr><th>类型</th><th>累计</th><th>未再检出</th><th>待复核</th></tr></thead><tbody>'+report.categories.map(c=>'<tr><td><i class="reviewSwatch" data-kind="'+c.key+'"></i> '+esc(c.label)+'</td><td>'+c.total+'</td><td>'+c.resolved+'</td><td>'+c.remaining+'</td></tr>').join('')+'</tbody></table><h3>逐段错误记录</h3>'+detail+'<h3>下次练习重点</h3><p>'+esc(focus)+'</p><p class="reportNote">统计为本地规则提示，不是老师确认的错误数或写作评分。同一段落、同类规则和相同词语按出现次数去重；未再检出可能是修改、删除或词典调整。内容、逻辑与用词恰当性仍需人工复核。'+(report.legacy?' 部分旧草稿缺少早期检查记录。':'')+'</p><div class="coachActions"><button onclick="downloadGuidedReport('+(historyIndex===null?'null':historyIndex)+')">导出学习报告 ↓</button></div></section>'
+ (p.entries.length?p.entries.map(x=>'<div class="reportError"><div class="row"><span><i class="reviewSwatch" data-kind="'+x.kind+'"></i> '+esc(guidedCategoryLabel(x.kind))+' / '+esc(x.name)+'</span><span class="reportStatus">'+(x.remaining?'仍待复核':'未再检出')+(x.advice?' · 写作建议':x.soft?' · 原提示需复核':'')+'</span></div><p class="reportOriginal">'+esc(x.context.before)+'<mark>'+esc(x.context.word)+'</mark>'+esc(x.context.after)+'</p><p>'+esc(x.msg)+'</p></div>').join(''):'<p class="reportNote">未记录规则提示。</p>')+'<p class="reportNote">'+esc(p.structure)+'</p></details>').join('');
+ return '<section class="coachReport"><small>WRITING REVIEW / 学习报告</small><h2>See your progress.</h2><p class="reportNote">'+report.words+' words · '+report.reviewed+' 个写作阶段已复核 · '+(report.advice||0)+' 条表达或内容建议</p><div class="reportMetrics"><div class="reportMetric"><b>'+report.total+'</b><small>累计提示</small></div><div class="reportMetric"><b>'+report.resolved+'</b><small>未再检出</small></div><div class="reportMetric"><b>'+report.remaining+'</b><small>仍待复核</small></div></div><h3>分类统计</h3><table class="reportTable"><thead><tr><th>类型</th><th>累计</th><th>未再检出</th><th>待复核</th></tr></thead><tbody>'+report.categories.map(c=>'<tr><td><i class="reviewSwatch" data-kind="'+c.key+'"></i> '+esc(c.label)+'</td><td>'+c.total+'</td><td>'+c.resolved+'</td><td>'+c.remaining+'</td></tr>').join('')+'</tbody></table><h3>逐段错误记录</h3>'+detail+'<h3>下次练习重点</h3><p>'+esc(focus)+'</p><p class="reportNote">统计为本地规则提示，不是老师确认的错误数或写作评分。同一段落、同类规则和相同词语按出现次数去重；未再检出可能是修改、删除或词典调整。内容、逻辑与用词恰当性仍需人工复核。'+(report.legacy?' 部分旧草稿缺少早期检查记录。':'')+'</p><div class="coachActions"><button onclick="downloadGuidedReport('+(historyIndex===null?'null':historyIndex)+')">导出学习报告 ↓</button></div></section>'
 }
 function reportText(report,title){
- return [title,'Quill · 写作学习报告',report.words+' 词 / '+report.reviewed+' 个写作阶段','累计提示 '+report.total+' / 未再检出 '+report.resolved+' / 待复核 '+report.remaining,'',...report.categories.map(c=>c.label+'：累计 '+c.total+'，未再检出 '+c.resolved+'，待复核 '+c.remaining),'',...report.paragraphs.flatMap(p=>[p.name+' · '+p.label,...p.entries.map(x=>guidedCategoryLabel(x.kind)+' / '+x.name+' ['+(x.remaining?'待复核':'未再检出')+']\n'+x.context.before+'【'+x.context.word+'】'+x.context.after+'\n'+x.msg),p.structure,'']),'本地规则提示，不等于经确认的错误或写作评分。'+(report.legacy?'部分旧稿仅有最近一次检查。':'')].join('\n')
+ return [title,'Quill · 写作学习报告',report.words+' 词 / '+report.reviewed+' 个写作阶段','累计提示 '+report.total+' / 未再检出 '+report.resolved+' / 待复核 '+report.remaining,'',...report.categories.map(c=>c.label+'：累计 '+c.total+'，未再检出 '+c.resolved+'，待复核 '+c.remaining),'',...report.paragraphs.flatMap(p=>[p.name+' · '+p.label,...p.entries.map(x=>guidedCategoryLabel(x.kind)+' / '+x.name+' ['+(x.advice?'写作建议 · ':'')+(x.remaining?'待复核':'未再检出')+']\n'+x.context.before+'【'+x.context.word+'】'+x.context.after+'\n'+x.msg),p.structure,'']),'本地规则提示，不等于经确认的错误或写作评分。'+(report.legacy?'部分旧稿仅有最近一次检查。':'')].join('\n')
 }
 function downloadGuidedReport(index=null){
  const entry=index===null?null:d.history[index],report=index===null?guidedReport(guidedState()):entry?.coachReport;
  if(!report)return;
  const blob=new Blob([reportText(report,entry?.title||topic())],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),link=document.createElement('a');
  link.href=url;link.download='Quill-writing-report.txt';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)
+}
+// The new coaching checks are conservative, local and explainable. Content and style
+// suggestions are optional self-checks, not assertions of a semantic error.
+function guidedScan(p,state){
+ const text=p.text,issues=scan(text);
+ const add=(id,pos,word,msg,advice=false,soft=false)=>{
+  if(!word||pos<0||issues.some(x=>x.id===id&&x.p===pos))return;
+  issues.push({id,p:pos,w:word,name:rules[id][0],msg,soft:advice||soft,advice,ignore:false})
+ };
+ const re=(id,pattern,msg,soft=false)=>{for(const m of text.matchAll(pattern))add(id,m.indices[1][0],m[1],msg,false,soft)};
+ re(verbPatternRule,/\b(?:enjoy|enjoys|enjoyed|avoid|avoids|avoided|finish|finishes|finished|mind|minds|minded)\s+(to\s+[a-z]+)\b/dgi,'检查动词搭配：这里的动词后通常接动词 -ing 形式，而不是 to + 动词。',true);
+ re(prepositionRule,/\binterested\s+(on|at|about)\b/dgi,'表达对某事感兴趣通常使用 interested in。',true);
+ re(prepositionRule,/\bgood\s+(in)\s+(?:math|maths|science|english|sports|drawing|swimming)\b/dgi,'表达擅长某项技能时，通常使用 good at。',true);
+ const sentences=[...text.matchAll(/[^.!?\n]+(?:[.!?]+["'”’)]*|$)/g)].map(m=>({p:m.index+m[0].search(/\S/),text:m[0].trim()})).filter(x=>/[A-Za-z]/.test(x.text));
+ for(const q of sentences){
+  const body=q.text.replace(/[.!?]+["'”’)]*$/,'').trim(),words=body.match(/[A-Za-z]+(?:['-][A-Za-z]+)*/g)||[];
+  if(/^(because|although|even though|unless|while|if|when)\s+/i.test(body)&&/[.!]$/.test(q.text)&&!/[,:;]/.test(body)&&!/\b(?:then|but|so)\b/i.test(body)&&words.length>=3&&words.length<=15){
+   add(fragmentRule,q.p,q.text,'这句话以从属连接词开头，可能只有从句。检查是否有独立的主句；对话或刻意的简短表达可以保留。',false,true)
+  }
+  if(words.length>Math.max(25,d.g*5))add(sentenceLengthRule,q.p,q.text,'这句话包含 '+words.length+' 个词。读一遍，检查是否需要拆成更清楚的句子；长句不一定有错。',true);
+ }
+ if(skill()[0]==='叙事'){
+  const pastSet=new Set(['went','saw','ate','ran','played','walked','opened','closed','finished','looked','asked','answered','said','found','took','came','felt']);
+  const presentSet=new Set(['go','see','eat','run','play','walk','open','close','finish','look','ask','answer','say','find','take','come','feel']);
+  for(let i=1;i<sentences.length;i++){
+   const a=sentences[i-1].text.match(/^\s*(I|we|they)\s+([a-z]+)\b/i),b=sentences[i].text.match(/^\s*(I|we|they)\s+([a-z]+)\b/i);
+   if(a&&b&&a[1].toLowerCase()===b[1].toLowerCase()&&pastSet.has(a[2].toLowerCase())&&presentSet.has(b[2].toLowerCase())&&!/\b(now|today|every|usually|always|tomorrow|next|still)\b/i.test(sentences[i].text)){
+    add(tenseShiftRule,sentences[i].p+b[0].lastIndexOf(b[2]),b[2],'前一句描述过去的动作，这一句使用现在时。它们是否发生在同一时间？如果是，检查时态是否一致。',true)
+   }
+  }
+ }
+ for(let i=2;i<sentences.length;i++){
+  const start=x=>(x.text.match(/^[a-z]+(?:\s+[a-z]+)?/i)||[''])[0].toLowerCase();
+  const k=start(sentences[i]);if(k&&k===start(sentences[i-1])&&k===start(sentences[i-2])){
+   add(openingRepeatRule,sentences[i].p,sentences[i].text.slice(0,k.length),'连续三句使用相同的开头。可以尝试从时间、动作或原因开始，但有意重复也可以保留。',true);break
+  }
+ }
+ const vague=[...text.matchAll(/\b(?:things?|stuff|very good|very nice)\b/gi)];
+ if(vague.length>=2){const m=vague[1];add(vagueRule,m.index,m[0],'这一段有多处较笼统的词语。试着用一个具体的人、物、动作或感受表达你的意思。',true)}
+ if(coachPlan()&&sentences.length&&state.steps.indexOf(p)>0&&state.steps.indexOf(p)<state.steps.length-1){
+  const words=text.match(/[A-Za-z]+/g)||[];
+  const signals=structureSignals(text,'body',[]);
+  const missing=['理由','具体例子','解释例子与观点的联系'].filter((_,j)=>!signals[j]);
+  if(missing.length&&words.length>=8){
+   const q=sentences[sentences.length-1];
+   add(paragraphGoalRule,q.p,q.text,'段落自查：是否已经写清 '+missing.join('、')+'？本地规则只识别常见表达线索，不能判断你是否真的遗漏；若已表达清楚，可以忽略。',true)
+  }
+ }
+ return issues.sort((a,b)=>a.p-b.p||Number(!!a.advice)-Number(!!b.advice)||Number(a.soft)-Number(b.soft)||b.w.length-a.w.length)
 }
 function guidedCanCheck(p){return (p.text.match(/[A-Za-z]+(?:['-][A-Za-z]+)*/g)||[]).length>=3}
 function guidedCanAdvance(p){return guidedCanCheck(p)&&p.reviewed===p.text}
@@ -1408,13 +1475,13 @@ function guidedUpdateActions(p){
 function guidedAdvance(){
  const state=guidedState(),p=state.steps[state.index];
  if(!guidedCanAdvance(p))return;
- if(guidedIssues.length&&!confirm('当前仍有 '+guidedIssues.length+' 条批改提示。确认已复核并继续吗？'))return;
+ const pending=guidedIssues.filter(x=>!x.advice);if(pending.length&&!confirm('当前仍有 '+pending.length+' 条纠错提示。确认已复核并继续吗？'))return;
  guidedApprove()
 }
 function guidedCheck(){
  const state=guidedState(),p=state.steps[state.index];
  if(!guidedCanCheck(p)){ $('#guidedStatus').textContent='请先尝试写一个至少三个英文单词的句子。';$('#guidedText').focus();return }
- const issues=scan(p.text);recordGuidedReview(p,issues);p.reviewed=p.text;p.approved=false;d.seen=[...new Set([...d.seen,...issues.map(x=>x.id)])];
+ const issues=guidedScan(p,state);recordGuidedReview(p,issues);p.reviewed=p.text;p.approved=false;d.seen=[...new Set([...d.seen,...issues.filter(x=>!x.advice).map(x=>x.id)])];
  d.spellWords??=[];for(const x of issues)if(x.id===6&&usual.has(x.w.toLowerCase())&&!d.spellWords.includes(x.w.toLowerCase()))d.spellWords.push(x.w.toLowerCase());
  d.a=guidedEssay(state);save();showGuidedReview(p,issues);$('#guidedReviewBar').scrollIntoView({block:'nearest',behavior:'smooth'})
 }
@@ -1422,16 +1489,17 @@ let guidedIssues=[],guidedCorrectionAnchor=null;
 // Merge overlapping issue ranges, so the original text appears exactly once.
 // Numeric issue IDs are the only values used in HTML attributes.
 function guidedHighlightHTML(text,issues){
- const spans=issues.map((x,j)=>({start:Math.max(0,x.p),end:Math.min(text.length,x.p+x.w.length),ids:[j]})).filter(v=>v.end>v.start).sort((a,b)=>a.start-b.start||b.end-a.end);
- const groups=[];
- for(const span of spans){const last=groups[groups.length-1];if(last&&span.start<last.end){last.end=Math.max(last.end,span.end);last.ids.push(...span.ids)}else groups.push(span)}
- let pos=0,html='';
- for(const group of groups){
-  const cats=group.ids.map(i=>guidedCategory(issues[i])),kind=['spelling','grammar','punctuation','capitalization','wording'].find(k=>cats.includes(k))||'grammar';
-  html+=esc(text.slice(pos,group.start))+'<mark role="button" tabindex="0" aria-haspopup="dialog" data-kind="'+kind+'" data-issues="'+group.ids.join(',')+'">'+esc(text.slice(group.start,group.end))+'</mark>';
-  pos=group.end
+ const ranges=issues.map((x,j)=>({start:Math.max(0,x.p),end:Math.min(text.length,x.p+x.w.length),j})).filter(v=>v.end>v.start);
+ const bounds=[...new Set([0,text.length,...ranges.flatMap(x=>[x.start,x.end])])].sort((a,b)=>a-b);
+ let html='';
+ for(let i=0;i<bounds.length-1;i++){
+  const start=bounds[i],end=bounds[i+1],part=esc(text.slice(start,end)),ids=ranges.filter(x=>x.start<=start&&x.end>=end).map(x=>x.j);
+  if(!ids.length){html+=part;continue}
+  ids.sort((a,b)=>Number(!!issues[a].advice)-Number(!!issues[b].advice)||issues[a].w.length-issues[b].w.length);
+  const kind=guidedCategory(issues[ids[0]]),advice=ids.every(j=>issues[j].advice);
+  html+='<mark role="button" tabindex="0" aria-haspopup="dialog" data-kind="'+kind+'" data-advice="'+advice+'" data-issues="'+ids.join(',')+'">'+part+'</mark>'
  }
- return html+esc(text.slice(pos))
+ return html
 }
 function guidedCloseCorrection(){const panel=$('#guidedCorrection');if(panel)panel.hidden=true;guidedCorrectionAnchor=null}
 function guidedEdit(j){
@@ -1447,7 +1515,7 @@ function guidedOpenCorrection(mark,keyboard=false){
  const ids=mark.dataset.issues.split(',').map(Number).filter(j=>guidedIssues[j]);if(!ids.length)return;
  if(guidedCorrectionAnchor===mark&&!panel.hidden){if(keyboard)panel.querySelector('button')?.focus();return}
  guidedCorrectionAnchor=mark;
- panel.innerHTML='<div class="correctionHead"><b>WRITING COACH · 纠错提示</b><button type="button" aria-label="关闭纠错提示" onclick="guidedCloseCorrection()">×</button></div><div class="correctionWord">'+esc(mark.textContent)+'</div>'+ids.map(j=>{const x=guidedIssues[j];return '<div class="correctionItem"><small>'+esc(guidedCategoryLabel(guidedCategory(x)))+' / '+esc(x.name)+(x.soft?' · 请复核':'')+'</small><p>'+esc(x.msg)+'</p></div>'}).join('')+'<div class="correctionActions"><button class="go" onclick="guidedEdit('+ids[0]+')">修改此处</button>'+ids.filter(j=>guidedIssues[j].ignore).map(j=>'<button onclick="guidedIgnore('+j+')">加入个人词典</button>').join('')+'</div>';
+ panel.innerHTML='<div class="correctionHead"><b>WRITING COACH · 纠错提示</b><button type="button" aria-label="关闭纠错提示" onclick="guidedCloseCorrection()">×</button></div><div class="correctionWord">'+esc(mark.textContent)+'</div>'+ids.map(j=>{const x=guidedIssues[j];return '<div class="correctionItem" data-advice="'+!!x.advice+'"><small>'+esc(guidedCategoryLabel(guidedCategory(x)))+' / '+esc(x.name)+(x.advice?' · 写作建议':x.soft?' · 请复核':'')+'</small><p>'+esc(x.msg)+'</p></div>'}).join('')+'<div class="correctionActions"><button class="go" onclick="guidedEdit('+ids[0]+')">修改此处</button>'+ids.filter(j=>guidedIssues[j].ignore).map(j=>'<button onclick="guidedIgnore('+j+')">加入个人词典</button>').join('')+'</div>';
  panel.hidden=false;
  const r=mark.getBoundingClientRect(),w=panel.offsetWidth,h=panel.offsetHeight;
  panel.style.left=Math.max(12,Math.min(innerWidth-w-12,r.left))+'px';
@@ -1473,11 +1541,12 @@ function guidedStructure(p,state){
  return missing.length?'自查：系统尚未识别 '+missing.join('、')+' 的明显线索。请检查内容是否已经表达完整；不需要刻意使用固定句式。':'已检测到这一段的结构线索。请再确认表达是否清楚、合理。'
 }
 function showGuidedReview(p,issues){
- const state=guidedState();guidedIssues=issues;guidedCloseCorrection();
+ guidedIssues=issues;guidedCloseCorrection();
  const marked=$('#guidedMarked'),t=$('#guidedText');
  marked.innerHTML=guidedHighlightHTML(p.text,issues);marked.hidden=false;t.hidden=true;$('#guidedReviewBar').hidden=false;
- $('#guidedReview').innerHTML='<div class="coachReview"><h3>Review this paragraph.</h3><small>本地规则检查 · 可能漏检或误报</small>'+guidedLegend(issues)+(issues.length?'<details><summary>查看全部 '+issues.length+' 条纠错提示</summary>'+issues.map((x,j)=>'<div class="coachIssue"><div><button onclick="guidedLocate('+j+')">'+esc(x.w)+'</button><small class="issueType">'+esc(guidedCategoryLabel(guidedCategory(x)))+' / '+esc(x.name)+'</small></div><p>'+esc(x.msg)+(x.ignore?' <button onclick="guidedIgnore('+j+')">加入个人词典</button>':'')+'</p></div>').join('')+'</details>':'<p>当前规则未发现明显的拼写或语法问题。</p>')+'<div class="coachSelf">'+esc(guidedStructure(p,state))+'</div><p class="coachFeedback">直接悬停或点击原文高亮词语，查看纠错原因；选择「修改此处」自行修改，再提交检查。若确认提示不适用，可以保留自己的表达。</p></div>';
- guidedUpdateActions(p);$('#guidedStatus').textContent=issues.length?'请复核高亮提示，修改后可再次批改；确认后点击下一段。':'本段已批改，可以点击下一段。'
+ const findings=reportFindings(p.text,issues),advice=findings.filter(x=>x.advice).length,checks=findings.length-advice;
+ $('#guidedReviewSummary').textContent=findings.length?checks+' 条纠错提示 · '+advice+' 条写作建议 · 悬停或点击高亮':'本段未检出明显问题';
+ $('#guidedReview').innerHTML='';guidedUpdateActions(p);$('#guidedStatus').textContent=''
 }
 function guidedApprove(){
  const state=guidedState(),p=state.steps[state.index];
