@@ -214,7 +214,8 @@ main:has(.coachStudio){width:min(1000px,94%)}
 .coachMarked mark[data-kind="capitalization"]{background:#e1eee5;text-decoration-color:#638b72}
 .coachMarked mark[data-kind="structure"]{background:#f0eee7;text-decoration-color:#9a937b}
 .coachMarked mark[data-kind="sentence"]{background:#e6edf1;text-decoration-color:#718797}
-.coachMarked mark[data-advice=true]{text-decoration-style:dotted}
+.coachMarked mark[data-advice=true]{background:transparent;text-decoration:underline dotted #9b947e 1.5px;text-underline-offset:5px}
+.coachMarked mark[data-check=true][data-advice=false]{text-decoration-style:dashed}
 .coachReviewBar .reviewLegend{margin:0;gap:6px 10px}
 .reviewSwatch[data-kind=structure]{background:#ded8c8}.reviewSwatch[data-kind=sentence]{background:#c6d8df}
 .correctionItem[data-advice=true] small{color:#8a7855}
@@ -256,7 +257,16 @@ main:has(.coachStudio){width:min(1000px,94%)}
 .correctionItem strong,.reportError strong{font-weight:600;color:#345744}
 .coachCorrection .correctionItem small{font-weight:600;color:#52705d}
 .coachCorrection button{font-size:12px;padding:5px 9px;border-radius:6px}
-.coachCorrection .correctionActions{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.coachCorrection .correctionActions{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.coachCorrection{width:min(320px,calc(100vw - 24px));padding:13px 15px;border-radius:10px}
+.coachCorrection .correctionHead{margin-bottom:8px}.coachCorrection .correctionHead b{font-size:10px;letter-spacing:1px;color:#849186}
+.compactType{font-size:12px;font-weight:600;color:#41634e}.compactType span{font-weight:400;color:#849186}
+.compactDiff{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:10px 0;font:23px/1.35 Georgia,serif;overflow-wrap:anywhere}
+.compactBefore{color:#a45e54;text-decoration:line-through;white-space:pre-wrap}.compactArrow{color:#9aa69b;font-size:17px}.compactAfter{color:#246744;white-space:pre-wrap}
+.compactAction{font-size:17px;font-weight:600;margin:9px 0;color:#274f39}
+.compactReason{font-size:13px;margin:7px 0;color:#405b4b;overflow-wrap:anywhere}
+.compactExample{border-top:1px solid #e7ebe4;padding-top:7px;margin-top:10px;font-size:12px;color:#728176}.compactExample p{font:16px/1.5 Georgia;margin:6px 0;color:#304f3d}
+.compactNav{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:10px;font-size:11px;color:#839186}.compactNav button{padding:2px 10px}.compactDictionary{background:transparent;border-color:transparent;color:#718278}
 .coachReview details{margin-top:10px;white-space:normal}
 @media(max-width:600px){.coachMarked{font-size:24px;height:40vh}}
 .coachBottomHint{padding:8px 0;font-size:14px;color:#53705e}.coachBottomHint p{margin:4px 0}.coachBottomHint b{color:#194f40}
@@ -676,7 +686,7 @@ const extra=splitSet("her hers us hi ok monday tuesday wednesday thursday friday
 let personal=new Set(d.personal||[])
 function known(w){return extra.has(w)||personal.has(w)||dictOK&&lexicon.has(w)}
 const map=s=>new Map(s.split(' ').map(x=>x.split(':')))
-const usual=map("teh:the thier:their recieve:receive recieved:received wierd:weird freind:friend freinds:friends alot:a_lot becouse:because becuase:because beacuse:because becuse:because becaus:because becasue:because shcool:school schol:school schooll:school scool:school enviroment:environment definately:definitely writting:writing langauge:language grammer:grammar speling:spelling speeling:spelling spellling:spelling seperate:separate beautifull:beautiful beautifuly:beautifully beatiful:beautiful beutiful:beautiful buetiful:beautiful alway:always tommorow:tomorrow tomorow:tomorrow yesturday:yesterday importent:important imporant:important importnat:important diffcult:difficult familly:family realy:really studing:studying runing:running happyness:happiness adress:address libray:library libary:library happend:happened peaple:people poeple:people studnet:student studnets:students intresting:interesting wich:which whith:with plese:please exampel:example corect:correct enought:enough acheive:achieve successfull:successful")
+const usual=map("hapy:happy happpy:happy tommorow:tomorrow teh:the thier:their recieve:receive recieved:received wierd:weird freind:friend freinds:friends alot:a_lot becouse:because becuase:because beacuse:because becuse:because becaus:because becasue:because shcool:school schol:school schooll:school scool:school enviroment:environment definately:definitely writting:writing langauge:language grammer:grammar speling:spelling speeling:spelling spellling:spelling seperate:separate beautifull:beautiful beautifuly:beautifully beatiful:beautiful beutiful:beautiful buetiful:beautiful alway:always tommorow:tomorrow tomorow:tomorrow yesturday:yesterday importent:important imporant:important importnat:important diffcult:difficult familly:family realy:really studing:studying runing:running happyness:happiness adress:address libray:library libary:library happend:happened peaple:people poeple:people studnet:student studnets:students intresting:interesting wich:which whith:with plese:please exampel:example corect:correct enought:enough acheive:achieve successfull:successful")
 const contractions=map("dont:don't doesnt:doesn't isnt:isn't arent:aren't didnt:didn't shouldnt:shouldn't couldnt:couldn't wouldnt:wouldn't wont:won't havent:haven't hasnt:hasn't wasnt:wasn't werent:weren't im:I'm ive:I've theyre:they're youre:you're")
 const odd=map('goed:went eated:ate runned:ran writed:wrote buyed:bought maked:made taked:took goed:went comed:came bringed:brought thinked:thought seeed:saw speaked:spoke finded:found catched:caught teached:taught swimmed:swam childrens:children childs:children mouses:mice mans:men womans:women peoples:people tooths:teeth foots:feet')
 const base=splitSet('go do have like play want eat run need love think write watch walk read help make take drink study learn work live try use enjoy stay travel know see come feel look get start stop finish give tell buy bring swim sing dance speak sleep visit talk say believe teach ride jump listen understand ask prefer spend practice carry wear arrive leave keep win find drive grow put sit draw build clean rain seem mean matter protect choose agree disagree')
@@ -1372,7 +1382,7 @@ function correctionTeaching(text,x){
  const keep=v=>/^[A-Z]/.test(raw)&&v?v.charAt(0).toUpperCase()+v.slice(1):v;
  const r=rules[x.id]||[];
  let correct='',why=x.msg,how='',example='',conditional=!!x.soft;
- const ing=v=>({run:'running',swim:'swimming',sit:'sitting',get:'getting',stop:'stopping',begin:'beginning',lie:'lying',die:'dying',tie:'tying',make:'making',write:'writing',have:'having',take:'taking'}[v]||(/[^e]e$/.test(v)?v.slice(0,-1)+'ing':v+'ing'));
+ const ing=v=>({run:'running',swim:'swimming',sit:'sitting',get:'getting',stop:'stopping',begin:'beginning',plan:'planning',shop:'shopping',skip:'skipping',jog:'jogging',drop:'dropping',cut:'cutting',put:'putting',set:'setting',hit:'hitting',let:'letting',forget:'forgetting',prefer:'preferring',admit:'admitting',lie:'lying',die:'dying',tie:'tying',make:'making',write:'writing',have:'having',take:'taking',see:'seeing',agree:'agreeing',dye:'dyeing',be:'being'}[v]||(/[^e]e$/.test(v)?v.slice(0,-1)+'ing':v+'ing'));
  if([0,1,cap].includes(x.id)){
   correct=raw.charAt(0).toUpperCase()+raw.slice(1);how='把首字母改为大写。';example=x.id===1?'I like reading.':x.id===cap?'We study English.':'She likes reading.';
  }else if(x.id===6){
@@ -1431,7 +1441,7 @@ function correctionTeaching(text,x){
  }else if(x.id===join){
   how='将两个独立句子用句号分开，或使用逗号加合适的连接词。';example='It rained, so I stayed home.';
  }else if(x.id===verbPatternRule){
-  const verb=w.replace(/^to\s+/,'');correct=ing(verb);how='使用动词 -ing 形式，而不是 to + 动词。';example='I enjoy reading.';
+  const verb=w.replace(/^to\s+/,'');const candidate=ing(verb);correct=!dictOK||known(candidate)?candidate:'';how='使用动词 -ing 形式，而不是 to + 动词。';example='I enjoy reading.';
  }else if(x.id===prepositionRule){
   correct=/interested\s+$/i.test(before)?'in':/good\s+$/i.test(before)?'at':'';how='记住词组搭配，再确认意思符合原句。';example='interested in science / good at swimming';
  }else if(x.id===fragmentRule){
@@ -1446,8 +1456,58 @@ function correctionTeaching(text,x){
   const missing=x.msg.split('？')[0];
   how='回到本段任务：先明确理由，再写一个具体发生的例子，最后回答「这个例子为什么能支持我的理由？」；已经写到的部分不必重复。';example='Reason → Specific example → Explain the connection.';
  }
+ if(correct===raw)correct='';
  if(!how)how='根据上面的规则检查这处表达，再自己修改。';
  return {correct,why,how,example,conditional}
+}
+// Compact feedback: one finding at a time, concrete replacement, one teaching sentence.
+function compactCorrection(text,x){
+ const t=correctionTeaching(text,x),w=x.w.toLowerCase().replaceAll('’',"'");
+ const before=text.slice(Math.max(0,x.p-100),x.p),after=text.slice(x.p+x.w.length,x.p+x.w.length+80);
+ let reason=t.how,correct=t.correct,action='',sure=!x.soft&&!x.advice;
+ if(x.id===0)reason='句子的第一个单词要大写。';
+ else if(x.id===1)reason='英文中的「我」永远写作大写 I。';
+ else if(x.id===cap)reason='星期、月份、语言名称等专有名称需要大写。';
+ else if(x.id===6){
+  if(usual.has(w)){reason='这个单词拼写有误，注意正确的字母顺序。';sure=true}
+  else reason=correct?'词典提示这些可能的拼写，请根据原意选择。':'词典没有收录这个词；确认拼写，或保留正确的人名、术语。';
+ }else if(x.id===2){
+  const subject=(before.match(/\b(?:he|she|it|i|we|you|they|(?:my|your|his|her|the|our|their|a)\s+\w+)\s+(?:(?:always|never|usually|often|sometimes|really|also|already|just|not)\s+)?$/i)||[])[0]?.trim().split(/\s+/).filter(v=>!/^(always|never|usually|often|sometimes|really|also|already|just|not)$/i.test(v)).join(' ');
+  reason=subject&&correct?'主语 '+subject+' 与动词形式不匹配；一般现在时应使用 '+correct+'。':'一般现在时中，动词要与主语的单复数一致。';
+ }else if(x.id===3)reason='be 动词要与主语和时间一致。';
+ else if(x.id===4)reason=correct?'根据后一个词的开头读音，这里应使用 '+correct+'。':t.how;
+ else if(x.id===7||x.id===aux){
+  const trigger=(before.match(/\b(can|could|should|will|would|might|must|may|shall|did|does|do|can't|couldn't|shouldn't|won't|wouldn't|mustn't|didn't|doesn't|don't)\s+(?:(?:always|never|usually|often|sometimes|really|also|already|just|not)\s+)?$/i)||[])[1];
+  reason=(trigger|| (x.id===7?'情态动词':'助动词'))+' 后使用动词原形。';if(w==='to')action='删去 to';
+ }else if(x.id===part)reason='have、has 或 had 后使用过去分词。';
+ else if(x.id===past||x.id===tenseShiftRule)reason='如果两个动作都发生在过去，应统一使用过去式；时间改变时可以保留。';
+ else if(x.id===count)reason='这里表示多个物品时，可数名词需要用复数。';
+ else if(x.id===apost)reason='缩写中省略的字母需要用撇号表示。';
+ else if(x.id===comp)reason='这个词已经是比较级或最高级，不需要再加 more 或 most。';
+ else if(x.id===irregular)reason='这是不规则变化，请记住正确形式。';
+ else if(x.id===8&&w!=='.'){action='句末补上标点';reason='陈述句用句号，直接问句用问号。'}
+ else if(x.id===space&&correct&&correct.endsWith(' ')){action='标点后加空格';reason='英文标点与后面的单词之间通常留一个空格。'}
+ else if(x.id===space&&/^\s+[,.;:!?]$/.test(x.w)){action='删除标点前的空格';reason='英文标点紧贴前一个单词。'}
+ else if(x.id===5){action='删去一个重复词';reason='相邻单词重复了；如果不是刻意强调，保留一个即可。'}
+ else if(x.id===conj){action='检查多余连接词';reason='这里通常不需要同时使用这两个连接词。'}
+ else if(x.id===join){action='用句号或连接词分开';reason='两个完整句子不能只用逗号连接。'}
+ else if(x.id===verbPatternRule){const verb=(before.match(/\b(enjoy|enjoys|enjoyed|avoid|avoids|avoided|finish|finishes|finished|mind|minds|minded)\s+$/i)||[])[1];reason=(verb||'这个动词')+' 后通常接动词的 -ing 形式。'}
+ else if(x.id===prepositionRule)reason=/interested\s+$/i.test(before)?'固定搭配是 interested in。':/good\s+$/i.test(before)?'表示擅长时用 good at。':t.how;
+ else if(x.id===fragmentRule){action='补充完整主句';reason='这个句子可能只写了原因或条件，还需要告诉读者发生了什么。'}
+ else if(x.id===sentenceLengthRule){action='尝试拆成两句';reason='这句话信息较多，可以让每句只表达一个主要意思。'}
+ else if(x.id===openingRepeatRule){action='换一种句子开头';reason='连续三句开头相同，试试从时间、地点或动作开始。'}
+ else if(x.id===vagueRule){action='换成具体细节';reason='你指的是哪件事、哪种活动或哪种感受？'}
+ else if(x.id===paragraphGoalRule){action='补充本段的论证';reason=x.msg.split('？')[0].replace(/^段落自查：/,'')+'？如果已经表达清楚，可以保留原文。'}
+ const mode=x.advice?'advice':sure?'error':'check';
+ return {mode,correct,action,reason,example:t.example,detail:t.why}
+}
+function compactCorrectionHTML(text,x){
+ const c=compactCorrection(text,x),raw=x.w,display=v=>esc(String(v).replace(/ $/,' ␣'));
+ const diff=c.correct&&!c.action?'<div class="compactDiff"><span class="compactBefore">'+display(raw)+'</span><span class="compactArrow">→</span><span class="compactAfter">'+display(c.correct)+'</span></div>':
+ '<div class="compactAction">'+esc(c.action||'检查这处表达')+'</div>';
+ const label=c.mode==='advice'?'写作建议':c.mode==='check'?'参考改法':'纠错';
+ return '<div class="compactIssue" data-mode="'+c.mode+'"><div class="compactType">'+esc(x.name)+' <span>· '+label+'</span></div>'+diff+'<p class="compactReason">'+esc(c.reason)+'</p>'+
+ (c.example?'<details class="compactExample"><summary>参考例句</summary><p>'+esc(c.example)+'</p></details>':'')+'</div>'
 }
 function correctionTeachingHTML(t){
  if(!t)return '';
@@ -1591,9 +1651,9 @@ function guidedHighlightHTML(text,issues){
  for(let i=0;i<bounds.length-1;i++){
   const start=bounds[i],end=bounds[i+1],part=esc(text.slice(start,end)),ids=ranges.filter(x=>x.start<=start&&x.end>=end).map(x=>x.j);
   if(!ids.length){html+=part;continue}
-  ids.sort((a,b)=>Number(!!issues[a].advice)-Number(!!issues[b].advice)||issues[a].w.length-issues[b].w.length);
-  const kind=guidedCategory(issues[ids[0]]),advice=ids.every(j=>issues[j].advice);
-  html+='<mark role="button" tabindex="0" aria-haspopup="dialog" data-kind="'+kind+'" data-advice="'+advice+'" data-issues="'+ids.join(',')+'">'+part+'</mark>'
+  ids.sort((a,b)=>Number(!!issues[a].advice)-Number(!!issues[b].advice)||Number(!!issues[a].soft)-Number(!!issues[b].soft)||issues[a].w.length-issues[b].w.length);
+  const kind=guidedCategory(issues[ids[0]]),advice=ids.every(j=>issues[j].advice),check=ids.every(j=>issues[j].soft||issues[j].advice);
+  html+='<mark role="button" tabindex="0" aria-haspopup="dialog" data-kind="'+kind+'" data-advice="'+advice+'" data-check="'+check+'" data-issues="'+ids.join(',')+'">'+part+'</mark>'
  }
  return html
 }
@@ -1606,12 +1666,22 @@ function guidedEdit(j){
  t.scrollIntoView({block:'nearest',behavior:'smooth'})
 }
 function guidedLocate(j){guidedEdit(j)}
-function guidedOpenCorrection(mark,keyboard=false){
+function guidedOpenCorrection(mark,keyboard=false,index=0){
  const panel=$('#guidedCorrection');if(!panel||!mark)return;
  const ids=mark.dataset.issues.split(',').map(Number).filter(j=>guidedIssues[j]);if(!ids.length)return;
- if(guidedCorrectionAnchor===mark&&!panel.hidden){if(keyboard)panel.querySelector('button')?.focus();return}
- guidedCorrectionAnchor=mark;
- panel.innerHTML='<div class="correctionHead"><b>WRITING COACH · 纠错提示</b><button type="button" aria-label="关闭纠错提示" onclick="guidedCloseCorrection()">×</button></div><div class="correctionWord">'+esc(mark.textContent)+'</div>'+ids.map(j=>{const x=guidedIssues[j];return '<div class="correctionItem" data-advice="'+!!x.advice+'"><small>'+esc(guidedCategoryLabel(guidedCategory(x)))+' / '+esc(x.name)+(x.advice?' · 写作建议':x.soft?' · 请复核':'')+'</small><p><strong>原文：</strong>'+esc(x.w)+'</p>'+correctionTeachingHTML(correctionTeaching(guidedState().steps[guidedState().index].text,x))+'</div>'}).join('')+'<div class="correctionActions"><button class="go" onclick="guidedEdit('+ids[0]+')">修改此处</button>'+ids.filter(j=>guidedIssues[j].ignore).map(j=>'<button onclick="guidedIgnore('+j+')">加入个人词典</button>').join('')+'</div>';
+ if(guidedCorrectionAnchor===mark&&!panel.hidden&&index===0){if(keyboard)panel.querySelector('button')?.focus();return}
+ guidedCorrectionAnchor=mark;guidedCorrectionPage=Math.max(0,Math.min(index,ids.length-1));renderCompactPopup(ids,keyboard)
+}
+let guidedCorrectionPage=0;
+function guidedPopupPage(delta){
+ const mark=guidedCorrectionAnchor;if(!mark)return;
+ const ids=mark.dataset.issues.split(',').map(Number).filter(j=>guidedIssues[j]);
+ guidedCorrectionPage=Math.max(0,Math.min(guidedCorrectionPage+delta,ids.length-1));renderCompactPopup(ids,false)
+}
+function renderCompactPopup(ids,keyboard){
+ const panel=$('#guidedCorrection'),mark=guidedCorrectionAnchor;if(!panel||!mark||!ids.length)return;
+ const j=ids[guidedCorrectionPage],x=guidedIssues[j],p=guidedState().steps[guidedState().index];
+ panel.innerHTML='<div class="correctionHead"><b>QUILL / REVIEW</b><button type="button" aria-label="关闭纠错提示" onclick="guidedCloseCorrection()">×</button></div>'+compactCorrectionHTML(p.text,x)+'<div class="correctionActions"><button type="button" class="go" onclick="guidedEdit('+j+')">修改此处</button>'+(x.ignore?'<button type="button" class="compactDictionary" onclick="guidedIgnore('+j+')">保留词语</button>':'')+'</div>'+(ids.length>1?'<div class="compactNav"><button type="button" onclick="guidedPopupPage(-1)" '+(guidedCorrectionPage===0?'disabled':'')+' aria-label="上一条提示">‹</button><span>'+(guidedCorrectionPage+1)+' / '+ids.length+'</span><button type="button" onclick="guidedPopupPage(1)" '+(guidedCorrectionPage===ids.length-1?'disabled':'')+' aria-label="下一条提示">›</button></div>':'');
  panel.hidden=false;
  const r=mark.getBoundingClientRect(),w=panel.offsetWidth,h=panel.offsetHeight;
  panel.style.left=Math.max(12,Math.min(innerWidth-w-12,r.left))+'px';
@@ -1641,7 +1711,7 @@ function showGuidedReview(p,issues){
  const marked=$('#guidedMarked'),t=$('#guidedText');
  marked.innerHTML=guidedHighlightHTML(p.text,issues);marked.hidden=false;t.hidden=true;$('#guidedReviewBar').hidden=false;
  const findings=reportFindings(p.text,issues),advice=findings.filter(x=>x.advice).length,checks=findings.length-advice;
- $('#guidedReviewSummary').textContent=findings.length?checks+' 条纠错提示 · '+advice+' 条写作建议 · 悬停或点击高亮':'本段未检出明显问题';
+ $('#guidedReviewSummary').textContent=findings.length?checks+' 处需检查'+(advice?' · '+advice+' 条建议':'')+' · 点击高亮查看':'本段未检出明显问题';
  $('#guidedReview').innerHTML='';guidedUpdateActions(p);$('#guidedStatus').textContent=''
 }
 function guidedApprove(){
