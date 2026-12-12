@@ -26,6 +26,87 @@
 .writing header{padding-top:0}
 @media(max-width:860px){.writing{display:flex;flex-direction:column;gap:6px}.writing>div,.writing aside{width:100%}#bankPanel{position:static;max-height:none;order:2}.writing section{padding:14px}.writing .paper{height:36vh;min-height:210px}.writing footer{margin:10px 0}.writing section>.row{gap:7px}.writing section>.row>button{padding:8px 11px}.entry button{padding:8px 12px}}
 @media(min-width:861px){.writing #toWords{display:none}}
+.planHead{padding:22px 0 2px}
+.planHead h1{font-size:clamp(32px,4vw,44px);margin:6px 0}
+.planHead p{margin:0 0 6px;font-size:14px}
+#planProgress{display:flex;align-items:center;gap:12px;font-size:14px;font-weight:600}
+#planProgress progress{accent-color:#247559;width:128px;height:10px}
+.planning{gap:20px}
+.planning>div,.writing>div{min-width:0}
+.canvas{background-color:#fbfcf9;background-image:radial-gradient(#d7ded5 0.85px,transparent 1px);background-size:15px 15px;padding:21px 12px;border:1px solid #dbe1d5;border-radius:20px}
+.topicNode{position:relative;background:#194f40;color:#fffefa;border-radius:16px;font:21px/1.24 Georgia;text-align:center;padding:12px 22px;width:fit-content;max-width:96%;margin:0 auto 17px;overflow-wrap:anywhere}
+.ideaTree{--line:#94ab9e;--stem:17px;--rail:1.5px;--gap:10px;--paper:#e0f0e5;--ink:#22553f;white-space:normal;cursor:default}
+.stem{position:relative;width:64%;margin:auto}
+.fork{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));position:relative;margin-top:calc(2 * var(--stem))}
+.fork:before,.finish:after{content:'';position:absolute;left:calc(50% / var(--n));right:calc(50% / var(--n));height:var(--rail);background:var(--line);top:calc(-1 * var(--stem))}
+.stem:first-child:after,.limb:before,.finish:before,.limb .idea+.idea:before,.topicNode:after{content:'';width:var(--rail);background:var(--line);height:calc(var(--stem) + 1px);position:absolute;left:50%;bottom:100%}
+.topicNode:after{top:100%;height:17px;width:1.5px;background:#94ab9e}
+.stem:first-child:after{top:100%}
+.limb{position:relative;padding:0 var(--gap);--paper:#fff0d8;--ink:#814922}
+.limb:nth-child(2){--paper:#e8e7fa;--ink:#4c477e}
+.limb:nth-child(3){--paper:#dfedf8;--ink:#264c6c}
+.limb .idea+.idea{margin-top:var(--stem)}
+.idea{position:relative;border-radius:14px;background:var(--paper);color:var(--ink);padding:10px 14px 12px;overflow-wrap:anywhere}
+.idea.target{outline:2px solid var(--ink);outline-offset:1px}
+.ideaTop{display:flex;gap:8px;align-items:center;font-size:14px}
+.ideaTop span{font:italic bold 14px Georgia;opacity:.8}
+.ideaTop small{margin-left:auto;font-weight:bold}
+.idea label{display:block;color:inherit;line-height:1.4;margin:3px 0 7px}
+.idea textarea{position:static;display:block;height:54px;padding:6px 9px;font:15px/1.4 Arial,sans-serif;background:#ffffffed;color:#153f37;border:1px solid #0001;border-radius:8px;resize:vertical;min-height:52px}
+.idea textarea:focus{outline:1px solid var(--ink)}
+.idea textarea::selection{color:white;background:#28694d}
+.idea textarea::placeholder{color:#778884;font-family:Georgia;font-style:italic}
+.pins{display:flex;flex-wrap:wrap;gap:4px}
+.pins>*{background:#ffffffbc;color:var(--ink);padding:3px 8px;margin-top:6px;font:14px/1.25 Georgia;border:1px solid #0001;border-radius:14px;overflow-wrap:anywhere;max-width:100%}
+.finish{margin-top:calc(2 * var(--stem))}
+.finish:after{left:11%;right:11%}
+.fork:has(+.finish) .limb:after{content:'';position:absolute;top:100%;left:50%;width:var(--rail);background:var(--line);height:calc(var(--stem) + 1px)}
+.fork:has(+.finish) .limb{display:flex;flex-direction:column}
+.fork:has(+.finish) .limb .idea:last-child{flex:1}
+#destination{font-size:13px;font-weight:600;margin:8px 0 0;color:#8f431e}
+.entry button[aria-pressed=true]{background:#205845;color:white}
+.reference{margin-bottom:14px;border:1px solid #d7ded6;background:#fffefa;padding:10px 14px;border-radius:16px}
+.reference button,.drafts button{font-size:13px;padding:6px 10px;overflow-wrap:anywhere}
+#overview{max-height:38vh;overflow:auto;scrollbar-width:thin;padding:8px 0 2px}
+.smallTree{--stem:10px;--gap:5px}
+.smallTree .idea{padding:6px 10px;border-radius:9px}
+.smallTree .ideaTop,.smallTree .ideaTop span{font-size:12px}
+.smallTree p{font:16px/1.3 Georgia;margin:1px 0;white-space:pre-wrap}
+.smallTree .pins span{font-size:13px;margin-top:3px}
+.drafts{margin:0 0 18px}
+.drafts button{display:block;margin:7px 0;text-align:left}
+.planning footer{position:sticky;bottom:0;background:#f7f6eff5;padding:10px 0;z-index:2}
+#jumpBank,#jumpBack{display:none}
+main:has(.writing) header:not(.planHead){padding:18px 0 0}
+@media(max-width:860px){
+ .planning{display:block}
+ #jumpBank,#jumpBack{display:inline-block;font-size:13px;padding:6px 10px}
+ .planning footer{gap:6px}
+ .planning #planHint{font-size:12px}
+ #jumpBack{margin-top:8px}
+}
+@media(max-width:620px){
+ .canvas{padding:14px 9px}
+ .ideaTree{--stem:12px;--gap:0px}
+ .stem{width:100%}
+ .fork{display:block;border-left:2px solid var(--line);margin:0 0 0 12px;padding:12px 0 12px 14px}
+ .fork:before,.finish:after,.finish:before,.stem:first-child:after,.fork:has(+.finish) .limb:after{display:none}
+ .limb:before{top:18px;left:-14px;height:2px;width:14px}
+ .limb+.limb{margin-top:12px}
+ .limb .idea+.idea{margin-left:15px}
+ .finish{margin:0}
+ .planning footer{position:static}
+ .planning #planHint{order:-1;flex-basis:100%}
+ .topicNode{font-size:19px}
+ .smallTree .fork{padding:8px 0 8px 10px}
+ .smallTree .limb:before{width:10px;left:-10px}
+ .smallTree .ideaTop{gap:4px}
+ #overview{max-height:33vh}
+ #jumpBank{position:sticky;bottom:6px}
+}
+.smallWords{display:none}
+@media(max-width:860px){.smallWords{display:inline-block;font-size:12px;padding:3px 7px;border:0;color:inherit;background:#ffffffab}}
+@media(max-width:620px){.idea textarea{font-size:16px}.planning footer{padding-bottom:14px}}
 </style>
 <nav><b class=logo>Quill<em>.</em></b><small>本地检查 · 作文不上传</small><div><button onclick="setup()">写作室</button> <button id=bank onclick="library()"></button></div></nav><main></main><div id=tip hidden></div>
 <script src="./lexicon.js"></script>
@@ -44,10 +125,157 @@ const sets=[
 function group(){return sets[d.g<=2?0:d.g<=4?1:d.g<=6?2:3]}
 function skill(){return group()[d.k]}
 function topic(){return d.t.trim()||skill()[2+d.i]}
-function setup(){let a=skill();show(`<header><small>01　/　写作准备</small><h1>Find your <em>voice.</em></h1>选一个你想聊的话题，用英文写下自己的想法。
+// A plan contains a central idea, its branches and an optional closing thought.
+const promptSets={
+ 描写:['我想写的｜你要描写谁或什么？｜I see',
+ [['样子｜它有什么颜色或形状？｜looks like'],['感受｜摸起来、听起来或感觉如何？｜feels like']]],
+ 小故事:['谁和哪里｜事情发生在哪里？有谁？｜One day',
+ [['开始｜先发生了什么？｜First'],['经过｜后来呢？｜Then'],['结尾｜最后发生了什么？｜At last']]],
+ 故事:['故事背景｜谁在什么地方？｜One afternoon',
+ [['起因｜发生了什么事？｜At first'],['经过｜主人公做了什么？｜After that'],['结局｜结果如何？｜In the end']]],
+ 叙事:['人物与目标｜谁想完成什么？故事从哪里开始？｜I hoped to',
+ [['冲突｜什么阻碍了主人公？｜Without warning','反应｜一个动作或一句话，表现当时的感受。｜My heart raced'],
+ ['转折｜哪个决定改变了局面？｜At that moment','结果｜行动带来了什么结果？｜As soon as']],
+ '人物的变化｜和开头相比，主人公有什么不同？｜I realized that'],
+ 观点:['我的选择｜你更支持哪种选择？｜I prefer',
+ [['理由一｜第一个好处是什么？｜One reason is'],['理由二｜还有什么不同的好处？｜Another reason is']]],
+ 步骤:['说明对象｜读者将学会什么？｜How to',
+ [['第一步｜开始时需要什么？｜First'],['下一步｜接下来做什么？｜Next'],['最后一步｜如何知道已经完成？｜Finally']]],
+ 观点论证:['我的立场｜直接回答题目，你支持什么？｜I believe',
+ [['理由一｜你最看重的好处或问题是什么？｜One reason is','具体例子一｜哪件具体的事能说明第一个理由？｜For example'],
+ ['理由二｜换个角度，还有什么影响？｜Another reason is','具体例子二｜谁会受到影响？生活中会发生什么？｜For instance']],
+ '总结观点｜把两个理由连起来，为什么值得这样做？｜For these reasons'],
+ 说明:['中心意思｜你最想让读者明白什么？｜The main idea',
+ [['要点一｜先解释一个原因或过程。｜One factor','例子一｜什么事实能说明这一点？｜For example'],
+ ['要点二｜还有哪个原因或过程？｜In addition','例子二｜举一个不同的例子。｜For instance']],
+ '意义与影响｜这件事为什么重要？｜As a result'],
+ 议论文:['核心主张｜你希望读者接受什么主张？｜I argue that',
+ [['论据｜哪条事实能支持主张？｜According to','推理｜证据与主张之间有什么联系？｜This suggests that'],
+ ['反方观点｜持不同意见的人会怎样反驳？｜Some may argue','回应｜可以承认什么，又如何回应？｜Nevertheless']],
+ '结论｜权衡两方后，你的判断是什么？｜On balance'],
+ 分析:['分析角度｜你想比较哪两种视角？｜A key difference',
+ [['视角一｜第一种理解是什么？｜From one perspective','证据一｜哪个细节支持它？｜This is evident in'],
+ ['视角二｜第二种理解有何不同？｜In contrast','证据二｜用另一个细节说明它。｜For instance']],
+ '综合判断｜差异说明了什么？｜Taken together']
+}
+function planKey(){return JSON.stringify([d.g,d.k,topic()])}
+function outline(){
+ const kind=skill()[0],type=kind==='叙事'&&d.g<5?(d.g<3?'小故事':'故事'):kind==='说明'&&d.g<5?'步骤':kind
+ const [root,trees,end]=promptSets[type]
+ const labels=[root,...trees.flat(),...(end?[end]:[])].map(x=>x.split('｜'))
+ let i=0
+ return {labels,branches:trees.map(col=>col.map(()=>++i)),end:end?i+1:null}
+}
+d.plans??={}
+d.projects??={}
+d.currentKey??=planKey()
+function switchProject(){
+ let key=planKey()
+ if(key===d.currentKey)return
+ if(d.a||d.seen.length)d.projects[d.currentKey]={a:d.a,seen:d.seen,spellFixed:d.spellFixed,spellWords:d.spellWords||[]}
+ let previous=d.projects[key]
+ d.a=previous?.a||'';d.seen=previous?.seen||[];d.spellFixed=previous?.spellFixed||false;d.spellWords=previous?.spellWords||[]
+ delete d.projects[key];d.currentKey=key;save()
+}
+function getPlan(){
+ return d.plans[planKey()]??={...outline(),notes:[],pins:[],theme:chooseTheme(topic())}
+}
+function meaningful(note){
+ return typeof note==='string'&&/[\p{L}\p{N}]/u.test(note)
+}
+function remaining(plan){return plan.labels.filter((_,i)=>!meaningful(plan.notes[i])).length}
+let focusedIdea=0
+function treeHTML(plan,edit=false,interactive=false){
+ function piece(i){
+ const [label,prompt,lead]=plan.labels[i],note=plan.notes[i]||''
+ return `<div class="idea" ${edit?'id="node'+i+'"':''}><div class="ideaTop"><span>${String(i+1).padStart(2,'0')}</span><b>${esc(label)}</b>${edit?'<button class="smallWords" type="button" onclick="focusIdea('+i+');goToWords()">选词 ↓</button><small id="tick'+i+'"></small>':''}</div>${edit?
+ `<label for="idea${i}">${esc(prompt)}</label><textarea id="idea${i}" aria-label="${esc(label)}" placeholder="${esc(lead)} …" rows="2" spellcheck="false" autocomplete="off" maxlength="220" onfocus="focusIdea(${i})" oninput="noteIdea(${i},this.value)">${esc(note)}</textarea><div id="pins${i}" class="pins"></div>`:
+ `<p>${esc(note)}</p><div class="pins">${(plan.pins[i]||[]).map((w,j)=>interactive?'<button type="button" title="插入正文" onmousedown="event.preventDefault()" onclick="insertExpression(getPlan().pins['+i+']['+j+'])">＋ '+esc(w)+'</button>':'<span>'+esc(w)+'</span>').join('')}</div>`}</div>`
+ }
+ return `<div class="ideaTree ${edit?'largeTree':'smallTree'}"><div class="stem">${piece(0)}</div><div class="fork" style="--n:${plan.branches.length}">${plan.branches.map(col=>'<div class="limb">'+col.map(piece).join('')+'</div>').join('')}</div>${plan.end?'<div class="stem finish">'+piece(plan.end)+'</div>':''}</div>`
+}
+function planLesson(){
+ switchProject()
+ let a=getPlan(),j=a.labels.findIndex((v,i)=>!meaningful(a.notes[i]))
+ focusedIdea=j<0?0:j
+ show(`<header class=planHead><small>02　/　思维导图　·　Grade ${d.g}　·　${skill()[0]}</small>
+ <div class=row><h1>Map your <em>ideas.</em></h1><div id=planProgress aria-live=polite></div></div>
+ <p>每一格写下自己的想法，中英文关键词都可以。选中一格，再从表达助手收藏想用的词。</p></header>
+ <div class="writing planning"><div><div class="canvas"><div class="topicNode" lang="en">${esc(topic())}</div>${treeHTML(a,true)}</div>
+ <footer><button onclick="setup()">← 返回选题</button><button id=jumpBank onclick="goToWords()">表达助手 ↓</button><small id=planHint></small><button id=writeNow class=go onclick="openWritingEditor()">${d.a?'继续':'开始'}写作 →</button></footer></div>${bankHTML(true)}</div>`)
+ chosenTheme=a.theme;wordView=0;paintWords()
+ a.labels.forEach((_,i)=>renderPins(i))
+ focusIdea(focusedIdea);refreshProgress()
+}
+function focusIdea(i){
+ const a=getPlan()
+ focusedIdea=i
+ a.labels.forEach((_,j)=>$('#node'+j).classList.toggle('target',i===j))
+ $('#destination').textContent='收藏到 '+String(i+1).padStart(2,'0')+' · '+a.labels[i][0]
+ updatePinButtons()
+}
+function updatePinButtons(){
+ const picked=getPlan().pins[focusedIdea]||[]
+ activeWords.forEach((w,i)=>{
+ let b=$('#pinWord'+i),present=picked.includes(w)
+ b.textContent=present?'✓ 已收藏':'＋ 收藏'
+ b.setAttribute('aria-pressed',present)
+ b.setAttribute('aria-label',(present?'取消收藏 ':'收藏 ')+w)
+ })
+}
+function togglePin(termIdx){
+ let a=getPlan(),list=a.pins[focusedIdea]??=[],w=activeWords[termIdx]
+ let i=list.indexOf(w)
+ if(i===-1)list.push(w);else list.splice(i,1)
+ save();renderPins(focusedIdea);updatePinButtons();refreshProgress()
+}
+function removePin(i,j){
+ getPlan().pins[i].splice(j,1);save();renderPins(i);updatePinButtons();refreshProgress()
+}
+function renderPins(i){
+ $('#pins'+i).innerHTML=(getPlan().pins[i]||[]).map((w,j)=>`<button type=button title="取消收藏" onclick="removePin(${i},${j})">${esc(w)} ×</button>`).join('')
+}
+function noteIdea(i,v){
+ getPlan().notes[i]=v;save();refreshProgress()
+}
+function refreshProgress(){
+ let a=getPlan(),total=a.labels.length,left=remaining(a)
+ a.labels.forEach((_,i)=>$('#tick'+i).textContent=meaningful(a.notes[i])?'✓':'')
+ $('#planProgress').innerHTML='<progress aria-label="完成进度" max="'+total+'" value="'+(total-left)+'"></progress> '+(total-left)+' / '+total+' 格'
+ $('#writeNow').disabled=left>0
+ $('#planHint').textContent=(saved?'已自动保存':'仅本次有效')+(left?' · 还差 '+left+' 格':' · 导图已完成')
+}
+function mapReference(){
+ return `<div class="reference"><div class=row><b>我的思维导图</b>${getPlan().pins.some(arr=>arr?.length)?'<small>点击收藏词可插入正文</small>':''}<div><button id=foldMap aria-expanded="true" onclick="toggleReference()">收起</button> <button onclick="planLesson()">修改导图</button></div></div><div id=overview>${treeHTML(getPlan(),false,true)}</div></div>`
+}
+function toggleReference(){
+ const view=$('#overview'),b=$('#foldMap')
+ view.hidden=!view.hidden;b.textContent=view.hidden?'展开':'收起';b.setAttribute('aria-expanded',!view.hidden)
+}
+function themeChanged(idx){
+ chosenTheme=idx;getPlan().theme=idx;save();paintWords()
+}
+function draftKeys(){
+ return [...new Set([d.currentKey,...Object.keys(d.plans),...Object.keys(d.projects)])].filter(k=>d.plans[k]?.notes.some(meaningful)||d.plans[k]?.pins.some(a=>a?.length)||d.projects[k]?.a||(k===d.currentKey&&d.a))
+}
+function drafts(){
+ let keys=draftKeys()
+ return keys.length?`<details class="drafts"><summary>未完成的导图与作文 · ${keys.length}</summary>${keys.map((k,i)=>{const [grade,kind,title]=JSON.parse(k);return '<button onclick="loadDraft('+i+')">G'+grade+' · '+esc(sets[grade<=2?0:grade<=4?1:grade<=6?2:3][kind][0])+'　'+esc(title)+'</button>'}).join('')}</details>`:''
+}
+function loadDraft(i){
+ const [grade,kind,title]=JSON.parse(draftKeys()[i])
+ d.g=grade;d.k=kind;let index=skill().slice(2).indexOf(title);d.i=Math.max(0,index);d.t=index<0?title:''
+ planLesson()
+}
+function returnToIdea(){
+ const node=$('#idea'+focusedIdea)
+ node.focus({preventScroll:true});node.scrollIntoView({block:'center'})
+}
+
+function setup(){let a=skill();show(`<header><small>01　/　选题与目标</small><h1>Find your <em>voice.</em></h1>选好题目，先画思维导图，再用英文写作。
 <svg viewBox="0 0 220 150"><circle cx="110" cy="80" r="62" fill="#ffdd83"/><g stroke="#173f35" stroke-width="3" stroke-linejoin="round"><path fill="white" d="M18 102L187 19L135 132L86 105L60 129L64 100Z"/><path fill="#89bf9b" d="M60 129L64 100L187 19L86 105Z"/><path fill="none" d="M21 130Q30 110 47 133T87 138" stroke-dasharray="5 5"/><path d="M36 31v26M23 44h26M193 85v18M184 94h18"/></g></svg></header>
 <section><div class=row><select aria-label="年级" onchange="d.g=+this.value;d.k=d.i=0;d.t='';setup()">${Array.from({length:12},(_,j)=>`<option value=${j+1} ${d.g===j+1?'selected':''}>Grade ${j+1}</option>`).join('')}</select><div>${group().map((v,j)=>`<button class="${j===d.k?'on':''}" onclick="d.k=${j};d.i=0;d.t='';setup()">${v[0]}</button>`).join(' ')}</div></div><p class=hint>本次目标　${a[1]}</p>
-<h2>选择一个题目</h2><article>${a.slice(2).map((v,j)=>`<button class="${!d.t.trim()&&d.i===j?'choice':''}" onclick="d.i=${j};d.t='';setup()"><small>0${j+1}　${!d.t.trim()&&d.i===j?'✓':''}</small>${v}</button>`).join('')}</article><input spellcheck=false placeholder="或输入自己的英文题目…" oninput="d.t=this.value;document.querySelectorAll('article button').forEach((b,j)=>b.classList.toggle('choice',!d.t.trim()&&j===d.i));save()"></section><footer><small>${d.a?'已有草稿，切换题目会保留正文。': '建议写 '+(d.g*20)+' 词左右，可自由调整。'}</small><button class=go onclick="openWritingEditor()">${d.a?'继续':'开始'}写作　→</button></footer>${wordPanel()}`);$('input').value=d.t}
+<h2>选择一个题目</h2><article>${a.slice(2).map((v,j)=>`<button class="${!d.t.trim()&&d.i===j?'choice':''}" onclick="d.i=${j};d.t='';setup()"><small>0${j+1}　${!d.t.trim()&&d.i===j?'✓':''}</small>${v}</button>`).join('')}</article><input spellcheck=false placeholder="或输入自己的英文题目…" oninput="d.t=this.value;document.querySelectorAll('article button').forEach((b,j)=>b.classList.toggle('choice',!d.t.trim()&&j===d.i));save()"></section><footer><small>建议写 ${d.g*20} 词左右 · 按题目分别保存导图和正文</small><button class=go onclick="planLesson()">制作思维导图　→</button></footer>${drafts()}${wordPanel()}`);$('input').value=d.t}
 const rules=[
 ['句首大写',/(?:^|[.!?]\s+|\n)\s*([a-z])/g,'英文句子的第一个字母需要大写。','___ like music.','i','I'],
 ['代词大写',/\b(i)\b/g,'表示“我”的代词 I 在句中也要大写。','Sam and ___ ran home.','I','i'],
@@ -404,13 +632,15 @@ function voice(){
  return moves[d.g<3?0:d.g<5?[1,2,3][d.k]:d.g<=6?4+d.k:7+d.k]
 }
 function goToWords(){$('#bankPanel').scrollIntoView({block:'start'})}
-function bankHTML(){
- return `<aside id="bankPanel"><div class="row"><b>表达助手</b><small lang="en">WORD BANK</small></div>
- <select id="themeSelect" aria-label="词汇主题" onchange="chosenTheme=+this.value;paintWords()"><option value="-1">按文体推荐 · 选择主题</option>${shelf.map(([title],idx)=>'<option value="'+idx+'">'+title+'</option>').join('')}</select>
+function bankHTML(planning=false){
+ return `<aside id="bankPanel" data-stage="${planning?'plan':'essay'}"><div class="row"><b>表达助手</b><small lang="en">WORD BANK</small></div>
+ ${planning?'<div id="destination" aria-live="polite"></div><button id=jumpBack onclick="returnToIdea()">回到当前节点 ↑</button>':''}
+ <select id="themeSelect" aria-label="词汇主题" onchange="themeChanged(+this.value)"><option value="-1">按文体推荐 · 选择主题</option>${shelf.map(([title],idx)=>'<option value="'+idx+'">'+title+'</option>').join('')}</select>
  <div class="switch"><button id="tabWords" onclick="wordView=0;paintWords()">进阶单词</button><button id="tabPhrases" onclick="wordView=1;paintWords()">实用短语</button></div>
- <div id="wordList"></div><small id="usage">先读例句，挑一两个贴切的表达就好。插入前请把光标放在想写的位置。</small></aside>`
+ <div id="wordList"></div><small id="usage">${planning?'收藏的词会跟着这个节点进入写作页。请在每格写下自己的想法。':'先读例句，挑一两个贴切的表达就好。插入前请把光标放在想写的位置。'}</small></aside>`
 }
 function paintWords(){
+ const planning=$('#bankPanel').dataset.stage==='plan'
  $('#themeSelect').value=chosenTheme
  $('#tabWords').setAttribute('aria-pressed',wordView===0)
  $('#tabPhrases').setAttribute('aria-pressed',wordView===1)
@@ -422,13 +652,14 @@ function paintWords(){
  let i=activeWords.push(term)-1
  let sentence=example.replace('~',term),j=sentence.toLowerCase().indexOf(term.toLowerCase())
  let sample=j<0?esc(sentence):esc(sentence.slice(0,j))+'<em>'+esc(sentence.slice(j,j+term.length))+'</em>'+esc(sentence.slice(j+term.length))
- return `<div class="entry"><div><b lang="en">${esc(term)}</b><button type="button" aria-label="插入 ${esc(term)}" title="把表达插入正文" onmousedown="event.preventDefault()" onclick="putWord(${i})">＋ 插入</button></div><small>${esc(meaning)}</small><p lang="en">${sample}</p></div>`
+ return `<div class="entry"><div><b lang="en">${esc(term)}</b>${planning?`<button id="pinWord${i}" type="button" onclick="togglePin(${i})">＋ 收藏</button>`:`<button type="button" aria-label="插入 ${esc(term)}" title="把表达插入正文" onmousedown="event.preventDefault()" onclick="putWord(${i})">＋ 插入</button>`}</div><small>${esc(meaning)}</small><p lang="en">${sample}</p></div>`
  }).join('')
  }
  $('#wordList').innerHTML=(specific?groupHTML(specific,'主题用语'):'<small>未匹配到具体主题，可从上方手动选择。</small>')+groupHTML(pair,'G'+d.g+' · '+pair[0])
+ if(planning)updatePinButtons()
 }
 function prepareWordBank(){
- wordView=0;chosenTheme=chooseTheme(topic());undoWord=null
+ wordView=0;chosenTheme=getPlan().theme;undoWord=null
  paintWords()
 }
 function insertedText(value,pos,term){
@@ -438,8 +669,9 @@ function insertedText(value,pos,term){
  if(start&&['for example','for instance','on the other hand','as a result','in contrast','to begin with','a moment later','to my surprise','little by little','at last','before I knew it','all of a sudden','without warning'].includes(term)&&!/^\s*,/.test(after))text+=','
  return (/[a-z0-9”")\]]$/i.test(before)||/[,;:!?\.]$/.test(before)?' ':'')+text+(/^[a-z0-9“"(]/i.test(after)?' ':'')
 }
-function putWord(i){
- const t=$('textarea'),p=t.selectionEnd,term=activeWords[i],text=insertedText(t.value,p,term)
+function putWord(i){insertExpression(activeWords[i])}
+function insertExpression(term){
+ const t=$('textarea'),p=t.selectionEnd,text=insertedText(t.value,p,term)
  if(t.value.length+text.length>t.maxLength){$('#wordStatus').textContent='文章已达长度限制。';return}
  undoWord={value:t.value,start:t.selectionStart,end:p,scroll:t.scrollTop}
  t.focus({preventScroll:true});t.setRangeText(text,p,p,'end')
@@ -459,13 +691,13 @@ function resetWordUndo(){
  undoWord=null;$('#wordStatus').textContent='';$('#undoTerm').hidden=true
 }
 
-function openWritingEditor(){show(`<header><small>02　/　Grade ${d.g}　·　${skill()[0]}</small><p><strong>${esc(topic())}</strong></p>${skill()[1]}</header><div class="writing"><div><section><div class=row><small id=count></small><div class=wordActions><button id=toWords onclick="goToWords()">表达助手 ↓</button><button onclick="check()">检查文章</button></div></div><div class=paper><div id=mirror aria-hidden=true></div><textarea aria-label="英文作文" spellcheck=false autocorrect=off autocomplete=off autocapitalize=off maxlength=20000 placeholder="Start writing here…" oninput="resetWordUndo();updateEssay()" onscroll="sync()" onmousemove="hover(event)" onclick="hover(event)" onmouseleave="$('#tip').hidden=true"></textarea></div><div class=wordActions><small id=wordStatus aria-live=polite></small><button hidden id=undoTerm onclick="restoreWord()">撤销插入</button></div><small>${dictOK?"本地词典已加载":"词典未加载，请刷新。当前仅检查语法和写作规范。"} · 规则可能漏检或误报。悬停或点按高亮查看提示，可自行判断是否采纳。</small><div id=notes></div></section><footer><button onclick="setup()">← 选题</button><button id=send class=go disabled onclick="submitDraft()">提交文章 →</button></footer></div>${bankHTML()}</div>`);$('textarea').value=d.a;checked=false;updateEssay();prepareWordBank()}
+function openWritingEditor(){if(remaining(getPlan()))return planLesson();switchProject();show(`<header><small>03　/　写作　·　Grade ${d.g}　·　${skill()[0]}</small><p><strong>${esc(topic())}</strong></p>${skill()[1]}</header><div class="writing"><div>${mapReference()}<section><div class=row><small id=count></small><div class=wordActions><button id=toWords onclick="goToWords()">表达助手 ↓</button><button onclick="check()">检查文章</button></div></div><div class=paper><div id=mirror aria-hidden=true></div><textarea aria-label="英文作文" spellcheck=false autocorrect=off autocomplete=off autocapitalize=off maxlength=20000 placeholder="Start writing here…" oninput="resetWordUndo();updateEssay()" onscroll="sync()" onmousemove="hover(event)" onclick="hover(event)" onmouseleave="$('#tip').hidden=true"></textarea></div><div class=wordActions><small id=wordStatus aria-live=polite></small><button hidden id=undoTerm onclick="restoreWord()">撤销插入</button></div><small>${dictOK?"本地词典已加载":"词典未加载，请刷新。当前仅检查语法和写作规范。"} · 规则可能漏检或误报。悬停或点按高亮查看提示，可自行判断是否采纳。</small><div id=notes></div></section><footer><button onclick="planLesson()">← 修改导图</button><button id=send class=go disabled onclick="submitDraft()">提交文章 →</button></footer></div>${bankHTML()}</div>`);$('textarea').value=d.a;checked=false;updateEssay();prepareWordBank()}
 function sync(){$('#mirror').scrollTop=$('textarea').scrollTop}
 function updateEssay(){if(checked&&hits.some(x=>x.id===6)&&d.seen.includes(6))d.spellFixed=true;d.a=$('textarea').value;save();$('#tip').hidden=true;$('#count').textContent=(d.a.match(/[A-Za-z]+(?:['-][A-Za-z]+)*/g)||[]).length+' words · '+(saved?'本浏览器自动保存':'仅本次有效');if(checked)check(false);else $('#mirror').textContent=d.a+'\n';sync()}
 function locate(j){let x=hits[j],t=$('textarea');t.focus();t.setSelectionRange(x.p,x.p+x.w.length);let m=$('mark[data-j="'+j+'"]');if(m)t.scrollTop=m.offsetTop-80}
 function hover(e){let t=$('#tip');t.hidden=true;for(let m of document.querySelectorAll('mark')){let r=m.getBoundingClientRect();if(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom){let x=hits[m.dataset.j];t.textContent=x.name+' · '+x.msg;t.hidden=false;t.style.left=Math.max(5,Math.min(innerWidth-t.offsetWidth-8,r.left))+'px';t.style.top=(r.bottom+130>innerHeight?r.top-t.offsetHeight-6:r.bottom+6)+'px';break}}}
-function submitDraft(){check();if(hits.length&&!confirm('还有 '+hits.length+' 处提示，确认已复核并提交吗？'))return;d.queue=[...new Set([...d.queue,...d.seen])];d.history.unshift({title:topic(),a:d.a,seen:d.seen,left:hits.map(x=>x.id),goal:skill()[1],review:writing(d.a)});d.a='';d.seen=[];d.spellFixed=false;library(true)}
-function library(report=false){let u=d.history[0];show(`<header><small>03　/　回顾与训练</small><h1>${report?'Nicely <em>done.</em>':'Practice <em>room.</em>'}</h1></header>${report&&u?`<section><strong>${esc(u.title)}</strong><p>写作自评 · ${u.goal}</p><p>${esc(u.review?.stats||"")}</p><h2>本次复习重点</h2>${u.seen.map(i=>rules[i][0]+' · '+(u.left.includes(i)?'仍有提示':'本次未再检出')).join('<br>')||'未检出已覆盖的常见问题。'}<p>检查中出现的提示已加入再练习，供你巩固。</p></section>`:''}<section><div class=row><h2>待练习 · ${d.queue.length}</h2><button onclick="setup()">返回写作室</button></div>${d.queue.map(i=>`<p><button onclick="quiz(${i})">${rules[i][0]}　→</button></p>`).join('')||'暂无待练习项目。'}</section><h2>已提交的文章</h2>${d.history.map(u=>`<section><details><summary>${esc(u.title)}</summary>${esc(u.a)}<p>${esc(u.review?.stats||"")}</p>${(u.review?.tips||[]).map(t=>"<p>"+esc(t)+"</p>").join("")}</details></section>`).join('')}`)}
+function submitDraft(){check();if(hits.length&&!confirm('还有 '+hits.length+' 处提示，确认已复核并提交吗？'))return;d.queue=[...new Set([...d.queue,...d.seen])];d.history.unshift({title:topic(),a:d.a,seen:d.seen,left:hits.map(x=>x.id),goal:skill()[1],review:writing(d.a),plan:getPlan()});delete d.plans[planKey()];d.a='';d.seen=[];d.spellFixed=false;library(true)}
+function library(report=false){let u=d.history[0];show(`<header><small>04　/　回顾与训练</small><h1>${report?'Nicely <em>done.</em>':'Practice <em>room.</em>'}</h1></header>${report&&u?`<section><strong>${esc(u.title)}</strong><p>写作自评 · ${u.goal}</p><p>${esc(u.review?.stats||"")}</p><h2>本次复习重点</h2>${u.seen.map(i=>rules[i][0]+' · '+(u.left.includes(i)?'仍有提示':'本次未再检出')).join('<br>')||'未检出已覆盖的常见问题。'}<p>检查中出现的提示已加入再练习，供你巩固。</p></section>`:''}<section><div class=row><h2>待练习 · ${d.queue.length}</h2><button onclick="setup()">返回写作室</button></div>${d.queue.map(i=>`<p><button onclick="quiz(${i})">${rules[i][0]}　→</button></p>`).join('')||'暂无待练习项目。'}</section><h2>已提交的文章</h2>${d.history.map(u=>`<section><details><summary>${esc(u.title)}</summary>${u.plan?treeHTML(u.plan):''}${esc(u.a)}<p>${esc(u.review?.stats||"")}</p>${(u.review?.tips||[]).map(t=>"<p>"+esc(t)+"</p>").join("")}</details></section>`).join('')}`)}
 function quiz(i){let r=rules[i];if(i===6&&d.spellWords?.length&&usual.has(d.spellWords[0])){let w=d.spellWords[0];r=[...r];r[3]='Which spelling is correct?';r[4]=usual.get(w).replace('_',' ');r[5]=w}show(`<h2>${r[0]}</h2><section><strong>${r[3]}</strong><p>${[4,5].sort(()=>Math.random()-.5).map(j=>`<button onclick="answer(${i},${j})">${esc(r[j])}</button>`).join(' ')}</p><div id=result></div></section><button onclick="library()">返回练习</button>`)}
 function answer(i,j){if(j!==([5,4,4,5,4,5,4,5,4][i]??4)){$('#result').textContent='再试一次。'+rules[i][2];return}if(i===6&&d.spellWords?.length){d.spellWords.shift();if(d.spellWords.length){save();quiz(i);return}}d.queue=d.queue.filter(k=>k!==i);save();$('section').innerHTML='答对了！ '+rules[i][2]+(d.queue.length?'<p><button onclick="quiz(d.queue[0])">下一题 →</button></p>':' 本轮练习已完成。')}
 setup()
