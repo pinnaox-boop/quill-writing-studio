@@ -249,7 +249,11 @@ main:has(.coachStudio){width:min(1000px,94%)}
 .coachCorrection .correctionHead b{font-size:12px;color:#62766b}
 .coachCorrection .correctionWord{font:22px/1.25 Georgia;color:#194f40;overflow-wrap:anywhere}
 .coachCorrection .correctionItem{font-size:13px;padding:7px 0;border-bottom:1px solid #e3e8e0}
-.coachCorrection .correctionItem p{margin:3px 0;overflow-wrap:anywhere}
+.coachCorrection .correctionItem p{margin:7px 0;overflow-wrap:anywhere}
+.correctionAnswer{display:flex;flex-direction:column;gap:3px;padding:8px 10px;background:#edf2e9;border-radius:6px;margin:7px 0}
+.correctionAnswer b{font:normal 20px/1.4 Georgia;color:#245b3e;white-space:pre-wrap;overflow-wrap:anywhere}
+.correctionExample{padding:7px 0;border-top:1px solid #e4e8e0}.correctionExample small,.correctionExample span{display:block}.correctionExample span{font:16px/1.45 Georgia;color:#365c49;margin-top:3px}
+.correctionItem strong,.reportError strong{font-weight:600;color:#345744}
 .coachCorrection .correctionItem small{font-weight:600;color:#52705d}
 .coachCorrection button{font-size:12px;padding:5px 9px;border-radius:6px}
 .coachCorrection .correctionActions{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
@@ -1362,13 +1366,105 @@ function reportContext(text,x){
  const left=Math.max(0,p-95),right=Math.min(text.length,end+95);
  return {before:(left?'…':'')+text.slice(left,p),word:text.slice(p,end),after:text.slice(end,right)+(right<text.length?'…':'')}
 }
+// Actionable feedback, with contextual replacements only when supported by the rule.
+function correctionTeaching(text,x){
+ const raw=x.w,w=raw.toLowerCase().replaceAll('’',"'"),before=text.slice(Math.max(0,x.p-100),x.p),after=text.slice(x.p+raw.length,x.p+raw.length+100);
+ const keep=v=>/^[A-Z]/.test(raw)&&v?v.charAt(0).toUpperCase()+v.slice(1):v;
+ const r=rules[x.id]||[];
+ let correct='',why=x.msg,how='',example='',conditional=!!x.soft;
+ const ing=v=>({run:'running',swim:'swimming',sit:'sitting',get:'getting',stop:'stopping',begin:'beginning',lie:'lying',die:'dying',tie:'tying',make:'making',write:'writing',have:'having',take:'taking'}[v]||(/[^e]e$/.test(v)?v.slice(0,-1)+'ing':v+'ing'));
+ if([0,1,cap].includes(x.id)){
+  correct=raw.charAt(0).toUpperCase()+raw.slice(1);how='把首字母改为大写。';example=x.id===1?'I like reading.':x.id===cap?'We study English.':'She likes reading.';
+ }else if(x.id===6){
+  const common=usual.get(w);
+  if(common){correct=keep(common.replaceAll('_',' '));how='对照正确拼写，自己重新输入这个单词。';conditional=false}
+  else{correct=suggest(w).split(' / ').filter(Boolean).map(keep).join(' / ');how='先确认想表达的意思，再选择符合语境的拼写；人名或术语不一定有错。';conditional=true}
+ }else if(x.id===2){
+  const single=/\b(?:he|she|it|(?:my|your|his|her|the|our|their|a)\s+(?:brother|sister|mom|mum|dad|mother|father|friend|teacher|dog|cat|school|student|boy|girl))\s+(?:(?:always|never|usually|often|sometimes|really|also|already|just|not)\s+)?$/i.test(before);
+  const plural=/\b(?:i|we|they|you|(?:my|your|his|her|the|our|their)\s+(?:parents|friends|teachers|dogs|cats|students|boys|girls|children|brothers|sisters))\s+(?:(?:always|never|usually|often|sometimes|really|also|already|just|not)\s+)?$/i.test(before);
+  if(single)correct=keep(w==="don't"?"doesn't":w==='are'?'is':thirds.has(w)?w:third(w));
+  if(plural)correct=keep(w==="doesn't"?"don't":w==='is'?'are':thirds.get(w)||w);
+  if(correct===raw)correct='';
+  how='先找主语，再判断单数或复数；一般现在时 he/she/it 后用第三人称单数形式。';example='She plays football. / They play football.';
+ }else if(x.id===3){
+  const subject=(before.match(/\b(i|you|we|they|he|she|it|there)\s+(?:(?:always|usually|really|also)\s+)?$/i)||[])[1]?.toLowerCase();
+  if(subject==='i')correct=w==='was'||w==='were'?'was':'am';
+  else if(['he','she','it'].includes(subject))correct=w==='was'||w==='were'?'was':'is';
+  else if(['you','we','they','there'].includes(subject))correct=w==='was'||w==='were'?'were':'are';
+  how='找出主语和时间，再选择合适的 be 动词。';example='I am happy. / She is happy. / They are happy.';
+ }else if(x.id===4){
+  if(w==='a'||w==='an')correct=x.msg.match(/(?:使用|用)\s+(an|a)\b/i)?.[1]||'';
+  how=/^[a-z]+s$/.test(w)&&/\b(?:a|an)\s+$/i.test(before)?'如果想说多个，就去掉 a/an；如果想说一个，就改用单数。':'读出后一个词的第一个音：元音音素前用 an，其他通常用 a。';
+  example='an apple / a book / an hour / a university';
+ }else if(x.id===7||x.id===aux){
+  correct=w==='to'?'':keep(forms.get(w)||'');how=w==='to'?'删掉情态动词后多余的 to，直接接动词原形。':'把这里的动词改为原形，不再加 -s 或 -ed。';example=x.id===7?'She can play football.':'Did he go home?';
+ }else if(x.id===past||x.id===tenseShiftRule){
+  correct=keep(pastMap.get(thirds.get(w)||w)||'');conditional=true;how='如果动作发生在过去，改为过去式；如果时间确实改变了，交代清楚时间。';example='Yesterday I went home and ate dinner.';
+ }else if(x.id===part){
+  correct=keep(({went:'gone',ate:'eaten',wrote:'written',saw:'seen',took:'taken',gave:'given',ran:'run',broke:'broken',chose:'chosen',drove:'driven',spoke:'spoken',drank:'drunk',swam:'swum',did:'done',came:'come'})[w]||'');how='have/has/had 后使用过去分词，而不是一般过去式。';example='She has written a story.';
+ }else if(x.id===irregular){
+  correct=keep(odd.get(w)||'');how='这个词是不规则变化，记住它的特殊形式。';example='go → went; child → children';
+ }else if(x.id===count){
+  correct=keep(({child:'children',person:'people',story:'stories',box:'boxes',class:'classes'})[w]||(/[^aeiou]y$/.test(w)?w.slice(0,-1)+'ies':w+'s'));conditional=true;how='如果表示多个可数物品，把名词改为复数。';example='one story / two stories';
+ }else if(x.id===apost){
+  correct=contractions.get(w)||'';how='补上撇号，或写出完整形式。';example="does not → doesn't";
+ }else if(x.id===comp){
+  correct=raw.replace(/^(?:more|most)\s+/i,'');how='去掉多余的 more 或 most，保留比较级或最高级。';example='This book is better.';
+ }else if(x.id===progressive){
+  if(/\b(am|is|are|was|were)\s+$/i.test(before)){correct=ing(w);how='如果表示正在进行的动作，把动词改成 -ing；如果表达习惯，检查是否应该去掉 be 动词。'}
+  else{const sub=(before.match(/\b(i|he|she|it|we|they|you)\s+$/i)||[])[1]?.toLowerCase();if(sub)correct=({i:'am',he:'is',she:'is',it:'is',we:'are',they:'are',you:'are'}[sub])+' '+raw;how='如果表示正在发生的动作，在 -ing 动词前补上适合主语的 be 动词。'}
+  conditional=true;example='I am reading a book.';
+ }else if(x.id===8){
+  if(raw==='.'){correct='?';how='如果这是直接问句，把句号换成问号。';conditional=true}
+  else{how='在完整句子末尾补上标点：陈述句用句号，直接问句用问号。';example='I enjoy reading. / Do you enjoy reading?'}
+ }else if(x.id===space){
+  const full={'，':',','。':'.','！':'!','？':'?','；':';','：':':','、':','};
+  if(full[raw]){correct=full[raw];how='换成英文半角标点；如果后面还有单词，再留一个空格。'}
+  else if(/^\s+[,.;:!?]$/.test(raw)){correct=raw.trim();how='删除标点前多余的空格。'}
+  else if(/^[,;:.!?]$/.test(raw)&&/^[A-Za-z]/.test(after)){correct=raw+' ';how='在标点后加一个空格。';example='Hello, Sam.'}
+  else if(/^[!?]{2,}$|^,{2,}$/.test(raw)){correct=raw[0];how='正式写作中通常保留一个标点。'}
+  else how='检查标点前后空格，标点通常紧贴前一个单词。';
+ }else if(x.id===5){
+  how='如果不是刻意强调，删除连续重复的一个词，再读一遍。';example='I saw a bird.';
+ }else if(x.id===conj){
+  how='前面已经用 because 或 although，检查是否需要删掉多余的 so 或 but。';example='Because it rained, we stayed inside. / Although it rained, we went outside.';
+ }else if(x.id===join){
+  how='将两个独立句子用句号分开，或使用逗号加合适的连接词。';example='It rained, so I stayed home.';
+ }else if(x.id===verbPatternRule){
+  const verb=w.replace(/^to\s+/,'');correct=ing(verb);how='使用动词 -ing 形式，而不是 to + 动词。';example='I enjoy reading.';
+ }else if(x.id===prepositionRule){
+  correct=/interested\s+$/i.test(before)?'in':/good\s+$/i.test(before)?'at':'';how='记住词组搭配，再确认意思符合原句。';example='interested in science / good at swimming';
+ }else if(x.id===fragmentRule){
+  how='检查 because / although / if 等引导的部分是否还有一个完整主句。没有的话，补充谁做了什么或发生了什么。';example='Because it was raining, we stayed inside.';
+ }else if(x.id===sentenceLengthRule){
+  how='找出这一句中的两个主要意思，在适合的位置拆句，再用连接词说明关系。';example='I felt tired after the race. I decided to rest.';
+ }else if(x.id===openingRepeatRule){
+  how='保留原意，尝试把时间、地点或原因放在其中一句的开头。';example='After school, I read a book.';
+ }else if(x.id===vagueRule){
+  how='问自己：具体是什么东西、什么活动、哪种感受？用自己想到的细节替换笼统表达。';example='things → books, games or other specific objects (choose what you mean)';
+ }else if(x.id===paragraphGoalRule){
+  const missing=x.msg.split('？')[0];
+  how='回到本段任务：先明确理由，再写一个具体发生的例子，最后回答「这个例子为什么能支持我的理由？」；已经写到的部分不必重复。';example='Reason → Specific example → Explain the connection.';
+ }
+ if(!how)how='根据上面的规则检查这处表达，再自己修改。';
+ return {correct,why,how,example,conditional}
+}
+function correctionTeachingHTML(t){
+ if(!t)return '';
+ return (t.correct?'<div class="correctionAnswer"><small>'+(t.conditional?'参考改法（先确认语境）':'正确写法')+'</small><b>'+esc(t.correct.replace(/ $/,' ␣'))+'</b></div>':'')+
+ '<p><strong>为什么：</strong>'+esc(t.why)+'</p><p><strong>怎么改：</strong>'+esc(t.how)+'</p>'+
+ (t.example?'<p class="correctionExample"><small>参考例句 / Example</small><span>'+esc(t.example)+'</span></p>':'')
+}
+function correctionTeachingText(t){
+ if(!t)return '';return (t.correct?(t.conditional?'参考改法：':'正确写法：')+t.correct+'\n':'')+'为什么：'+t.why+'\n怎么改：'+t.how+(t.example?'\n参考例句：'+t.example:'')
+}
 function reportFindings(text,issues){
  const counts=new Map(),seen=new Set(),out=[];
  for(const x of issues){
   const exact=JSON.stringify([x.id,x.p,x.w]);if(seen.has(exact))continue;seen.add(exact);
   const base=JSON.stringify([x.id,x.id===paragraphGoalRule?'paragraph-goal':String(x.w).toLowerCase().replaceAll('’',"'")]),n=(counts.get(base)||0)+1;counts.set(base,n);
   const key=JSON.stringify([base,n]);
-  out.push({key,id:x.id,word:x.w,kind:guidedCategory(x),name:x.name,msg:x.msg,soft:!!x.soft,advice:!!x.advice,context:reportContext(text,x)})
+  out.push({key,id:x.id,word:x.w,kind:guidedCategory(x),name:x.name,msg:x.msg,soft:!!x.soft,advice:!!x.advice,context:reportContext(text,x),teaching:correctionTeaching(text,x)})
  }
  return out
 }
@@ -1404,11 +1500,11 @@ function reportHTML(report,historyIndex=null){
  const top=report.categories.filter(c=>c.total>0).sort((a,b)=>b.total-a.total).slice(0,2);
  const focus=top.length?top.map(c=>c.label).join('、'):'继续保持，并检查文章的内容与逻辑。';
  const detail=report.paragraphs.map(p=>'<details class="reportGroup"><summary>'+esc(p.name)+' · '+p.words+' 词 · '+p.entries.length+' 条累计提示</summary><p class="reportNote">'+(p.legacy?'旧草稿：仅记录最近一次可用检查。':'首次检查 '+p.first+' 条 · 检查版本 '+p.versions)+' · '+p.entries.filter(x=>x.remaining).length+' 条仍待复核</p>'+
- (p.entries.length?p.entries.map(x=>'<div class="reportError"><div class="row"><span><i class="reviewSwatch" data-kind="'+x.kind+'"></i> '+esc(guidedCategoryLabel(x.kind))+' / '+esc(x.name)+'</span><span class="reportStatus">'+(x.remaining?'仍待复核':'未再检出')+(x.advice?' · 写作建议':x.soft?' · 原提示需复核':'')+'</span></div><p class="reportOriginal">'+esc(x.context.before)+'<mark>'+esc(x.context.word)+'</mark>'+esc(x.context.after)+'</p><p>'+esc(x.msg)+'</p></div>').join(''):'<p class="reportNote">未记录规则提示。</p>')+'<p class="reportNote">'+esc(p.structure)+'</p></details>').join('');
+ (p.entries.length?p.entries.map(x=>'<div class="reportError"><div class="row"><span><i class="reviewSwatch" data-kind="'+x.kind+'"></i> '+esc(guidedCategoryLabel(x.kind))+' / '+esc(x.name)+'</span><span class="reportStatus">'+(x.remaining?'仍待复核':'未再检出')+(x.advice?' · 写作建议':x.soft?' · 原提示需复核':'')+'</span></div><p class="reportOriginal">'+esc(x.context.before)+'<mark>'+esc(x.context.word)+'</mark>'+esc(x.context.after)+'</p><div>'+(x.teaching?correctionTeachingHTML(x.teaching):'<p>'+esc(x.msg)+'</p>')+'</div></div>').join(''):'<p class="reportNote">未记录规则提示。</p>')+'<p class="reportNote">'+esc(p.structure)+'</p></details>').join('');
  return '<section class="coachReport"><small>WRITING REVIEW / 学习报告</small><h2>See your progress.</h2><p class="reportNote">'+report.words+' words · '+report.reviewed+' 个写作阶段已复核 · '+(report.advice||0)+' 条表达或内容建议</p><div class="reportMetrics"><div class="reportMetric"><b>'+report.total+'</b><small>累计提示</small></div><div class="reportMetric"><b>'+report.resolved+'</b><small>未再检出</small></div><div class="reportMetric"><b>'+report.remaining+'</b><small>仍待复核</small></div></div><h3>分类统计</h3><table class="reportTable"><thead><tr><th>类型</th><th>累计</th><th>未再检出</th><th>待复核</th></tr></thead><tbody>'+report.categories.map(c=>'<tr><td><i class="reviewSwatch" data-kind="'+c.key+'"></i> '+esc(c.label)+'</td><td>'+c.total+'</td><td>'+c.resolved+'</td><td>'+c.remaining+'</td></tr>').join('')+'</tbody></table><h3>逐段错误记录</h3>'+detail+'<h3>下次练习重点</h3><p>'+esc(focus)+'</p><p class="reportNote">统计为本地规则提示，不是老师确认的错误数或写作评分。同一段落、同类规则和相同词语按出现次数去重；未再检出可能是修改、删除或词典调整。内容、逻辑与用词恰当性仍需人工复核。'+(report.legacy?' 部分旧草稿缺少早期检查记录。':'')+'</p><div class="coachActions"><button onclick="downloadGuidedReport('+(historyIndex===null?'null':historyIndex)+')">导出学习报告 ↓</button></div></section>'
 }
 function reportText(report,title){
- return [title,'Quill · 写作学习报告',report.words+' 词 / '+report.reviewed+' 个写作阶段','累计提示 '+report.total+' / 未再检出 '+report.resolved+' / 待复核 '+report.remaining,'',...report.categories.map(c=>c.label+'：累计 '+c.total+'，未再检出 '+c.resolved+'，待复核 '+c.remaining),'',...report.paragraphs.flatMap(p=>[p.name+' · '+p.label,...p.entries.map(x=>guidedCategoryLabel(x.kind)+' / '+x.name+' ['+(x.advice?'写作建议 · ':'')+(x.remaining?'待复核':'未再检出')+']\n'+x.context.before+'【'+x.context.word+'】'+x.context.after+'\n'+x.msg),p.structure,'']),'本地规则提示，不等于经确认的错误或写作评分。'+(report.legacy?'部分旧稿仅有最近一次检查。':'')].join('\n')
+ return [title,'Quill · 写作学习报告',report.words+' 词 / '+report.reviewed+' 个写作阶段','累计提示 '+report.total+' / 未再检出 '+report.resolved+' / 待复核 '+report.remaining,'',...report.categories.map(c=>c.label+'：累计 '+c.total+'，未再检出 '+c.resolved+'，待复核 '+c.remaining),'',...report.paragraphs.flatMap(p=>[p.name+' · '+p.label,...p.entries.map(x=>guidedCategoryLabel(x.kind)+' / '+x.name+' ['+(x.advice?'写作建议 · ':'')+(x.remaining?'待复核':'未再检出')+']\n'+x.context.before+'【'+x.context.word+'】'+x.context.after+'\n'+(x.teaching?correctionTeachingText(x.teaching):x.msg)),p.structure,'']),'本地规则提示，不等于经确认的错误或写作评分。'+(report.legacy?'部分旧稿仅有最近一次检查。':'')].join('\n')
 }
 function downloadGuidedReport(index=null){
  const entry=index===null?null:d.history[index],report=index===null?guidedReport(guidedState()):entry?.coachReport;
@@ -1515,7 +1611,7 @@ function guidedOpenCorrection(mark,keyboard=false){
  const ids=mark.dataset.issues.split(',').map(Number).filter(j=>guidedIssues[j]);if(!ids.length)return;
  if(guidedCorrectionAnchor===mark&&!panel.hidden){if(keyboard)panel.querySelector('button')?.focus();return}
  guidedCorrectionAnchor=mark;
- panel.innerHTML='<div class="correctionHead"><b>WRITING COACH · 纠错提示</b><button type="button" aria-label="关闭纠错提示" onclick="guidedCloseCorrection()">×</button></div><div class="correctionWord">'+esc(mark.textContent)+'</div>'+ids.map(j=>{const x=guidedIssues[j];return '<div class="correctionItem" data-advice="'+!!x.advice+'"><small>'+esc(guidedCategoryLabel(guidedCategory(x)))+' / '+esc(x.name)+(x.advice?' · 写作建议':x.soft?' · 请复核':'')+'</small><p>'+esc(x.msg)+'</p></div>'}).join('')+'<div class="correctionActions"><button class="go" onclick="guidedEdit('+ids[0]+')">修改此处</button>'+ids.filter(j=>guidedIssues[j].ignore).map(j=>'<button onclick="guidedIgnore('+j+')">加入个人词典</button>').join('')+'</div>';
+ panel.innerHTML='<div class="correctionHead"><b>WRITING COACH · 纠错提示</b><button type="button" aria-label="关闭纠错提示" onclick="guidedCloseCorrection()">×</button></div><div class="correctionWord">'+esc(mark.textContent)+'</div>'+ids.map(j=>{const x=guidedIssues[j];return '<div class="correctionItem" data-advice="'+!!x.advice+'"><small>'+esc(guidedCategoryLabel(guidedCategory(x)))+' / '+esc(x.name)+(x.advice?' · 写作建议':x.soft?' · 请复核':'')+'</small><p><strong>原文：</strong>'+esc(x.w)+'</p>'+correctionTeachingHTML(correctionTeaching(guidedState().steps[guidedState().index].text,x))+'</div>'}).join('')+'<div class="correctionActions"><button class="go" onclick="guidedEdit('+ids[0]+')">修改此处</button>'+ids.filter(j=>guidedIssues[j].ignore).map(j=>'<button onclick="guidedIgnore('+j+')">加入个人词典</button>').join('')+'</div>';
  panel.hidden=false;
  const r=mark.getBoundingClientRect(),w=panel.offsetWidth,h=panel.offsetHeight;
  panel.style.left=Math.max(12,Math.min(innerWidth-w-12,r.left))+'px';
