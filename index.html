@@ -47,7 +47,6 @@
 .limb:nth-child(3){--paper:#dfedf8;--ink:#264c6c}
 .limb .idea+.idea{margin-top:var(--stem)}
 .idea{position:relative;border-radius:14px;background:var(--paper);color:var(--ink);padding:10px 14px 12px;overflow-wrap:anywhere}
-.idea.target{outline:2px solid var(--ink);outline-offset:1px}
 .ideaTop{display:flex;gap:8px;align-items:center;font-size:14px}
 .ideaTop span{font:italic bold 14px Georgia;opacity:.8}
 .ideaTop small{margin-left:auto;font-weight:bold}
@@ -63,7 +62,6 @@
 .fork:has(+.finish) .limb:after{content:'';position:absolute;top:100%;left:50%;width:var(--rail);background:var(--line);height:calc(var(--stem) + 1px)}
 .fork:has(+.finish) .limb{display:flex;flex-direction:column}
 .fork:has(+.finish) .limb .idea:last-child{flex:1}
-#destination{font-size:13px;font-weight:600;margin:8px 0 0;color:#8f431e}
 .entry button[aria-pressed=true]{background:#205845;color:white}
 .reference{margin-bottom:14px;border:1px solid #d7ded6;background:#fffefa;padding:10px 14px;border-radius:16px}
 .reference button,.drafts button{font-size:13px;padding:6px 10px;overflow-wrap:anywhere}
@@ -76,14 +74,11 @@
 .drafts{margin:0 0 18px}
 .drafts button{display:block;margin:7px 0;text-align:left}
 .planning footer{position:sticky;bottom:0;background:#f7f6eff5;padding:10px 0;z-index:2}
-#jumpBank,#jumpBack{display:none}
 main:has(.writing) header:not(.planHead){padding:18px 0 0}
 @media(max-width:860px){
  .planning{display:block}
- #jumpBank,#jumpBack{display:inline-block;font-size:13px;padding:6px 10px}
  .planning footer{gap:6px}
  .planning #planHint{font-size:12px}
- #jumpBack{margin-top:8px}
 }
 @media(max-width:620px){
  .canvas{padding:14px 9px}
@@ -102,11 +97,63 @@ main:has(.writing) header:not(.planHead){padding:18px 0 0}
  .smallTree .limb:before{width:10px;left:-10px}
  .smallTree .ideaTop{gap:4px}
  #overview{max-height:33vh}
- #jumpBank{position:sticky;bottom:6px}
 }
-.smallWords{display:none}
-@media(max-width:860px){.smallWords{display:inline-block;font-size:12px;padding:3px 7px;border:0;color:inherit;background:#ffffffab}}
 @media(max-width:620px){.idea textarea{font-size:16px}.planning footer{padding-bottom:14px}}
+main:has(.planning){width:min(1120px,94%)}
+.planning .canvas{padding:20px 22px}
+.planning .stem{max-width:580px}
+.idea:focus-within{outline:2px solid var(--ink);outline-offset:1px}
+.ideaTop{flex-wrap:wrap;gap:6px}
+.arrange{display:flex;gap:2px;align-items:center}
+.arrange button,.removePart{font-size:12px;padding:3px 6px;color:inherit;border:0;background:transparent;border-radius:6px}
+.arrange button:hover,.removePart:hover{background:#ffffffba}
+.addPart{align-self:center;display:block;margin:9px auto 0;border:1px dashed currentColor;color:var(--ink);background:#fffefa;padding:5px 15px;border-radius:20px;font-size:13px}
+.planning .limb{display:flex;flex-direction:column;min-width:0}
+.planning .limb .idea{flex-grow:1}
+.planning footer{margin:0 0 28px;backdrop-filter:blur(12px)}
+.plusBranch{border:1px solid #27654e;background:#e1f0dc;font-weight:600}
+#planHint{margin-left:auto}
+.idea label{overflow-wrap:anywhere}
+.idea textarea{height:58px}
+@media(min-width:621px){
+ .count3 .finish{width:80%}
+ .count3 .finish:after{left:8.333%;right:8.333%}
+ .planning .count3 .finish{max-width:none}
+ .count2 .finish{width:50%;max-width:none}
+ .count2 .finish:after{left:0;right:0}
+}
+.stacked .fork{display:block;margin:0 4%;padding:15px 0 15px 20px;border-left:2px solid var(--line)}
+.stacked .stem{margin:0 4%;width:92%;max-width:none}
+.stacked .fork:before,.stacked .stem:after,.stacked .finish:before,.stacked .limb:after{display:none}
+.stacked .limb{margin:0;padding:0}
+.stacked .limb+.limb{margin-top:16px}
+.stacked .limb:before{width:20px;height:2px;left:-20px;top:22px}
+.stacked .limb:nth-child(3n+1){--paper:#fff0d8;--ink:#814922}
+.stacked .limb:nth-child(3n+2){--paper:#e8e7fa;--ink:#4c477e}
+.stacked .limb:nth-child(3n){--paper:#dfedf8;--ink:#264c6c}
+@media(min-width:761px){
+ .stacked .fork .limb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:9px 24px;align-items:start}
+ .stacked .limb .idea:first-child{grid-column:1;grid-row:1}
+ .stacked .limb .idea+.idea{grid-column:2;margin:0}
+ .stacked .limb .idea+.idea:before{top:22px;left:-24px;width:24px;height:2px}
+ .stacked .limb .idea:nth-child(n+3):before{width:12px;left:-12px}
+ .stacked .limb .idea:nth-child(n+3):after{content:'';position:absolute;width:2px;height:calc(100% + 9px);bottom:calc(100% - 22px);left:-12px;background:var(--line)}
+ .stacked .addPart{grid-column:2;margin:0 auto}
+}
+@media(max-width:760px){
+ .planning .canvas{padding:15px 7px}
+ .planning footer{display:grid;grid-template-columns:auto 1fr auto;gap:6px;position:sticky;bottom:0}
+ .planning footer button{font-size:13px;padding:9px 7px}
+ .planning #planHint{grid-row:1;grid-column:1/-1;margin:auto}
+ .planning #writeNow{grid-column:3}
+ .planning .idea{padding:10px}
+ .stacked .fork{margin-left:12px;margin-right:0;padding-left:14px}
+ .stacked .stem{width:100%;margin:0}
+ .stacked .limb:before{left:-14px;width:14px}
+ .planning textarea{scroll-margin-bottom:110px}
+}
+.planning .limb .idea{flex-grow:0}
+.planning textarea,.planning .addPart,.planning .arrange button{scroll-margin-bottom:110px}
 </style>
 <nav><b class=logo>Quill<em>.</em></b><small>本地检查 · 作文不上传</small><div><button onclick="setup()">写作室</button> <button id=bank onclick="library()"></button></div></nav><main></main><div id=tip hidden></div>
 <script src="./lexicon.js"></script>
@@ -118,8 +165,8 @@ function save(){try{localStorage.quillWebBasic=JSON.stringify(d)}catch{saved=fal
 function show(s){$('#tip').hidden=true;M.innerHTML=s;save();window.scrollTo(0,0)}
 const sets=[
 [['描写','说出颜色、形状和感受。','My favorite toy','A rainy day','My pet'],['叙事','按顺序写出发生的事。','I lost a tooth','My first swim','A funny morning']],
-[['叙事','写清事情的起因、经过和结果。','The missing lunchbox','A new friend','The day I got lost'],['观点','表达观点并给出两个理由。','Should we have longer recess?','Cats or dogs?','Should we grow a school garden?'],['说明','按步骤解释，每步加入细节。','How to care for a pet','How to play my favorite game','How a seed grows']],
-[['观点论证','先表明立场，用两个理由和具体例子支持它，结尾回应观点。','Should schools have a homework-free day?','Is it better to read on paper or on a screen?','Should every class have a pet?'],['叙事','设置冲突，用动作和对话展现转折，结尾写出变化。','The door that only opened at midnight','A race I almost quit','The note inside an old book'],['说明','写出中心句，分段解释原因，举例说明影响。','Why rainforests matter','How teamwork helps us learn','How exercise affects our mood']],
+[['叙事','写清事情的起因、经过和结果。','The missing lunchbox','A new friend','The day I got lost'],['观点','表达观点并给出至少两个理由。','Should we have longer recess?','Cats or dogs?','Should we grow a school garden?'],['说明','按步骤解释，每步加入细节。','How to care for a pet','How to play my favorite game','How a seed grows']],
+[['观点论证','先表明立场，至少提出两个理由，每个理由配一个具体例子，结尾回应观点。','Should schools have a homework-free day?','Is it better to read on paper or on a screen?','Should every class have a pet?'],['叙事','设置冲突，用动作和对话展现转折，结尾写出变化。','The door that only opened at midnight','A race I almost quit','The note inside an old book'],['说明','写出中心句，分段解释原因，举例说明影响。','Why rainforests matter','How teamwork helps us learn','How exercise affects our mood']],
 [['议论文','提出主张，用证据论证，并回应一种反对意见。','Should schools limit phone use?','Should cities make buses free?','Can AI improve learning?'],['分析','比较两种视角，用具体事例说明差异和意义。','Freedom and responsibility','Competition versus cooperation','How narrators shape a story']]
 ]
 function group(){return sets[d.g<=2?0:d.g<=4?1:d.g<=6?2:3]}
@@ -144,7 +191,7 @@ const promptSets={
  观点论证:['我的立场｜直接回答题目，你支持什么？｜I believe',
  [['理由一｜你最看重的好处或问题是什么？｜One reason is','具体例子一｜哪件具体的事能说明第一个理由？｜For example'],
  ['理由二｜换个角度，还有什么影响？｜Another reason is','具体例子二｜谁会受到影响？生活中会发生什么？｜For instance']],
- '总结观点｜把两个理由连起来，为什么值得这样做？｜For these reasons'],
+ '总结观点｜把理由连起来，为什么值得这样做？｜For these reasons'],
  说明:['中心意思｜你最想让读者明白什么？｜The main idea',
  [['要点一｜先解释一个原因或过程。｜One factor','例子一｜什么事实能说明这一点？｜For example'],
  ['要点二｜还有哪个原因或过程？｜In addition','例子二｜举一个不同的例子。｜For instance']],
@@ -184,59 +231,113 @@ function meaningful(note){
  return typeof note==='string'&&/[\p{L}\p{N}]/u.test(note)
 }
 function remaining(plan){return plan.labels.filter((_,i)=>!meaningful(plan.notes[i])).length}
-let focusedIdea=0
+function branchType(){
+ const type=skill()[0]
+ return type==='观点'||type==='观点论证'?'理由':type==='说明'&&d.g>=5?'要点':''
+}
+function childType(){
+ return branchType()?'例子':skill()[0]==='分析'?'证据':'细节'
+}
+function ordinal(n){return n<11?'零一二三四五六七八九十'[n]:String(n)}
+function mapTip(){
+ const type=branchType()
+ if(type==='理由')return '先写立场，再从不同角度想理由。'+(d.g>=5?'每个理由至少配一个具体例子。':'可以在理由下面举例。')+'先想两个理由，有新想法就点「添加理由」。'
+ if(type)return '先确定中心意思。每个要点用一个具体例子解释，想得更多可以继续分支。'
+ return '每格写下自己的想法，用中英文关键词就可以。想说得更具体，可以在分支下补充'+childType()+'。'
+}
+function toolsForBranch(k){
+ const plan=getPlan(),type=branchType(),n=plan.branches.length,label=type+ordinal(k+1)
+ if(!type)return ''
+ return '<div class="arrange">'+
+ (k?'<button title="前移" aria-label="前移'+label+'" onclick="reviseMap(\'earlier\','+k+')">前移</button>':'')+
+ (k<n-1?'<button title="后移" aria-label="后移'+label+'" onclick="reviseMap(\'later\','+k+')">后移</button>':'')+
+ (n>2?'<button aria-label="移除'+label+'" onclick="reviseMap(\'drop\','+k+')">移除</button>':'')+'</div>'
+}
+function reviseMap(op,k,j){
+ const a=getPlan(),base=outline(),type=branchType(),child=childType()
+ const get=i=>({label:a.labels[i],text:a.notes[i]||'',pins:a.pins[i]||[]})
+ const root=get(0),end=a.end?get(a.end):null
+ let rows=a.branches.map(col=>col.map(get)),target=null
+ const min=base.branches[k]?.length||base.branches[0].length
+ function confirmRemoval(parts){
+ return !parts.some(x=>x.text.trim()||x.pins.length)||confirm('移除「'+parts[0].label[0]+'」'+(parts.length>1?'及下方的内容':'')+'？其他分支和作文不会改变。')
+ }
+ if(op==='branch'&&type){
+   const next=base.branches[0].map(i=>({label:base.labels[i],text:'',pins:[]}))
+   rows.push(next);target=next[0]
+ }else if(op==='add'){
+   target={label:[],text:'',pins:[]};rows[k].push(target)
+ }else if(op==='drop'&&type&&rows.length>2){
+   if(!confirmRemoval(rows[k]))return
+   rows.splice(k,1)
+ }else if(op==='remove'&&j>=min){
+   if(!confirmRemoval([rows[k][j]]))return
+   rows[k].splice(j,1)
+ }else if(type&&(op==='earlier'||op==='later')){
+   const pos=k+(op==='earlier'?-1:1)
+   if(!rows[pos])return
+   target=rows[k][0];[rows[k],rows[pos]]=[rows[pos],rows[k]]
+ }else return
+ const items=[root]
+ a.branches=rows.map((row,b)=>row.map((item,r)=>{
+   const n=ordinal(b+1),first=base.branches[b]||base.branches[0]
+   if(type){
+    if(!r)item.label=b<2?base.labels[first[0]]:[type+n,type==='理由'?'这个理由和前面的理由有什么不同？':'还有什么不同的角度？','']
+    else item.label=['具体例子'+n+(r>1?' · '+r:''),'哪件事能说明'+type+n+'？写下人物、行动或结果。','']
+   }else if(r>=first.length){
+    item.label=[row[0].label[0]+' · '+child+ordinal(r-first.length+1),child==='证据'?'哪处原文或事实还支持这个视角？':'补一个具体的动作、画面或事实。','']
+   }
+   items.push(item);return items.length-1
+ }))
+ if(end){a.end=items.length;items.push(end)}
+ a.labels=items.map(v=>v.label);a.notes=items.map(v=>v.text);a.pins=items.map(v=>v.pins)
+ save();$('#mapBody').innerHTML=treeHTML(a,true);refreshProgress()
+ if(target){
+  const el=$('#idea'+items.indexOf(target))
+  el.focus({preventScroll:true});el.scrollIntoView?.({block:'nearest'})
+ }
+}
+function promptFor(plan,i){
+ const where=plan.branches.find(col=>col.includes(i))
+ if(where&&where[0]!==i&&branchType()){
+  const idea=(plan.notes[where[0]]||'').trim()
+  if(idea)return (where.indexOf(i)>1?'还有什么不同的事能说明「':'什么事能说明「')+idea.slice(0,34)+(idea.length>34?'…':'')+'」？'
+  return '先想一想上面的'+branchType()+'，再举一个具体的例子。'
+ }
+ if(i===plan.end&&branchType()==='理由')return '回到开头，综合这些理由，你最想让读者记住什么？'
+ return plan.labels[i][1]
+}
 function treeHTML(plan,edit=false,interactive=false){
- function piece(i){
- const [label,prompt,lead]=plan.labels[i],note=plan.notes[i]||''
- return `<div class="idea" ${edit?'id="node'+i+'"':''}><div class="ideaTop"><span>${String(i+1).padStart(2,'0')}</span><b>${esc(label)}</b>${edit?'<button class="smallWords" type="button" onclick="focusIdea('+i+');goToWords()">选词 ↓</button><small id="tick'+i+'"></small>':''}</div>${edit?
- `<label for="idea${i}">${esc(prompt)}</label><textarea id="idea${i}" aria-label="${esc(label)}" placeholder="${esc(lead)} …" rows="2" spellcheck="false" autocomplete="off" maxlength="220" onfocus="focusIdea(${i})" oninput="noteIdea(${i},this.value)">${esc(note)}</textarea><div id="pins${i}" class="pins"></div>`:
+ const count=plan.branches.length,wide=count>3,base=edit?outline():null
+ function piece(i,k=-1,j=-1){
+ const [label]=plan.labels[i],note=plan.notes[i]||''
+ const removable=edit&&k>=0&&j>=(base.branches[k]||base.branches[0]).length
+ const ctl=!edit?'':removable?`<button class=removePart aria-label="移除${esc(label)}" onclick="reviseMap('remove',${k},${j})">移除</button>`:k>=0&&j===0?toolsForBranch(k):''
+ return `<div class="idea" ${edit?'id="node'+i+'"':''}><div class="ideaTop"><span>${String(i+1).padStart(2,'0')}</span><b>${esc(label)}</b>${edit?'<small id="tick'+i+'"></small>':''}${ctl}</div>${edit?
+ `<label id="guide${i}" for="idea${i}">${esc(promptFor(plan,i))}</label><textarea id="idea${i}" aria-label="${esc(label)}" aria-describedby="guide${i}" placeholder="${j>0?'写下具体的事或细节…':'写下关键词或简短想法…'}" rows="2" spellcheck="false" autocomplete="off" maxlength="220" oninput="noteIdea(${i},this.value)">${esc(note)}</textarea>`:
  `<p>${esc(note)}</p><div class="pins">${(plan.pins[i]||[]).map((w,j)=>interactive?'<button type="button" title="插入正文" onmousedown="event.preventDefault()" onclick="insertExpression(getPlan().pins['+i+']['+j+'])">＋ '+esc(w)+'</button>':'<span>'+esc(w)+'</span>').join('')}</div>`}</div>`
  }
- return `<div class="ideaTree ${edit?'largeTree':'smallTree'}"><div class="stem">${piece(0)}</div><div class="fork" style="--n:${plan.branches.length}">${plan.branches.map(col=>'<div class="limb">'+col.map(piece).join('')+'</div>').join('')}</div>${plan.end?'<div class="stem finish">'+piece(plan.end)+'</div>':''}</div>`
+ function colHTML(col,k){
+ const title=plan.labels[col[0]][0],noun=childType(),hint=(col.length>1&&branchType()?'再举一个例子':'补充'+noun)
+ return `<div class="limb">${col.map((i,j)=>piece(i,k,j)).join('')}${edit?`<button class=addPart aria-label="为${esc(title)}${hint}" onclick="reviseMap('add',${k})">＋ ${hint}</button>`:''}</div>`
+ }
+ return `<div class="ideaTree ${edit?'largeTree':'smallTree'} ${wide?'stacked':''} count${count}"><div class="stem">${piece(0)}</div><div class="fork" style="--n:${count}">${plan.branches.map(colHTML).join('')}</div>${plan.end?'<div class="stem finish">'+piece(plan.end)+'</div>':''}</div>`
 }
 function planLesson(){
  switchProject()
- let a=getPlan(),j=a.labels.findIndex((v,i)=>!meaningful(a.notes[i]))
- focusedIdea=j<0?0:j
+ let a=getPlan(),type=branchType()
  show(`<header class=planHead><small>02　/　思维导图　·　Grade ${d.g}　·　${skill()[0]}</small>
  <div class=row><h1>Map your <em>ideas.</em></h1><div id=planProgress aria-live=polite></div></div>
- <p>每一格写下自己的想法，中英文关键词都可以。选中一格，再从表达助手收藏想用的词。</p></header>
- <div class="writing planning"><div><div class="canvas"><div class="topicNode" lang="en">${esc(topic())}</div>${treeHTML(a,true)}</div>
- <footer><button onclick="setup()">← 返回选题</button><button id=jumpBank onclick="goToWords()">表达助手 ↓</button><small id=planHint></small><button id=writeNow class=go onclick="openWritingEditor()">${d.a?'继续':'开始'}写作 →</button></footer></div>${bankHTML(true)}</div>`)
- chosenTheme=a.theme;wordView=0;paintWords()
- a.labels.forEach((_,i)=>renderPins(i))
- focusIdea(focusedIdea);refreshProgress()
-}
-function focusIdea(i){
- const a=getPlan()
- focusedIdea=i
- a.labels.forEach((_,j)=>$('#node'+j).classList.toggle('target',i===j))
- $('#destination').textContent='收藏到 '+String(i+1).padStart(2,'0')+' · '+a.labels[i][0]
- updatePinButtons()
-}
-function updatePinButtons(){
- const picked=getPlan().pins[focusedIdea]||[]
- activeWords.forEach((w,i)=>{
- let b=$('#pinWord'+i),present=picked.includes(w)
- b.textContent=present?'✓ 已收藏':'＋ 收藏'
- b.setAttribute('aria-pressed',present)
- b.setAttribute('aria-label',(present?'取消收藏 ':'收藏 ')+w)
- })
-}
-function togglePin(termIdx){
- let a=getPlan(),list=a.pins[focusedIdea]??=[],w=activeWords[termIdx]
- let i=list.indexOf(w)
- if(i===-1)list.push(w);else list.splice(i,1)
- save();renderPins(focusedIdea);updatePinButtons();refreshProgress()
-}
-function removePin(i,j){
- getPlan().pins[i].splice(j,1);save();renderPins(i);updatePinButtons();refreshProgress()
-}
-function renderPins(i){
- $('#pins'+i).innerHTML=(getPlan().pins[i]||[]).map((w,j)=>`<button type=button title="取消收藏" onclick="removePin(${i},${j})">${esc(w)} ×</button>`).join('')
+ <p>${mapTip()}</p></header>
+ <div class="planning"><div class="canvas"><div class="topicNode" lang="en">${esc(topic())}</div><div id="mapBody">${treeHTML(a,true)}</div></div>
+ <footer><button onclick="setup()">← 返回选题</button>${type?`<button class=plusBranch onclick="reviseMap('branch')">＋ 添加${type}</button>`:''}<small id=planHint></small><button id=writeNow class=go onclick="openWritingEditor()">${d.a?'继续':'开始'}写作 →</button></footer></div>`)
+ refreshProgress()
 }
 function noteIdea(i,v){
- getPlan().notes[i]=v;save();refreshProgress()
+ let a=getPlan();a.notes[i]=v
+ const col=a.branches.find(b=>b[0]===i)
+ if(col&&branchType())for(let j of col.slice(1))$('#guide'+j).textContent=promptFor(a,j)
+ save();refreshProgress()
 }
 function refreshProgress(){
  let a=getPlan(),total=a.labels.length,left=remaining(a)
@@ -267,11 +368,6 @@ function loadDraft(i){
  d.g=grade;d.k=kind;let index=skill().slice(2).indexOf(title);d.i=Math.max(0,index);d.t=index<0?title:''
  planLesson()
 }
-function returnToIdea(){
- const node=$('#idea'+focusedIdea)
- node.focus({preventScroll:true});node.scrollIntoView({block:'center'})
-}
-
 function setup(){let a=skill();show(`<header><small>01　/　选题与目标</small><h1>Find your <em>voice.</em></h1>选好题目，先画思维导图，再用英文写作。
 <svg viewBox="0 0 220 150"><circle cx="110" cy="80" r="62" fill="#ffdd83"/><g stroke="#173f35" stroke-width="3" stroke-linejoin="round"><path fill="white" d="M18 102L187 19L135 132L86 105L60 129L64 100Z"/><path fill="#89bf9b" d="M60 129L64 100L187 19L86 105Z"/><path fill="none" d="M21 130Q30 110 47 133T87 138" stroke-dasharray="5 5"/><path d="M36 31v26M23 44h26M193 85v18M184 94h18"/></g></svg></header>
 <section><div class=row><select aria-label="年级" onchange="d.g=+this.value;d.k=d.i=0;d.t='';setup()">${Array.from({length:12},(_,j)=>`<option value=${j+1} ${d.g===j+1?'selected':''}>Grade ${j+1}</option>`).join('')}</select><div>${group().map((v,j)=>`<button class="${j===d.k?'on':''}" onclick="d.k=${j};d.i=0;d.t='';setup()">${v[0]}</button>`).join(' ')}</div></div><p class=hint>本次目标　${a[1]}</p>
@@ -632,15 +728,13 @@ function voice(){
  return moves[d.g<3?0:d.g<5?[1,2,3][d.k]:d.g<=6?4+d.k:7+d.k]
 }
 function goToWords(){$('#bankPanel').scrollIntoView({block:'start'})}
-function bankHTML(planning=false){
- return `<aside id="bankPanel" data-stage="${planning?'plan':'essay'}"><div class="row"><b>表达助手</b><small lang="en">WORD BANK</small></div>
- ${planning?'<div id="destination" aria-live="polite"></div><button id=jumpBack onclick="returnToIdea()">回到当前节点 ↑</button>':''}
+function bankHTML(){
+ return `<aside id="bankPanel"><div class="row"><b>表达助手</b><small lang="en">WORD BANK</small></div>
  <select id="themeSelect" aria-label="词汇主题" onchange="themeChanged(+this.value)"><option value="-1">按文体推荐 · 选择主题</option>${shelf.map(([title],idx)=>'<option value="'+idx+'">'+title+'</option>').join('')}</select>
  <div class="switch"><button id="tabWords" onclick="wordView=0;paintWords()">进阶单词</button><button id="tabPhrases" onclick="wordView=1;paintWords()">实用短语</button></div>
- <div id="wordList"></div><small id="usage">${planning?'收藏的词会跟着这个节点进入写作页。请在每格写下自己的想法。':'先读例句，挑一两个贴切的表达就好。插入前请把光标放在想写的位置。'}</small></aside>`
+ <div id="wordList"></div><small id="usage">先读例句，挑一两个贴切的表达就好。插入前请把光标放在想写的位置。</small></aside>`
 }
 function paintWords(){
- const planning=$('#bankPanel').dataset.stage==='plan'
  $('#themeSelect').value=chosenTheme
  $('#tabWords').setAttribute('aria-pressed',wordView===0)
  $('#tabPhrases').setAttribute('aria-pressed',wordView===1)
@@ -652,11 +746,10 @@ function paintWords(){
  let i=activeWords.push(term)-1
  let sentence=example.replace('~',term),j=sentence.toLowerCase().indexOf(term.toLowerCase())
  let sample=j<0?esc(sentence):esc(sentence.slice(0,j))+'<em>'+esc(sentence.slice(j,j+term.length))+'</em>'+esc(sentence.slice(j+term.length))
- return `<div class="entry"><div><b lang="en">${esc(term)}</b>${planning?`<button id="pinWord${i}" type="button" onclick="togglePin(${i})">＋ 收藏</button>`:`<button type="button" aria-label="插入 ${esc(term)}" title="把表达插入正文" onmousedown="event.preventDefault()" onclick="putWord(${i})">＋ 插入</button>`}</div><small>${esc(meaning)}</small><p lang="en">${sample}</p></div>`
+ return `<div class="entry"><div><b lang="en">${esc(term)}</b><button type="button" aria-label="插入 ${esc(term)}" title="把表达插入正文" onmousedown="event.preventDefault()" onclick="putWord(${i})">＋ 插入</button></div><small>${esc(meaning)}</small><p lang="en">${sample}</p></div>`
  }).join('')
  }
  $('#wordList').innerHTML=(specific?groupHTML(specific,'主题用语'):'<small>未匹配到具体主题，可从上方手动选择。</small>')+groupHTML(pair,'G'+d.g+' · '+pair[0])
- if(planning)updatePinButtons()
 }
 function prepareWordBank(){
  wordView=0;chosenTheme=getPlan().theme;undoWord=null
