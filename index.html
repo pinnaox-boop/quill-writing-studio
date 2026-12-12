@@ -75,6 +75,10 @@ details .smallTree{margin:14px auto 20px}
 .drafts{margin:0 0 18px}
 .drafts button{display:block;margin:7px 0;text-align:left}
 .planning footer{position:sticky;bottom:0;background:#f7f6eff5;padding:10px 0;z-index:2;margin:0 0 28px;backdrop-filter:blur(12px)}
+.coachPanel{background:#fffefa;border:1px solid #dbe1d5;border-radius:12px;padding:10px 14px;margin:0 0 12px;color:#244c40}
+.coachPanel summary{cursor:pointer;font-weight:600;font-size:13px}
+.coachPanel p{margin:8px 0;font-size:14px;line-height:1.5}
+.coachPanel details{margin:8px 0;padding-left:10px;border-left:2px solid #dbe1d5}
 .plusBranch{border:1px solid #27654e;background:#e1f0dc;font-weight:600}
 #planHint{margin-left:auto}
 .planning textarea,.planning .addPart,.planning .arrange button{scroll-margin-bottom:110px}
@@ -175,8 +179,19 @@ function switchProject(){
  d.a=previous?.a||'';d.seen=previous?.seen||[];d.spellFixed=previous?.spellFixed||false;d.spellWords=previous?.spellWords||[]
  delete d.projects[key];d.currentKey=key;save()
 }
+function coachPlan(){return d.g>=5&&skill()[0]==='观点论证'}
+function reasoningLabel(n){return ['推理论证'+ordinal(n),'这个例子为什么能支持你的理由和立场？','This matters because']}
 function getPlan(){
- return d.plans[planKey()]??={...outline(),notes:[],pins:[],theme:chooseTheme(topic())}
+ const a=d.plans[planKey()]??={...outline(),notes:[],pins:[],theme:chooseTheme(topic())}
+ if(coachPlan()&&!a.coachV2){
+  a.branches.forEach((col,k)=>{const i=a.labels.length;a.labels.push(reasoningLabel(k+1));col.push(i)})
+  const order=[0,...a.branches.flat(),...(a.end?[a.end]:[])];
+  const remap=new Map(order.map((id,index)=>[id,index]));
+  a.labels=order.map(id=>a.labels[id]);a.notes=order.map(id=>a.notes[id]||'');a.pins=order.map(id=>a.pins[id]||[]);
+  a.branches=a.branches.map(c=>c.map(id=>remap.get(id)));if(a.end)a.end=remap.get(a.end);
+  a.coachV2=true;save()
+ }
+ return a
 }
 function meaningful(note){
  return typeof note==='string'&&/[\p{L}\p{N}]/u.test(note)
@@ -192,6 +207,7 @@ function childType(){
 function ordinal(n){return n<11?'零一二三四五六七八九十'[n]:String(n)}
 function mapTip(){
  const type=branchType()
+ if(coachPlan())return '先独立思考，再写立场、理由、例子和推理。用关键词即可；需要时再查看提示。'
  if(type==='理由')return '先写立场，再从不同角度想理由。'+(d.g>=5?'每个理由至少配一个具体例子。':'可以在理由下面举例。')+'先想两个理由，有新想法就点「添加理由」。'
  if(type)return '先确定中心意思。每个要点用一个具体例子解释，想得更多可以继续分支。'
  return '每格写下自己的想法，用中英文关键词就可以。想说得更具体，可以在分支下补充'+childType()+'。'
@@ -215,13 +231,14 @@ function reviseMap(op,k,j){
  }
  if(op==='branch'&&type){
    const next=base.branches[0].map(i=>({label:base.labels[i],text:'',pins:[]}))
+   if(coachPlan())next.push({label:reasoningLabel(rows.length+1),text:'',pins:[]})
    rows.push(next);target=next[0]
  }else if(op==='add'){
-   target={label:[],text:'',pins:[]};rows[k].push(target)
+   target={label:['额外例子'],text:'',pins:[]};if(coachPlan())rows[k].splice(rows[k].length-1,0,target);else rows[k].push(target)
  }else if(op==='drop'&&type&&rows.length>2){
    if(!confirmRemoval(rows[k]))return
    rows.splice(k,1)
- }else if(op==='remove'&&j>=min){
+ }else if(op==='remove'&&j>=min&&(!coachPlan()||j<rows[k].length-1)){
    if(!confirmRemoval([rows[k][j]]))return
    rows[k].splice(j,1)
  }else if(type&&(op==='earlier'||op==='later')){
@@ -234,6 +251,7 @@ function reviseMap(op,k,j){
    const n=ordinal(b+1),first=base.branches[b]||base.branches[0]
    if(type){
     if(!r)item.label=b<2?base.labels[first[0]]:[type+n,type==='理由'?'这个理由和前面的理由有什么不同？':'还有什么不同的角度？','']
+    else if(coachPlan()&&r===row.length-1)item.label=reasoningLabel(b+1)
     else item.label=['具体例子'+n+(r>1?' · '+r:''),'哪件事能说明'+type+n+'？写下人物、行动或结果。','']
    }else if(r>=first.length){
     item.label=[row[0].label[0]+' · '+child+ordinal(r-first.length+1),child==='证据'?'哪处原文或事实还支持这个视角？':'补一个具体的动作、画面或事实。','']
@@ -250,6 +268,7 @@ function reviseMap(op,k,j){
 }
 function promptFor(plan,i){
  const where=plan.branches.find(col=>col.includes(i))
+ if(coachPlan()&&where&&where[where.length-1]===i)return '这个例子为什么能支持你的理由？它会带来什么结果？'
  if(where&&where[0]!==i&&branchType()){
   const idea=(plan.notes[where[0]]||'').trim()
   if(idea)return (where.indexOf(i)>1?'还有什么不同的事能说明「':'什么事能说明「')+idea.slice(0,34)+(idea.length>34?'…':'')+'」？'
@@ -262,10 +281,11 @@ function treeHTML(plan,edit=false,interactive=false){
  const base=edit?outline():null
  function piece(i,k=-1,j=-1){
  const [label]=plan.labels[i],note=plan.notes[i]||''
- const removable=edit&&k>=0&&j>=(base.branches[k]||base.branches[0]).length
+ const isReasoning=coachPlan()&&k>=0&&j===plan.branches[k].length-1
+  const removable=edit&&k>=0&&!isReasoning&&j>=(base.branches[k]||base.branches[0]).length
  const ctl=!edit?'':removable?`<button class=removePart aria-label="移除${esc(label)}" onclick="reviseMap('remove',${k},${j})">移除</button>`:k>=0&&j===0?toolsForBranch(k):''
  return `<div class="idea" ${edit?'id="node'+i+'"':''}><div class="ideaTop"><span>${String(i+1).padStart(2,'0')}</span><b>${esc(label)}</b>${edit?'<small id="tick'+i+'"></small>':''}${ctl}</div>${edit?
- `<label id="guide${i}" for="idea${i}">${esc(promptFor(plan,i))}</label><textarea id="idea${i}" aria-label="${esc(label)}" aria-describedby="guide${i}" placeholder="${j>0?'写下具体的事或细节…':'写下关键词或简短想法…'}" rows="2" spellcheck="false" autocomplete="off" maxlength="220" oninput="noteIdea(${i},this.value)">${esc(note)}</textarea>`:
+ `<label id="guide${i}" for="idea${i}">${esc(promptFor(plan,i))}</label><textarea id="idea${i}" aria-label="${esc(label)}" aria-describedby="guide${i}" placeholder="${isReasoning?'This matters because…':j>0?'写下具体的事或细节…':'写下关键词或简短想法…'}" rows="2" spellcheck="false" autocomplete="off" maxlength="220" oninput="noteIdea(${i},this.value)">${esc(note)}</textarea>`:
  `<p>${esc(note)}</p><div class="pins">${(plan.pins[i]||[]).map((w,j)=>interactive?'<button type="button" title="插入正文" onmousedown="event.preventDefault()" onclick="insertExpression(getPlan().pins['+i+']['+j+'])">＋ '+esc(w)+'</button>':'<span>'+esc(w)+'</span>').join('')}</div>`}</div>`
  }
  function colHTML(col,k){
@@ -280,9 +300,12 @@ function planLesson(){
  show(`<header class=planHead><small>02　/　思维导图　·　Grade ${d.g}　·　${skill()[0]}</small>
  <div class=row><h1>Map your <em>ideas.</em></h1><div id=planProgress aria-live=polite></div></div>
  <p>按正文顺序从上往下写。　${mapTip()}</p></header>
- <div class="planning"><div class="canvas"><div class="topicNode" lang="en">${esc(topic())}</div><div id="mapBody">${treeHTML(a,true)}</div></div>
+ <div class="planning">${coachPlan()?coachPanel():''}<div class="canvas"><div class="topicNode" lang="en">${esc(topic())}</div><div id="mapBody">${treeHTML(a,true)}</div></div>
  <footer><button onclick="setup()">← 返回选题</button>${type?`<button class=plusBranch onclick="reviseMap('branch')">＋ 添加${type}</button>`:''}<small id=planHint></small><button id=writeNow class=go onclick="openWritingEditor()">${d.a?'继续':'开始'}写作 →</button></footer></div>`)
  refreshProgress()
+}
+function coachPanel(){
+ return `<details class="coachPanel"><summary>需要灵感？ · Think first</summary><p>先自己想，再选择一个角度。下面不是答案。</p><p lang="en">Who is affected? What might change? Why would it matter? What might someone who disagrees say?</p><details><summary>关键词提示 · Keywords</summary><p lang="en">people · time · learning · feelings · consequences · fairness</p></details><details><summary>句式提示 · Sentence starters</summary><p lang="en">One reason is… / For example… / This matters because…</p></details></details><details class="coachPanel"><summary>写作前自查 · Review your plan</summary><p id="coachFeedback"></p><p>自己检查：理由是否来自不同角度？例子是否具体？推理是否解释了例子与观点的关系？</p><small>本地检查只识别空项和完全重复的理由，不判断内容质量。</small></details>`
 }
 function noteIdea(i,v){
  let a=getPlan();a.notes[i]=v
@@ -293,9 +316,18 @@ function noteIdea(i,v){
 function refreshProgress(){
  let a=getPlan(),total=a.labels.length,left=remaining(a)
  a.labels.forEach((_,i)=>$('#tick'+i).textContent=meaningful(a.notes[i])?'✓':'')
- $('#planProgress').innerHTML='<progress aria-label="完成进度" max="'+total+'" value="'+(total-left)+'"></progress> '+(total-left)+' / '+total+' 格'
- $('#writeNow').disabled=left>0
- $('#planHint').textContent=(saved?'已自动保存':'仅本次有效')+(left?' · 还差 '+left+' 格':' · 导图已完成')
+ $('#planProgress').innerHTML='<progress aria-label="已填写节点数" max="'+total+'" value="'+(total-left)+'"></progress> '+(total-left)+' / '+total+' 格'
+ $('#writeNow').disabled=!coachPlan()&&left>0
+ $('#planHint').textContent=(saved?'已自动保存':'仅本次有效')+(coachPlan()?(left?' · 可继续补充，也可开始写作':' · 导图已填写'):left?' · 还差 '+left+' 格':' · 导图已完成')
+ if(coachPlan()){
+  const values=a.branches.map(c=>(a.notes[c[0]]||'').trim().toLowerCase().replace(/[^\p{L}\p{N}]/gu,'')).filter(Boolean)
+  const tips=[]
+  if(!meaningful(a.notes[0]))tips.push('先想清楚你的立场。')
+  if(values.length<2)tips.push('试着从两个不同角度思考。')
+  if(new Set(values).size<values.length)tips.push('有完全重复的理由，试试不同角度。')
+  if(a.branches.some(c=>meaningful(a.notes[c[0]])&&!meaningful(a.notes[c[c.length-1]])))tips.push('有理由还缺少推理，可以解释一下为什么。')
+  $('#coachFeedback').textContent=tips.join(' ')||'暂未发现空缺或完全重复的理由，请继续自行检查内容。'
+ }
 }
 function mapReference(){
  return `<div class="reference"><div class=row><b>我的思维导图</b>${getPlan().pins.some(arr=>arr?.length)?'<small>点击收藏词可插入正文</small>':''}<div><button id=foldMap aria-expanded="true" onclick="toggleReference()">收起</button> <button onclick="planLesson()">修改导图</button></div></div><div id=overview>${treeHTML(getPlan(),false,true)}</div></div>`
@@ -735,7 +767,7 @@ function resetWordUndo(){
  undoWord=null;$('#wordStatus').textContent='';$('#undoTerm').hidden=true
 }
 
-function openWritingEditor(){if(remaining(getPlan()))return planLesson();switchProject();show(`<header><small>03　/　写作　·　Grade ${d.g}　·　${skill()[0]}</small><p><strong>${esc(topic())}</strong></p>${skill()[1]}</header><div class="writing"><div>${mapReference()}<section><div class=row><small id=count></small><div class=wordActions><button id=toWords onclick="goToWords()">表达助手 ↓</button><button onclick="check()">检查文章</button></div></div><div class=paper><div id=mirror aria-hidden=true></div><textarea aria-label="英文作文" spellcheck=false autocorrect=off autocomplete=off autocapitalize=off maxlength=20000 placeholder="Start writing here…" oninput="resetWordUndo();updateEssay()" onscroll="sync()" onmousemove="hover(event)" onclick="hover(event)" onmouseleave="$('#tip').hidden=true"></textarea></div><div class=wordActions><small id=wordStatus aria-live=polite></small><button hidden id=undoTerm onclick="restoreWord()">撤销插入</button></div><small>${dictOK?"本地词典已加载":"词典未加载，请刷新。当前仅检查语法和写作规范。"} · 规则可能漏检或误报。悬停或点按高亮查看提示，可自行判断是否采纳。</small><div id=notes></div></section><footer><button onclick="planLesson()">← 修改导图</button><button id=send class=go disabled onclick="submitDraft()">提交文章 →</button></footer></div>${bankHTML()}</div>`);$('textarea').value=d.a;checked=false;updateEssay();prepareWordBank()}
+function openWritingEditor(){if(!coachPlan()&&remaining(getPlan()))return planLesson();switchProject();show(`<header><small>03　/　写作　·　Grade ${d.g}　·　${skill()[0]}</small><p><strong>${esc(topic())}</strong></p>${skill()[1]}</header><div class="writing"><div>${mapReference()}<section><div class=row><small id=count></small><div class=wordActions><button id=toWords onclick="goToWords()">表达助手 ↓</button><button onclick="check()">检查文章</button></div></div><div class=paper><div id=mirror aria-hidden=true></div><textarea aria-label="英文作文" spellcheck=false autocorrect=off autocomplete=off autocapitalize=off maxlength=20000 placeholder="Start writing here…" oninput="resetWordUndo();updateEssay()" onscroll="sync()" onmousemove="hover(event)" onclick="hover(event)" onmouseleave="$('#tip').hidden=true"></textarea></div><div class=wordActions><small id=wordStatus aria-live=polite></small><button hidden id=undoTerm onclick="restoreWord()">撤销插入</button></div><small>${dictOK?"本地词典已加载":"词典未加载，请刷新。当前仅检查语法和写作规范。"} · 规则可能漏检或误报。悬停或点按高亮查看提示，可自行判断是否采纳。</small><div id=notes></div></section><footer><button onclick="planLesson()">← 修改导图</button><button id=send class=go disabled onclick="submitDraft()">提交文章 →</button></footer></div>${bankHTML()}</div>`);$('textarea').value=d.a;checked=false;updateEssay();prepareWordBank()}
 function sync(){$('#mirror').scrollTop=$('textarea').scrollTop}
 function updateEssay(){if(checked&&hits.some(x=>x.id===6)&&d.seen.includes(6))d.spellFixed=true;d.a=$('textarea').value;save();$('#tip').hidden=true;$('#count').textContent=(d.a.match(/[A-Za-z]+(?:['-][A-Za-z]+)*/g)||[]).length+' words · '+(saved?'本浏览器自动保存':'仅本次有效');if(checked)check(false);else $('#mirror').textContent=d.a+'\n';sync()}
 function locate(j){let x=hits[j],t=$('textarea');t.focus();t.setSelectionRange(x.p,x.p+x.w.length);let m=$('mark[data-j="'+j+'"]');if(m)t.scrollTop=m.offsetTop-80}
