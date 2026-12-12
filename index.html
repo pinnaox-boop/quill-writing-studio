@@ -75,6 +75,23 @@ details .smallTree{margin:14px auto 20px}
 .drafts{margin:0 0 18px}
 .drafts button{display:block;margin:7px 0;text-align:left}
 .planning footer{position:sticky;bottom:0;background:#f7f6eff5;padding:10px 0;z-index:2;margin:0 0 28px;backdrop-filter:blur(12px)}
+.brainstorm{background:#fffefa;border:1px solid #dbe1d5;border-radius:20px;padding:18px clamp(12px,3vw,26px);margin:0 0 16px;color:#244c40}
+.brainstorm h2{font:24px/1.2 Georgia;margin:0 0 5px;color:#194f40}
+.brainstorm .brainIntro{font-size:13px;margin:0 0 14px;color:#68786e}
+.brainstorm .brainTopic{width:100%;box-sizing:border-box;font-size:19px}
+.brainLine{display:block;width:100%;height:30px;color:#a8b4aa}
+.brainGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.brainCard{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:100px;text-align:center;border:1px solid transparent;border-radius:12px;padding:12px 5px;color:#263c34;white-space:normal;overflow-wrap:anywhere;width:100%}
+.brainCard:nth-child(4n+1){background:#e0eee4}.brainCard:nth-child(4n+2){background:#faedd5}.brainCard:nth-child(4n+3){background:#e9e5f5}.brainCard:nth-child(4n+4){background:#dfeaf5}
+.brainCard[aria-pressed="true"]{border-color:#194f40;box-shadow:inset 0 0 0 1px #194f40}
+.brainCard svg{width:23px;height:23px;flex-shrink:0}.brainCard b{font-size:15px}.brainCard small{font-size:12px;color:#596c62}
+.brainCard[aria-pressed="true"]:after{content:'✓';position:absolute;right:8px;top:5px;font-size:14px;color:#194f40}
+.brainNotes{margin-top:12px;display:grid;gap:9px}
+.brainNote{padding:10px 12px;background:#f3f6f0;border-radius:10px;border:1px solid #dbe1d5}
+.brainNote label{display:block;font-size:13px;margin-bottom:5px}.brainNote textarea{width:100%;box-sizing:border-box;min-height:50px;resize:vertical;font:14px/1.5 Arial;background:#fffefa;border:1px solid #dbe1d5;border-radius:8px;padding:8px;color:#194f40}
+.brainAdd{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}.brainAdd input{flex:1;min-width:120px;padding:8px;border:1px solid #dbe1d5;border-radius:8px;background:#fffefa;color:#194f40}
+.brainFooter{margin:10px 0 0;font-size:12px;color:#68786e}.brainJump{margin-left:auto}
+@media(max-width:600px){.brainGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.brainLine{visibility:hidden;height:12px}.brainCard{min-height:90px}}
 .coachPanel{background:#fffefa;border:1px solid #dbe1d5;border-radius:12px;padding:10px 14px;margin:0 0 12px;color:#244c40}
 .coachPanel summary{cursor:pointer;font-weight:600;font-size:13px}
 .coachPanel p{margin:8px 0;font-size:14px;line-height:1.5}
@@ -300,9 +317,78 @@ function planLesson(){
  show(`<header class=planHead><small>02　/　思维导图　·　Grade ${d.g}　·　${skill()[0]}</small>
  <div class=row><h1>Map your <em>ideas.</em></h1><div id=planProgress aria-live=polite></div></div>
  <p>按正文顺序从上往下写。　${mapTip()}</p></header>
- <div class="planning">${coachPlan()?coachPanel():''}<div class="canvas"><div class="topicNode" lang="en">${esc(topic())}</div><div id="mapBody">${treeHTML(a,true)}</div></div>
+ <div class="planning">${coachPlan()?brainstormHTML(a)+coachPanel():''}<div class="canvas" id="outlineCanvas"><div class="topicNode" lang="en">${esc(topic())}</div><div id="mapBody">${treeHTML(a,true)}</div></div>
  <footer><button onclick="setup()">← 返回选题</button>${type?`<button class=plusBranch onclick="reviseMap('branch')">＋ 添加${type}</button>`:''}<small id=planHint></small><button id=writeNow class=go onclick="openWritingEditor()">${d.a?'继续':'开始'}写作 →</button></footer></div>`)
  refreshProgress()
+}
+// Optional brainstorming stays separate from the student's arguments.
+const brainPresets={
+ 'Should schools have a homework-free day?':[
+  ['Health','身心健康','How might a homework-free day affect how students feel?','heart'],
+  ['Learning','学习效率','What might change about learning, practice or remembering things?','book'],
+  ['Family','家庭关系','How might a different homework schedule affect families?','home'],
+  ['Free time','时间安排','How might students use their time differently?','clock']],
+ 'Is it better to read on paper or on a screen?':[
+  ['Focus','专注程度','How might each reading format affect attention?','eye'],
+  ['Learning','理解与记忆','How might the format affect what readers understand or remember?','book'],
+  ['Comfort','阅读体验','How might different readers feel while reading?','heart'],
+  ['Access','便利与资源','What might make either format easier or harder to use?','clock']],
+ 'Should every class have a pet?':[
+  ['Responsibility','责任与照顾','Who would be responsible for caring for the pet?','home'],
+  ['Learning','学习体验','What might students learn, or find distracting?','book'],
+  ['Health','健康与安全','How might a classroom pet affect different students?','heart'],
+  ['Animal welfare','动物福祉','What would the animal need to live well?','leaf']]
+};
+const brainFallback=[
+ ['People','相关人群','Who might be affected? How might their experiences differ?','people'],
+ ['Benefits & costs','利与弊','What could improve, and what could become harder?','scale'],
+ ['Daily life','日常生活','What might change in an everyday situation?','clock'],
+ ['Long-term impact','长期影响','What might happen later, and why would that matter?','leaf']
+];
+const brainIcons={
+ heart:'<path d="M20.8 8.6c0 4.6-8.8 10.4-8.8 10.4S3.2 13.2 3.2 8.6a4.6 4.6 0 0 1 8.8-1.9 4.6 4.6 0 0 1 8.8 1.9Z"/>',
+ book:'<path d="M12 6c-3-3-6-3-9-2v15c3-1 6-1 9 2 3-3 6-3 9-2V4c-3-1-6-1-9 2v15"/>',
+ home:'<path d="m3 11 9-8 9 8M5 10v10h5v-6h4v6h5V10"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 6v6l-4 3"/>',
+ eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>',
+ leaf:'<path d="M5 19C2 7 12 4 20 4c0 10-5 16-13 13M4 21l12-12"/>',
+ people:'<circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M16 5a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 4v2"/>',
+ scale:'<path d="M12 3v17m-6 0h12M4 7h16M6 7l-4 8h8L6 7Zm12 0-4 8h8l-4-8Z"/>',
+ idea:'<path d="M9 18h6m-5 3h4M8 15c0-3-3-3-3-7a7 7 0 0 1 14 0c0 4-3 4-3 7Z"/>'
+};
+function getBrain(a){
+ return a.brainstorm??={custom:[],selected:[],notes:{}}
+}
+function brainAngles(a){
+ const b=getBrain(a),preset=brainPresets[topic()];
+ return [...(Array.isArray(preset)?preset:brainFallback),...b.custom.map(v=>[v,'自定义角度','What could you say about this angle? Why might it matter?','idea'])]
+}
+function brainIcon(k){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(brainIcons[k]||brainIcons.idea)+'</svg>'}
+function brainstormHTML(a){
+ return `<section class="brainstorm" aria-label="发散思考"><div class="row"><h2>Explore your <em>ideas.</em></h2><button class="brainJump" type="button" onclick="document.getElementById('outlineCanvas').scrollIntoView({block:'start',behavior:'smooth'})">前往导图 ↓</button></div><p class="brainIntro">先自己想一想，再从不同角度探索题目。任选，也可以跳过。</p><div class="topicNode brainTopic" lang="en">${esc(topic())}</div><svg class="brainLine" viewBox="0 0 400 30" preserveAspectRatio="none" aria-hidden="true"><path d="M200 0V12H50V30M200 12H350V30M150 12V30M250 12V30" fill="none" stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg><div id="brainCards">${brainCardsHTML(a)}</div><form class="brainAdd" onsubmit="addBrainAngle();return false"><input id="brainCustom" aria-label="自定义思考角度" maxlength="48" placeholder="Your own angle… / 自定义角度" autocomplete="off"><button type="submit">＋ 添加角度</button></form><small id="brainMessage" aria-live="polite"></small><div id="brainNotes" class="brainNotes">${brainNotesHTML(a)}</div><p class="brainFooter">这些是可选的思考方向，不是标准答案。记录自己的想法，再选择最有说服力的理由写入下面的导图。</p></section>`
+}
+function brainCardsHTML(a){
+ const b=getBrain(a);
+ return '<div class="brainGrid">'+brainAngles(a).map((v,i)=>`<button type="button" class="brainCard" id="brainCard${i}" aria-pressed="${b.selected.includes(i)}" onclick="toggleBrainAngle(${i})">${brainIcon(v[3])}<b lang="en">${esc(v[0])}</b><small>${esc(v[1])}</small></button>`).join('')+'</div>'
+}
+function brainNotesHTML(a){
+ const b=getBrain(a),angles=brainAngles(a);
+ return b.selected.filter(i=>angles[i]).map(i=>`<div class="brainNote"><label for="brainNote${i}"><b>${esc(angles[i][0])}</b> · ${esc(angles[i][2])}</label><textarea id="brainNote${i}" maxlength="400" rows="2" placeholder="My own ideas… (关键词即可)" oninput="saveBrainNote(${i},this.value)">${esc(b.notes[i]||'')}</textarea></div>`).join('')
+}
+function toggleBrainAngle(i){
+ const a=getPlan(),b=getBrain(a);if(!brainAngles(a)[i])return;
+ if(b.selected.includes(i))b.selected=b.selected.filter(n=>n!==i);else b.selected.push(i);
+ document.getElementById('brainCard'+i).setAttribute('aria-pressed',String(b.selected.includes(i)));
+ document.getElementById('brainNotes').innerHTML=brainNotesHTML(a);save()
+}
+function saveBrainNote(i,value){getBrain(getPlan()).notes[i]=value;save()}
+function addBrainAngle(){
+ const a=getPlan(),b=getBrain(a),input=document.getElementById('brainCustom'),msg=document.getElementById('brainMessage'),value=input.value.trim();
+ if(!value){msg.textContent='请先写下一个角度。';return}
+ if(brainAngles(a).some(v=>v[0].toLowerCase()===value.toLowerCase())){msg.textContent='这个角度已经存在。';return}
+ if(b.custom.length>=8){msg.textContent='已添加 8 个自定义角度，可以继续整理现有想法。';return}
+ b.custom.push(value);const i=brainAngles(a).length-1;b.selected.push(i);save();
+ document.getElementById('brainCards').innerHTML=brainCardsHTML(a);document.getElementById('brainNotes').innerHTML=brainNotesHTML(a);input.value='';msg.textContent='已添加你的思考角度。';document.getElementById('brainNote'+i).focus({preventScroll:true})
 }
 function coachPanel(){
  return `<details class="coachPanel"><summary>需要灵感？ · Think first</summary><p>先自己想，再选择一个角度。下面不是答案。</p><p lang="en">Who is affected? What might change? Why would it matter? What might someone who disagrees say?</p><details><summary>关键词提示 · Keywords</summary><p lang="en">people · time · learning · feelings · consequences · fairness</p></details><details><summary>句式提示 · Sentence starters</summary><p lang="en">One reason is… / For example… / This matters because…</p></details></details><details class="coachPanel"><summary>写作前自查 · Review your plan</summary><p id="coachFeedback"></p><p>自己检查：理由是否来自不同角度？例子是否具体？推理是否解释了例子与观点的关系？</p><small>本地检查只识别空项和完全重复的理由，不判断内容质量。</small></details>`
@@ -340,7 +426,7 @@ function themeChanged(idx){
  chosenTheme=idx;getPlan().theme=idx;save();paintWords()
 }
 function draftKeys(){
- return [...new Set([d.currentKey,...Object.keys(d.plans),...Object.keys(d.projects)])].filter(k=>d.plans[k]?.notes.some(meaningful)||d.plans[k]?.pins.some(a=>a?.length)||d.projects[k]?.a||(k===d.currentKey&&d.a))
+ return [...new Set([d.currentKey,...Object.keys(d.plans),...Object.keys(d.projects)])].filter(k=>d.plans[k]?.notes.some(meaningful)||Object.values(d.plans[k]?.brainstorm?.notes||{}).some(meaningful)||d.plans[k]?.brainstorm?.custom?.length||d.plans[k]?.brainstorm?.selected?.length||d.plans[k]?.pins.some(a=>a?.length)||d.projects[k]?.a||(k===d.currentKey&&d.a))
 }
 function drafts(){
  let keys=draftKeys()
