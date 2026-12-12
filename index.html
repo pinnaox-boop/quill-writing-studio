@@ -79,19 +79,53 @@ details .smallTree{margin:14px auto 20px}
 .brainstorm h2{font:24px/1.2 Georgia;margin:0 0 5px;color:#194f40}
 .brainstorm .brainIntro{font-size:13px;margin:0 0 14px;color:#68786e}
 .brainstorm .brainTopic{width:100%;box-sizing:border-box;font-size:19px}
-.brainLine{display:block;width:100%;height:30px;color:#a8b4aa}
+.brainLine{position:static;display:block;width:100%;height:30px;color:#a8b4aa}
 .brainGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .brainCard{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:100px;text-align:center;border:1px solid transparent;border-radius:12px;padding:12px 5px;color:#263c34;white-space:normal;overflow-wrap:anywhere;width:100%}
-.brainCard:nth-child(4n+1){background:#e0eee4}.brainCard:nth-child(4n+2){background:#faedd5}.brainCard:nth-child(4n+3){background:#e9e5f5}.brainCard:nth-child(4n+4){background:#dfeaf5}
+.brainCard{background:#f8f9f5;border-color:#dfe4dc}.brainCard[aria-pressed=true]{background:#e9f0e8}
 .brainCard[aria-pressed="true"]{border-color:#194f40;box-shadow:inset 0 0 0 1px #194f40}
-.brainCard svg{width:23px;height:23px;flex-shrink:0}.brainCard b{font-size:15px}.brainCard small{font-size:12px;color:#596c62}
+.brainCard svg{position:static;display:block;width:20px;height:20px;flex-shrink:0}.brainCard b{font-size:15px}.brainCard small{font-size:12px;color:#596c62}
 .brainCard[aria-pressed="true"]:after{content:'✓';position:absolute;right:8px;top:5px;font-size:14px;color:#194f40}
 .brainNotes{margin-top:12px;display:grid;gap:9px}
 .brainNote{padding:10px 12px;background:#f3f6f0;border-radius:10px;border:1px solid #dbe1d5}
-.brainNote label{display:block;font-size:13px;margin-bottom:5px}.brainNote textarea{width:100%;box-sizing:border-box;min-height:50px;resize:vertical;font:14px/1.5 Arial;background:#fffefa;border:1px solid #dbe1d5;border-radius:8px;padding:8px;color:#194f40}
-.brainAdd{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}.brainAdd input{flex:1;min-width:120px;padding:8px;border:1px solid #dbe1d5;border-radius:8px;background:#fffefa;color:#194f40}
+.brainNote label{display:block;font-size:13px;margin-bottom:5px}.brainNote textarea{position:static;display:block;height:auto;width:100%;box-sizing:border-box;min-height:50px;resize:vertical;font:14px/1.5 Arial;background:#fffefa;border:1px solid #dbe1d5;border-radius:8px;padding:8px;color:#194f40}
+.brainAdd{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}.brainAdd input{margin:0;flex:1;min-width:120px;padding:8px;border:1px solid #dbe1d5;border-radius:8px;background:#fffefa;color:#194f40}
 .brainFooter{margin:10px 0 0;font-size:12px;color:#68786e}.brainJump{margin-left:auto}
 @media(max-width:600px){.brainGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.brainLine{visibility:hidden;height:12px}.brainCard{min-height:90px}}
+.writing.unified{display:block;margin:12px 0 32px}
+.writing.unified .writeShell{padding:0;overflow:hidden;border-radius:16px;border:1px solid #d9dfd6;background:#fffefa}
+.writeTop{padding:18px 22px;border-bottom:1px solid #e0e4dd}
+.writeTop .writeEyebrow,.writeRail .writeEyebrow{font-size:11px;letter-spacing:1.3px;text-transform:uppercase;color:#718278;font-weight:600}
+.writeTitle{font:25px/1.3 Georgia;color:#194f40;margin:5px 0 8px}
+.writeDirections{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;font-size:12px;color:#62766b}
+.writeTag{border:1px solid #dce3d9;background:#f5f7f2;color:#31594a;border-radius:5px;padding:2px 8px;font-size:12px}
+.writeTop details{font-size:13px;margin-top:8px;color:#50675b}
+.writeTop details p{margin:4px 0}
+.writeGrid{display:grid;grid-template-columns:210px minmax(0,1fr);min-height:490px}
+.writeRail{padding:19px 12px;background:#f7f8f4;border-right:1px solid #e0e4dd}
+.writeRail .writeEyebrow,.writeRail .writeProgress,.writeRail .railHelp{display:block;padding:0 8px}
+.writeProgress{font-size:12px;margin:4px 0 14px;color:#617469}
+.writeStep{display:grid;grid-template-columns:19px minmax(0,1fr);gap:8px;padding:9px 8px;margin:2px 0;border-radius:7px;line-height:1.35;border:1px solid transparent}
+.writeStep[aria-current=step]{background:#e9eee7;border-color:#d6e1d6}
+.writeStep strong{font:600 13px/1.4 Arial,sans-serif;color:#294d40}
+.writeStep small{display:block;font-size:11px;color:#718278;margin-top:3px;overflow-wrap:anywhere}
+.writeTick{width:17px;height:17px;display:grid;place-items:center;border:1px solid #b8c6ba;border-radius:50%;font-size:11px;color:transparent;margin-top:1px}
+.writeStep[data-done=true] .writeTick{background:#2e6a50;color:white;border-color:#2e6a50}
+.railHelp{font-size:11px;color:#78877f;line-height:1.6;margin:12px 0 0}
+.writeMain{min-width:0;padding:18px 24px 20px}
+.writeGuide{border-bottom:1px solid #e3e7df;padding:0 0 12px;margin:0 0 10px;color:#466052;font-size:13px;min-height:55px}
+.writeGuide b{font-size:12px;color:#194f40}.writeGuide p{margin:4px 0;white-space:pre-wrap}
+.writeGuide .guideLabel{font-weight:600;color:#194f40}.writeGuide details{margin-top:5px;font-size:12px}
+.writing.unified .paper{height:clamp(380px,52vh,680px);border:0;margin:5px 0 10px}
+.writing.unified .paper textarea,.writing.unified #mirror{padding:10px 3px;font-size:19px;line-height:1.9}
+.writing.unified #toWords{display:inline-block}
+.writing.unified .wordActions button,.writing.unified .writeMain>.row button{font-size:12px;padding:6px 10px;border-radius:7px}
+.writing.unified .writeTools{border-top:1px solid #e0e4dd;padding:12px 22px;white-space:normal}
+.writeTools>summary{color:#466052;font-size:13px;font-weight:600;cursor:pointer}
+.writing.unified #bankPanel{position:static;max-height:none;border:0;background:transparent;padding:12px 0 0;border-radius:0}
+.writing.unified .writeTools .entry{border-color:#e2e7df}
+.writing.unified footer{margin:12px 0 0}
+@media(max-width:700px){.writeGrid{grid-template-columns:1fr}.writeRail{border-right:0;border-bottom:1px solid #e0e4dd;padding:12px}.writeSteps{display:flex;overflow:auto;gap:5px}.writeStep{min-width:126px}.writeStep small{display:none}.writeTop,.writeMain{padding:14px}.writing.unified .paper{height:46vh;min-height:260px}.railHelp{margin-top:6px}}
 .coachPanel{background:#fffefa;border:1px solid #dbe1d5;border-radius:12px;padding:10px 14px;margin:0 0 12px;color:#244c40}
 .coachPanel summary{cursor:pointer;font-weight:600;font-size:13px}
 .coachPanel p{margin:8px 0;font-size:14px;line-height:1.5}
@@ -796,7 +830,7 @@ function chooseTheme(title){
 function voice(){
  return moves[d.g<3?0:d.g<5?[1,2,3][d.k]:d.g<=6?4+d.k:7+d.k]
 }
-function goToWords(){$('#bankPanel').scrollIntoView({block:'start'})}
+function goToWords(){const panel=$('#writeTools');if(panel)panel.open=true;$('#bankPanel').scrollIntoView({block:'start'})}
 function bankHTML(){
  return `<aside id="bankPanel"><div class="row"><b>表达助手</b><small lang="en">WORD BANK</small></div>
  <select id="themeSelect" aria-label="词汇主题" onchange="themeChanged(+this.value)"><option value="-1">按文体推荐 · 选择主题</option>${shelf.map(([title],idx)=>'<option value="'+idx+'">'+title+'</option>').join('')}</select>
@@ -853,9 +887,66 @@ function resetWordUndo(){
  undoWord=null;$('#wordStatus').textContent='';$('#undoTerm').hidden=true
 }
 
-function openWritingEditor(){if(!coachPlan()&&remaining(getPlan()))return planLesson();switchProject();show(`<header><small>03　/　写作　·　Grade ${d.g}　·　${skill()[0]}</small><p><strong>${esc(topic())}</strong></p>${skill()[1]}</header><div class="writing"><div>${mapReference()}<section><div class=row><small id=count></small><div class=wordActions><button id=toWords onclick="goToWords()">表达助手 ↓</button><button onclick="check()">检查文章</button></div></div><div class=paper><div id=mirror aria-hidden=true></div><textarea aria-label="英文作文" spellcheck=false autocorrect=off autocomplete=off autocapitalize=off maxlength=20000 placeholder="Start writing here…" oninput="resetWordUndo();updateEssay()" onscroll="sync()" onmousemove="hover(event)" onclick="hover(event)" onmouseleave="$('#tip').hidden=true"></textarea></div><div class=wordActions><small id=wordStatus aria-live=polite></small><button hidden id=undoTerm onclick="restoreWord()">撤销插入</button></div><small>${dictOK?"本地词典已加载":"词典未加载，请刷新。当前仅检查语法和写作规范。"} · 规则可能漏检或误报。悬停或点按高亮查看提示，可自行判断是否采纳。</small><div id=notes></div></section><footer><button onclick="planLesson()">← 修改导图</button><button id=send class=go disabled onclick="submitDraft()">提交文章 →</button></footer></div>${bankHTML()}</div>`);$('textarea').value=d.a;checked=false;updateEssay();prepareWordBank()}
+function writingSections(a){
+ const kind=skill()[0],argument=kind==='观点论证'||kind==='观点'||kind==='议论文';
+ const groups=[{title:argument?'Introduction · 开头':a.labels[0][0],ids:[0]}];
+ a.branches.forEach((col,i)=>groups.push({title:argument&&branchType()?'Body '+(i+1)+' · 理由'+ordinal(i+1):a.labels[col[0]][0],ids:col}));
+ if(a.end)groups.push({title:argument?'Conclusion · 结尾':a.labels[a.end][0],ids:[a.end]});
+ return groups
+}
+function essayParagraphs(value){
+ const out=[];const re=/[^\r\n]+/g;let m;
+ while((m=re.exec(value))){if(m[0].trim())out.push({start:m.index,end:m.index+m[0].length,text:m[0]})}
+ return out
+}
+function paragraphWritten(text){
+ return (text.match(/[A-Za-z]+(?:['-][A-Za-z]+)*/g)||[]).length>=4&&/[.!?]["'”’)]*\s*$/.test(text.trim())
+}
+function activeWritingSection(value,caret,sections){
+ const paragraphs=essayParagraphs(value);
+ const before=paragraphs.filter(p=>p.start<=caret);
+ let index=Math.max(0,before.length-1);
+ const last=before[before.length-1];
+ if(last&&caret>last.end&&/[\r\n]/.test(value.slice(last.end,caret)))index++;
+ return Math.min(index,sections.length-1)
+}
+function writingDirections(a){
+ const b=a.brainstorm,angles=b?brainAngles(a):[];
+ const selected=b?b.selected.filter(i=>angles[i]):[];
+ const fromOutline=a.branches.map(c=>a.notes[c[0]]||'').filter(meaningful);
+ return '<div class="writeDirections"><span>Writing directions · 写作方向</span>'+ (selected.length?selected.map(i=>'<span class="writeTag">'+esc(angles[i][0])+'</span>').join(''):fromOutline.length?fromOutline.map(v=>'<span class="writeTag">'+esc(v)+'</span>').join(''):'<span>暂无记录，可直接开始写作。</span>')+'</div>'+
+ (selected.some(i=>meaningful(b.notes[i]))?'<details><summary>查看我的发散思考笔记</summary>'+selected.filter(i=>meaningful(b.notes[i])).map(i=>'<p><b>'+esc(angles[i][0])+'</b> · '+esc(b.notes[i])+'</p>').join('')+'</details>':'')
+}
+function writingRail(a){
+ return '<div class="writeRail"><span class="writeEyebrow">Writing outline</span><small class="writeProgress" id="writeProgress"></small><div class="writeSteps">'+writingSections(a).map((g,i)=>'<div class="writeStep" id="writeStep'+i+'" data-done="false"><span class="writeTick" aria-hidden="true">✓</span><div><strong>'+esc(g.title)+'</strong>'+g.ids.map(id=>'<small>'+esc(a.labels[id][0])+'</small>').join('')+'<small id="writeStatus'+i+'">未写</small></div></div>').join('')+'</div><small class="railHelp">按框架顺序另起一段。每段至少写出一句英文（4 个词及以上）后自动勾选；勾选只表示已写，不代表内容正确。</small></div>'
+}
+let activeGuide=-1;
+function refreshWritingOutline(){
+ const t=$('textarea');if(!t||!$('#writeProgress'))return;
+ const a=getPlan(),groups=writingSections(a),paragraphs=essayParagraphs(t.value);
+ const active=activeWritingSection(t.value,t.selectionStart,groups);
+ let done=0;
+ groups.forEach((g,i)=>{
+  const completed=!!paragraphs[i]&&paragraphWritten(paragraphs[i].text);
+  if(completed)done++;
+  const el=$('#writeStep'+i);el.dataset.done=String(completed);
+  if(i===active)el.setAttribute('aria-current','step');else el.removeAttribute('aria-current');
+  $('#writeStatus'+i).textContent=completed?'已写':paragraphs[i]?'写作中':'未写';
+ });
+ $('#writeProgress').textContent=done+' / '+groups.length+' 段已写';
+ if(active!==activeGuide){
+  activeGuide=active;const g=groups[active];
+  $('#writeGuide').innerHTML='<b>当前写作 · '+esc(g.title)+'</b>'+g.ids.map(id=>'<p><span class="guideLabel">'+esc(a.labels[id][0])+'</span> · '+esc(meaningful(a.notes[id])?a.notes[id]:a.labels[id][1])+'</p>').join('');
+ }
+}
+function openWritingEditor(){
+ if(!coachPlan()&&remaining(getPlan()))return planLesson();
+ switchProject();const a=getPlan();activeGuide=-1;
+ show(`<header><small>03　/　写作　·　Grade ${d.g}　·　${skill()[0]}</small></header><div class="writing unified"><section class="writeShell"><div class="writeTop"><div class="row"><span class="writeEyebrow">WRITING STUDIO</span><button type="button" onclick="planLesson()" style="font-size:12px;padding:6px 10px;border-radius:7px">编辑思路</button></div><h2 class="writeTitle">${esc(topic())}</h2>${writingDirections(a)}</div><div class="writeGrid">${writingRail(a)}<div class="writeMain"><div class="writeGuide" id="writeGuide"></div><div class="row"><small id=count></small><div class="wordActions"><button id=toWords onclick="goToWords()">表达助手</button><button onclick="check()">检查文章</button></div></div><div class=paper><div id=mirror aria-hidden=true></div><textarea aria-label="英文作文" spellcheck=false autocorrect=off autocomplete=off autocapitalize=off maxlength=20000 placeholder="Start writing here…" oninput="resetWordUndo();updateEssay()" onscroll="sync()" onmousemove="hover(event)" onclick="hover(event);refreshWritingOutline()" onkeyup="refreshWritingOutline()" onselect="refreshWritingOutline()" onmouseleave="$('#tip').hidden=true"></textarea></div><div class="wordActions"><small id=wordStatus aria-live=polite></small><button hidden id=undoTerm onclick="restoreWord()">撤销插入</button></div><small>${dictOK?"本地词典已加载":"词典未加载，请刷新。当前仅检查语法和写作规范。"} · 规则可能漏检或误报。点击检查后查看提示。</small><div id=notes></div></div></div><details id="writeTools" class="writeTools"><summary>表达助手 · Word bank</summary>${bankHTML()}</details></section><footer><button onclick="planLesson()">← 修改思路</button><button id=send class=go disabled onclick="submitDraft()">提交文章 →</button></footer></div>`);
+ $('textarea').value=d.a;checked=false;updateEssay();prepareWordBank()
+}
 function sync(){$('#mirror').scrollTop=$('textarea').scrollTop}
-function updateEssay(){if(checked&&hits.some(x=>x.id===6)&&d.seen.includes(6))d.spellFixed=true;d.a=$('textarea').value;save();$('#tip').hidden=true;$('#count').textContent=(d.a.match(/[A-Za-z]+(?:['-][A-Za-z]+)*/g)||[]).length+' words · '+(saved?'本浏览器自动保存':'仅本次有效');if(checked)check(false);else $('#mirror').textContent=d.a+'\n';sync()}
+function updateEssay(){if(checked&&hits.some(x=>x.id===6)&&d.seen.includes(6))d.spellFixed=true;d.a=$('textarea').value;save();$('#tip').hidden=true;$('#count').textContent=(d.a.match(/[A-Za-z]+(?:['-][A-Za-z]+)*/g)||[]).length+' words · '+(saved?'本浏览器自动保存':'仅本次有效');if(checked)check(false);else $('#mirror').textContent=d.a+'\n';sync();refreshWritingOutline()}
 function locate(j){let x=hits[j],t=$('textarea');t.focus();t.setSelectionRange(x.p,x.p+x.w.length);let m=$('mark[data-j="'+j+'"]');if(m)t.scrollTop=m.offsetTop-80}
 function hover(e){let t=$('#tip');t.hidden=true;for(let m of document.querySelectorAll('mark')){let r=m.getBoundingClientRect();if(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom){let x=hits[m.dataset.j];t.textContent=x.name+' · '+x.msg;t.hidden=false;t.style.left=Math.max(5,Math.min(innerWidth-t.offsetWidth-8,r.left))+'px';t.style.top=(r.bottom+130>innerHeight?r.top-t.offsetHeight-6:r.bottom+6)+'px';break}}}
 function submitDraft(){check();if(hits.length&&!confirm('还有 '+hits.length+' 处提示，确认已复核并提交吗？'))return;d.queue=[...new Set([...d.queue,...d.seen])];d.history.unshift({title:topic(),a:d.a,seen:d.seen,left:hits.map(x=>x.id),goal:skill()[1],review:writing(d.a),plan:getPlan()});delete d.plans[planKey()];d.a='';d.seen=[];d.spellFixed=false;library(true)}
