@@ -1184,53 +1184,84 @@ function guidedAngles(p,index,state){
 function guidedTimeline(state,final=false){
  return '<div class="coachTimeline" role="group" aria-label="写作阶段">'+state.steps.map((p,i)=>'<button type="button" class="coachStage" data-done="'+guidedApproved(p)+'" '+(!final&&state.index===i?'aria-current="step" ':'')+(!guidedAccessible(state,i)?'disabled ':'')+'onclick="guidedGo('+i+')"><span class="coachDot">'+(guidedApproved(p)?'✓':String(i+1).padStart(2,'0'))+'</span><span>'+esc(p.name)+'</span></button>').join('')+'<button type="button" class="coachStage" '+(final?'aria-current="step" ':'')+(!state.steps.every(guidedApproved)?'disabled ':'')+'onclick="guidedFinal()"><span class="coachDot">✓</span><span>Finish</span></button></div>'
 }
-function guidedHint(p,index,state){
+function guidedStageRole(p,index,state){
  const a=getPlan(),kind=skill()[0],last=index===state.steps.length-1;
+ if(index===0)return 'opening';
+ if(last&&(a.end||kind==='叙事'||kind==='描写'))return 'closing';
+ if(kind==='说明'&&d.g<5)return 'sequence';
+ if(kind==='叙事')return 'story';
+ if(kind==='分析')return 'analysis';
+ if(kind==='议论文'&&index===2)return 'counterargument';
+ return 'explore'
+}
+function guidedNeedsAngles(p,index,state){
+ const role=guidedStageRole(p,index,state);
+ return role==='explore'||role==='counterargument'||role==='analysis'
+}
+function guidedHint(p,index,state){
+ const a=getPlan(),kind=skill()[0],role=guidedStageRole(p,index,state);
  if(/观点|议论/.test(kind)){
-  if(index===0)return ['What do you believe?','先直接回应题目，明确你的立场。可以用一两句话说明你为什么关心这个问题，不需要展开全部理由。'];
-  if(last&&a.end)return ['What should your reader remember?','用自己的话回到开头的立场，概括最重要的理由。不要引入全新的论据。'];
-  if(kind==='议论文'&&index===2)return ['What would someone who disagrees say?','先公平地说明不同观点，再解释你如何回应它。'];
-  return ['Why do you believe this?','写一个清楚的理由，举一个具体例子，再解释例子为什么能够支持你的观点。尽量与前一段使用不同的角度。']
+  if(role==='opening')return ['State your opinion clearly. Tell the reader whether you agree or disagree with the topic.','用一两句话直接回应题目，明确自己的立场，不需要在开头展开所有理由。'];
+  if(role==='closing')return ['Restate your opinion in your own words. Summarize your strongest reasons.','用自己的话重申立场，概括最重要的理由，不引入新论据。'];
+  if(role==='counterargument')return ['What might someone who disagrees say? Explain how you would respond.','先公平地说明不同观点，再解释你如何回应它。'];
+  return [index===1?'Explain your first reason. Give a specific example and explain why it matters.':'Give another reason from a different perspective. Support it with an example and explain why it matters.','写一个清楚的理由，举一个具体例子，再解释例子为什么能够支持你的观点。']
  }
- return [kind==='叙事'?'What happens in this part of the story?':'What should the reader understand?',p.ids.map(id=>a.labels[id]?.[1]||'').filter(Boolean).join('；')]
+ if(kind==='叙事'){
+  if(role==='opening')return ['Introduce the characters and setting. What does the main character want?','介绍人物、时间或地点，让读者知道故事从哪里开始。'];
+  if(role==='closing')return ['How does the story end? What has changed or what did the character learn?','交代故事结果，以及人物的感受或变化。'];
+  return index===1?['What happens first? Describe the problem and how the character reacts.','描述故事的起因、冲突或人物的行动与反应。']:['What happens next? Show the important action, turning point or result.','写清接下来的事情、关键行动或转折，以及造成的结果。']
+ }
+ if(kind==='描写'){
+  if(role==='opening')return ['Introduce the person, place or thing you want to describe.','告诉读者你要描写什么。'];
+  if(role==='closing')return ['Describe how it feels, sounds or makes you feel.','使用感官细节，表达自己的感受。'];
+  return ['Describe what you can see. Use specific details about color, shape or size.','用具体的视觉细节展开描写。']
+ }
+ if(kind==='说明'){
+  if(role==='opening')return ['Introduce your topic. Tell the reader what they will learn.','介绍说明对象及读者将了解到的内容。'];
+  if(role==='closing')return ['Summarize the key information. Explain why it matters.','总结主要信息，说明其意义。'];
+  if(role==='sequence')return [index===1?'Explain the first step. What do you need to do?':index===state.steps.length-1?'Explain the final step. How do you know you are finished?':'Explain the next step. What happens next?','按顺序说明步骤，并加入必要的细节。'];
+  return ['Explain one important fact or idea. Give a specific example to help the reader understand.','解释一个要点，并用事实或例子帮助读者理解。']
+ }
+ if(kind==='分析'){
+  if(role==='opening')return ['Introduce the two ideas or perspectives you will compare.','介绍要分析的两个角度或对象。'];
+  if(role==='closing')return ['Summarize the key similarities or differences. Explain what they tell us.','概括关键差异或相似之处，说明其意义。'];
+  return ['Explain this perspective. Use a specific detail or example to support your analysis.','解释这个角度，用具体证据支持分析。']
+ }
+ return ['Write the next part of your ideas in your own words.',p.ids.map(id=>a.labels[id]?.[1]||'').filter(Boolean).join('；')]
 }
 function guidedAngleKey(v){return String(v||'').trim().toLowerCase()}
-function guidedUsedAngles(state,index){return new Set(state.steps.slice(0,index).map(p=>guidedAngleKey(p.angle)).filter(Boolean))}
+function guidedUsedAngles(state,index){return new Set(state.steps.slice(0,index).filter((p,i)=>guidedNeedsAngles(p,i,state)).map(p=>guidedAngleKey(p.angle)).filter(Boolean))}
 function guidedVisibleAngles(p,index,state){
  const choices=guidedAngles(p,index,state),seen=new Set(choices.map(v=>guidedAngleKey(v[0])));
- for(const prev of state.steps.slice(0,index)){const key=guidedAngleKey(prev.angle);if(key&&!seen.has(key)){choices.push([prev.angle,'自定义角度','Why does this angle matter?','idea']);seen.add(key)}}
+ for(const [i,prev] of state.steps.slice(0,index).entries()){if(!guidedNeedsAngles(prev,i,state))continue;const key=guidedAngleKey(prev.angle);if(key&&!seen.has(key)){choices.push([prev.angle,'自定义角度','Why does this angle matter?','idea']);seen.add(key)}}
  return choices
 }
 function guidedAngleHTML(p,index,state){
+ if(!guidedNeedsAngles(p,index,state))return '';
  const choices=guidedVisibleAngles(p,index,state),used=guidedUsedAngles(state,index);
- const last=index===state.steps.length-1;
- if(/观点|议论/.test(skill()[0])&&last&&getPlan().end){
-  const previous=[...new Set(state.steps.slice(0,index).map(v=>v.angle).filter(Boolean))];
-  return '<small>回顾自己的写作方向</small><div class="coachAngles">'+previous.map(v=>'<span class="coachAngle" data-used="true">'+esc(v)+'</span>').join('')+'</div>'
- }
  return '<small>Thinking directions · 可选思考方向</small><div class="coachAngles">'+choices.map((v,i)=>{const locked=used.has(guidedAngleKey(v[0]));return '<button type="button" class="coachAngle" data-tone="'+(i%5)+'" aria-pressed="'+(!locked&&p.angle===v[0])+'" '+(locked?'disabled data-used="true"':'onclick="guidedSelectAngle('+i+')"')+'>'+esc(v[0])+' · '+esc(v[1])+(locked?'<span class="usedLabel">✓ 已使用</span>':'')+'</button>'}).join('')+'</div><details><summary style="font-size:12px;color:#718278">＋ 自定义角度</summary><div class="coachCustomAngle"><input id="guidedCustom" maxlength="48" placeholder="Your own angle…" aria-label="自定义写作方向"><button type="button" onclick="guidedAddAngle()">添加</button></div></details>'
 }
 function guidedPromptFor(p,index,state){
  const base=guidedHint(p,index,state)[0],used=guidedUsedAngles(state,index);
- if(!p.angle||used.has(guidedAngleKey(p.angle)))return base;
+ if(!guidedNeedsAngles(p,index,state)||!p.angle||used.has(guidedAngleKey(p.angle)))return base;
  if(/观点|议论/.test(skill()[0])&&index===state.steps.length-1&&getPlan().end)return base;
  const angle=guidedVisibleAngles(p,index,state).find(v=>guidedAngleKey(v[0])===guidedAngleKey(p.angle));
  if(!angle)return base;
  const question=/^(Why does this angle matter\?|What could you say about this angle\?)/i.test(angle[2])?'How does '+angle[0]+' relate to this topic? Why does it matter?':angle[2];
- if(/观点|议论/.test(skill()[0])&&index===0)return 'What do you believe? '+question;
+ 
  if(skill()[0]==='议论文'&&index===2)return 'What might someone who disagrees say? '+question;
- return question;
+ return question+' '+(/观点|议论/.test(skill()[0])?'Give an example and explain why it supports your opinion.':skill()[0]==='分析'?'Use a specific detail to support your analysis.':'Explain your idea with a specific example.');
 }
 function guidedSyncPrompt(p,index,state){
  const field=$('#guidedText');if(field)field.placeholder=guidedPromptFor(p,index,state)
 }
 function guidedSelectAngle(i){
  const state=guidedState(),p=state.steps[state.index],angle=guidedVisibleAngles(p,state.index,state)[i];
- if(!angle||guidedUsedAngles(state,state.index).has(guidedAngleKey(angle[0])))return;p.angle=p.angle===angle[0]?null:angle[0];save();$('#guidedAngles').innerHTML=guidedAngleHTML(p,state.index,state);guidedSyncPrompt(p,state.index,state)
+ if(!guidedNeedsAngles(p,state.index,state)||!angle||guidedUsedAngles(state,state.index).has(guidedAngleKey(angle[0])))return;p.angle=p.angle===angle[0]?null:angle[0];save();$('#guidedAngles').innerHTML=guidedAngleHTML(p,state.index,state);guidedSyncPrompt(p,state.index,state)
 }
 function guidedAddAngle(){
  const state=guidedState(),p=state.steps[state.index],input=$('#guidedCustom'),v=input?.value.trim();
- if(!v)return;
+ if(!v||!guidedNeedsAngles(p,state.index,state))return;
  if(guidedUsedAngles(state,state.index).has(guidedAngleKey(v))||guidedVisibleAngles(p,state.index,state).some(x=>guidedAngleKey(x[0])===guidedAngleKey(v)))return;
  if(p.custom.length>=8)return;
  p.custom.push(v);p.angle=v;save();$('#guidedAngles').innerHTML=guidedAngleHTML(p,state.index,state);guidedSyncPrompt(p,state.index,state)
