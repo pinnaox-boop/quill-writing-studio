@@ -105,6 +105,17 @@ details .smallTree{margin:14px auto 20px}
 .writeProgress{font-size:12px;margin:4px 0 14px;color:#617469}
 .writeStep{display:grid;grid-template-columns:19px minmax(0,1fr);gap:8px;padding:9px 8px;margin:2px 0;border-radius:7px;line-height:1.35;border:1px solid transparent}
 .writeStep[aria-current=step]{background:#e9eee7;border-color:#d6e1d6}
+.writeStep .stepTitle{display:block;text-align:left;padding:0;border:0;border-radius:0;background:none;width:100%;font:600 13px/1.4 Arial,sans-serif;color:#294d40;white-space:normal}
+.writeStep .stepTitle:hover{text-decoration:underline;background:none}
+.writeStep .componentRow{display:flex;align-items:center;gap:5px;font-size:11px;color:#6f8075;margin-top:4px}
+.componentDot{display:inline-grid;place-items:center;width:12px;height:12px;flex-shrink:0;border:1px solid #bcc9bd;border-radius:50%;font-size:9px;color:transparent}
+.componentRow[data-status=detected] .componentDot,.componentRow[data-status=confirmed] .componentDot{color:#fff;background:#47765c;border-color:#47765c}
+.componentRow[data-status=detected],.componentRow[data-status=confirmed]{color:#365f49}
+.guideCheck{display:flex;align-items:flex-start;gap:7px;margin:6px 0;font-size:12px;line-height:1.55}
+.guideCheck input{width:14px;height:14px;flex-shrink:0;margin:3px 0 0;accent-color:#34694e;cursor:pointer}
+.guideCheck span{min-width:0;overflow-wrap:anywhere}
+.guideCheck small{display:block;font-size:11px;color:#718278}
+.writeGuide .guideReview{font-size:11px;color:#738177;margin-top:6px}
 .writeStep strong{font:600 13px/1.4 Arial,sans-serif;color:#294d40}
 .writeStep small{display:block;font-size:11px;color:#718278;margin-top:3px;overflow-wrap:anywhere}
 .writeTick{width:17px;height:17px;display:grid;place-items:center;border:1px solid #b8c6ba;border-radius:50%;font-size:11px;color:transparent;margin-top:1px}
@@ -908,6 +919,63 @@ function activeWritingSection(value,caret,sections){
  if(last&&caret>last.end&&/[\r\n]/.test(value.slice(last.end,caret)))index++;
  return Math.min(index,sections.length-1)
 }
+// Local structural signals, not a semantic grading model. Separate sentences prevent one cue
+// from satisfying every part of an argument. Students can confirm implied or paraphrased ideas.
+function structureSignals(text,kind,notes=[]){
+ const completed=paragraphWritten(text);
+ if(!completed)return kind==='body'?[false,false,false]:[false];
+ const sentences=(text.match(/[^.!?]+[.!?]+["'”’)]*/g)||[]).map(v=>v.trim()).filter(paragraphWritten);
+ const opinion=/\b(should|shouldn't|must|must not|ought to|believe|think|agree|disagree|prefer|in my view|in my opinion|better|support|oppose)\b/i;
+ const example=/\b(for example|for instance|such as|to illustrate|imagine|last (week|year|month|summer)|one (day|time)|when i|when we|when students|a student who|a student might)\b/i;
+ const reasoning=/\b(this (means|shows|matters|helps|allows|leads|would|could|can)|as a result|therefore|consequently|because of this|which (means|helps|allows|leads)|that is why|so that|in turn|for this reason)\b/i;
+ const reason=/\b(because|since|one reason|another reason|firstly|secondly|first of all|one (benefit|advantage|drawback|problem)|can|could|may|helps?|allows?|improves?|reduces?|leads?|gives?|needs?|makes?|provides?|enables?)\b/i;
+ const conclusion=/\b(in conclusion|to conclude|to sum up|in summary|overall|all in all|for these reasons|in short|to summarize|ultimately)\b/i;
+ function matchesNote(sentence,note){
+  const stop=new Set('the a an and or to of is are was were be been being it its this that these those they them their we our you your i my he she his her in on at by with for from as so can could may might will would should must not more less some one do does did have has had there than because students student school schools'.split(' '));
+  const tokens=v=>[...new Set((String(v||'').toLowerCase().match(/[a-z]{3,}/g)||[]).filter(w=>!stop.has(w)))];
+  const target=tokens(note),actual=new Set(tokens(sentence));return target.length>0&&target.filter(w=>actual.has(w)).length>=Math.min(2,target.length)&&target.filter(w=>actual.has(w)).length/target.length>=0.5
+ }
+ if(kind==='intro')return [sentences.some(x=>opinion.test(x)||matchesNote(x,notes[0]))];
+ if(kind==='end')return [sentences.some(x=>conclusion.test(x)||opinion.test(x)||matchesNote(x,notes[0]))];
+ if(kind!=='body')return [true];
+ const first=sentences.findIndex(x=>!example.test(x)&&!reasoning.test(x)&&(reason.test(x)||matchesNote(x,notes[0])));
+ const ex=sentences.findIndex((x,i)=>i>first&&i!==first&&(example.test(x)||matchesNote(x,notes[1])));
+ const why=sentences.findIndex((x,i)=>first>=0&&i>Math.max(first,ex)&&reasoning.test(x));
+ return [first>=0,ex>=0,why>=0]
+}
+function groupKind(a,g){
+ if(!coachPlan())return 'generic';
+ if(g.ids[0]===0)return 'intro';
+ if(g.ids[0]===a.end)return 'end';
+ return 'body'
+}
+function groupComponents(a,g){
+ const kind=groupKind(a,g);
+ if(kind==='body')return [{label:'Reason · 理由',ids:[g.ids[0]]},{label:'Example · 例子',ids:g.ids.slice(1,-1)},{label:'Reasoning · 推理',ids:[g.ids[g.ids.length-1]]}];
+ return [{label:kind==='intro'?'Opinion · 立场':kind==='end'?'Conclusion · 总结':a.labels[g.ids[0]][0],ids:g.ids}]
+}
+function groupStates(a,g,paragraph,index){
+ const text=paragraph?.text||'',components=groupComponents(a,g);
+ const notes=components.map(c=>c.ids.map(id=>a.notes[id]||'').join(' '));
+ const signals=structureSignals(text,groupKind(a,g),notes);
+ const confirmation=a.writeConfirm?.[index];
+ const signature=JSON.stringify([text,notes,g.ids]);
+ return {signature,states:components.map((c,j)=>({...c,status:!text?'empty':confirmation?.signature===signature&&confirmation.values?.[j]?'confirmed':signals[j]?'detected':'missing'}))};
+}
+function confirmWritingComponent(index,j,checked){
+ const a=getPlan(),g=writingSections(a)[index],p=essayParagraphs($('textarea').value)[index];
+ if(!g||!p||!paragraphWritten(p.text))return;
+ const state=groupStates(a,g,p,index);
+ a.writeConfirm??={};let saved=a.writeConfirm[index];
+ if(saved?.signature!==state.signature)saved=a.writeConfirm[index]={signature:state.signature,values:{}};
+ saved.values[j]=checked;save();refreshWritingOutline()
+}
+function jumpWritingStep(index){
+ const t=$('textarea'),groups=writingSections(getPlan()),p=essayParagraphs(t.value),target=p[index];
+ if(target){t.focus();t.setSelectionRange(target.start,target.start);const mirror=$('#mirror');if(mirror){const ratio=t.value.length?target.start/t.value.length:0;t.scrollTop=Math.max(0,ratio*(t.scrollHeight-t.clientHeight));sync()}refreshWritingOutline();return}
+ if(index===p.length&&index<groups.length&&p.length&&paragraphWritten(p[p.length-1].text)&&!/\n\s*$/.test(t.value)){t.value+='\n\n';t.setSelectionRange(t.value.length,t.value.length);updateEssay()}
+ t.focus();t.setSelectionRange(t.value.length,t.value.length);refreshWritingOutline()
+}
 function writingDirections(a){
  const b=a.brainstorm,angles=b?brainAngles(a):[];
  const selected=b?b.selected.filter(i=>angles[i]):[];
@@ -916,30 +984,38 @@ function writingDirections(a){
  (selected.some(i=>meaningful(b.notes[i]))?'<details><summary>查看我的发散思考笔记</summary>'+selected.filter(i=>meaningful(b.notes[i])).map(i=>'<p><b>'+esc(angles[i][0])+'</b> · '+esc(b.notes[i])+'</p>').join('')+'</details>':'')
 }
 function writingRail(a){
- return '<div class="writeRail"><span class="writeEyebrow">Writing outline</span><small class="writeProgress" id="writeProgress"></small><div class="writeSteps">'+writingSections(a).map((g,i)=>'<div class="writeStep" id="writeStep'+i+'" data-done="false"><span class="writeTick" aria-hidden="true">✓</span><div><strong>'+esc(g.title)+'</strong>'+g.ids.map(id=>'<small>'+esc(a.labels[id][0])+'</small>').join('')+'<small id="writeStatus'+i+'">未写</small></div></div>').join('')+'</div><small class="railHelp">按框架顺序另起一段。每段至少写出一句英文（4 个词及以上）后自动勾选；勾选只表示已写，不代表内容正确。</small></div>'
+ return '<div class="writeRail"><span class="writeEyebrow">Writing outline</span><small class="writeProgress" id="writeProgress"></small><div class="writeSteps">'+writingSections(a).map((g,i)=>'<div class="writeStep" id="writeStep'+i+'" data-done="false"><span class="writeTick" aria-hidden="true">✓</span><div><button type="button" class="stepTitle" onclick="jumpWritingStep('+i+')">'+esc(g.title)+'</button>'+groupComponents(a,g).map((c,j)=>'<div class="componentRow" id="writePart'+i+'_'+j+'" data-status="empty"><span class="componentDot" aria-hidden="true">✓</span><span>'+esc(c.label)+'</span></div>').join('')+'<small id="writeStatus'+i+'">未写</small></div></div>').join('')+'</div><small class="railHelp">按框架另起一段。勾选表示检测到写作线索或已自行确认，不代表论证正确。可点击段落标题定位。</small></div>'
 }
-let activeGuide=-1;
+let activeGuide=-1,activeGuideKey='';
 function refreshWritingOutline(){
  const t=$('textarea');if(!t||!$('#writeProgress'))return;
  const a=getPlan(),groups=writingSections(a),paragraphs=essayParagraphs(t.value);
  const active=activeWritingSection(t.value,t.selectionStart,groups);
- let done=0;
+ let done=0,current;
  groups.forEach((g,i)=>{
-  const completed=!!paragraphs[i]&&paragraphWritten(paragraphs[i].text);
+  const result=groupStates(a,g,paragraphs[i],i);
+  const completed=result.states.every(c=>c.status==='detected'||c.status==='confirmed');
   if(completed)done++;
   const el=$('#writeStep'+i);el.dataset.done=String(completed);
-  if(i===active)el.setAttribute('aria-current','step');else el.removeAttribute('aria-current');
-  $('#writeStatus'+i).textContent=completed?'已写':paragraphs[i]?'写作中':'未写';
+  if(i===active){el.setAttribute('aria-current','step');current=result}else el.removeAttribute('aria-current');
+  result.states.forEach((c,j)=>{const row=$('#writePart'+i+'_'+j);row.dataset.status=c.status;row.title=c.status==='detected'?'检测到写作线索':c.status==='confirmed'?'学生已确认':'尚未识别，请自行检查'});
+  $('#writeStatus'+i).textContent=completed?'结构已记录':paragraphs[i]?'写作中 · 自查':'未写';
  });
- $('#writeProgress').textContent=done+' / '+groups.length+' 段已写';
- if(active!==activeGuide){
-  activeGuide=active;const g=groups[active];
-  $('#writeGuide').innerHTML='<b>当前写作 · '+esc(g.title)+'</b>'+g.ids.map(id=>'<p><span class="guideLabel">'+esc(a.labels[id][0])+'</span> · '+esc(meaningful(a.notes[id])?a.notes[id]:a.labels[id][1])+'</p>'+ (a.pins[id]||[]).map((w,j)=>'<button type="button" class="guidePin" onmousedown="event.preventDefault()" onclick="insertExpression(getPlan().pins['+id+']['+j+'])">＋ '+esc(w)+'</button>').join('')).join('');
+ $('#writeProgress').textContent=done+' / '+groups.length+' 段结构已记录';
+ const g=groups[active],key=JSON.stringify([active,current.states.map(c=>c.status),paragraphWritten(paragraphs[active]?.text||'')]);
+ if(key!==activeGuideKey){
+  activeGuide=active;activeGuideKey=key;
+  $('#writeGuide').innerHTML='<b>当前写作 · '+esc(g.title)+'</b>'+current.states.map((c,j)=>{
+   const hint=c.ids.map(id=>esc(meaningful(a.notes[id])?a.notes[id]:a.labels[id][1])).join('；');
+   const status=c.status==='detected'?'已识别线索':c.status==='confirmed'?'已自行确认':c.status==='empty'?'先写下自己的想法':'未识别线索，可检查后确认';
+   const manual=c.status!=='detected'&&paragraphWritten(paragraphs[active]?.text||'');
+   return '<div class="guideCheck">'+(manual?'<input type="checkbox" aria-label="确认'+esc(c.label)+'" '+(c.status==='confirmed'?'checked ':'')+'onchange="confirmWritingComponent('+active+','+j+',this.checked)">':'')+'<span><span class="guideLabel">'+esc(c.label)+'</span> · '+hint+'<small>'+status+'</small>'+c.ids.flatMap(id=>(a.pins[id]||[]).map((w,k)=>'<button type="button" class="guidePin" onmousedown="event.preventDefault()" onclick="insertExpression(getPlan().pins['+id+']['+k+'])">＋ '+esc(w)+'</button>')).join('')+'</span></div>'
+  }).join('')+'<p class="guideReview">本地规则仅提供结构线索；没有匹配到并不代表写错。请按自己的意思表达。</p>';
  }
 }
 function openWritingEditor(){
  if(!coachPlan()&&remaining(getPlan()))return planLesson();
- switchProject();const a=getPlan();activeGuide=-1;
+ switchProject();const a=getPlan();activeGuide=-1;activeGuideKey='';
  show(`<header><small>03　/　写作　·　Grade ${d.g}　·　${skill()[0]}</small></header><div class="writing unified"><section class="writeShell"><div class="writeTop"><div class="row"><span class="writeEyebrow">WRITING STUDIO</span><button type="button" onclick="planLesson()" style="font-size:12px;padding:6px 10px;border-radius:7px">编辑思路</button></div><h2 class="writeTitle">${esc(topic())}</h2>${writingDirections(a)}</div><div class="writeGrid">${writingRail(a)}<div class="writeMain"><div class="writeGuide" id="writeGuide"></div><div class="row"><small id=count></small><div class="wordActions"><button id=toWords onclick="goToWords()">表达助手</button><button onclick="check()">检查文章</button></div></div><div class=paper><div id=mirror aria-hidden=true></div><textarea aria-label="英文作文" spellcheck=false autocorrect=off autocomplete=off autocapitalize=off maxlength=20000 placeholder="Start writing here…" oninput="resetWordUndo();updateEssay()" onscroll="sync()" onmousemove="hover(event)" onclick="hover(event);refreshWritingOutline()" onkeyup="refreshWritingOutline()" onselect="refreshWritingOutline()" onmouseleave="$('#tip').hidden=true"></textarea></div><div class="wordActions"><small id=wordStatus aria-live=polite></small><button hidden id=undoTerm onclick="restoreWord()">撤销插入</button></div><small>${dictOK?"本地词典已加载":"词典未加载，请刷新。当前仅检查语法和写作规范。"} · 规则可能漏检或误报。点击检查后查看提示。</small><div id=notes></div></div></div><details id="writeTools" class="writeTools"><summary>表达助手 · Word bank</summary>${bankHTML()}</details></section><footer><button onclick="planLesson()">← 修改思路</button><button id=send class=go disabled onclick="submitDraft()">提交文章 →</button></footer></div>`);
  $('textarea').value=d.a;checked=false;updateEssay();prepareWordBank()
 }
