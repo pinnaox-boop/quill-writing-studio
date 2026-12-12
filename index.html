@@ -259,6 +259,11 @@ main:has(.coachStudio){width:min(1000px,94%)}
 .coachReview .coachSelf{background:#f4f6f1;padding:12px;border-radius:8px;font-size:14px;color:#466052;margin:12px 0}
 .coachActions{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px}
 .coachActions button{font-size:14px;border-radius:8px}
+.coachNextActions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.coachNextActions #guidedSubmit{background:#fffefa;color:#194f40;border-color:#b9c9ba}
+.coachNextActions #guidedSubmit:hover:not(:disabled){background:#eaf0e6;border-color:#73927c}
+.coachNextActions #guidedNext:disabled{background:#e8ebe5;border-color:#e0e4dd;color:#829084;opacity:1;cursor:not-allowed}
+.coachNextActions button:disabled{cursor:not-allowed}
 .coachResult{white-space:pre-wrap;font:23px/1.7 Georgia,serif;color:#203d31;margin:22px 0;overflow-wrap:anywhere}
 .coachSummaryText{position:static;display:block;width:100%;height:auto;min-height:320px;resize:vertical;color:#203d31;caret-color:#194f40;font:23px/1.65 Georgia,serif;padding:10px 0;border:0;background:none}
 .coachSummaryText::selection{color:#203d31;background:#dcebdc}
@@ -1304,8 +1309,8 @@ function guidedAddReason(){
 function renderCoach(){
  const state=guidedState();if(!guidedAccessible(state,state.index)){state.index=state.steps.findIndex(p=>!guidedApproved(p));if(state.index<0){guidedFinal();return}}const i=state.index,p=state.steps[i],hint=guidedHint(p,i,state),a=getPlan();
  const notes=p.ids.map(id=>a.notes[id]||'').filter(meaningful);
- show('<div class="coachStudio"><div class="coachTop"><span class="coachOverline">QUILL / WRITING COACH · GRADE '+d.g+' · '+esc(skill()[0])+'</span><button type="button" onclick="setup()" style="font-size:12px;padding:6px 10px">返回选题</button></div><h1 class="coachTitle">'+esc(topic())+'</h1>'+guidedTimeline(state)+'<section class="coachSurface"><div class="coachTop"><small>STEP '+String(i+1).padStart(2,'0')+' / '+String(state.steps.length).padStart(2,'0')+'</small><small id="guidedCount"></small></div><h2 class="coachStepName">'+esc(p.name)+'</h2><p class="coachPrompt">'+esc(p.label)+'</p><div id="guidedAngles">'+guidedAngleHTML(p,i,state)+'</div><div id="guidedReviewBar" class="coachReviewBar" hidden><span>悬停或点击高亮词语查看纠错提示</span><button onclick="guidedEdit()">继续修改</button></div><div class="coachPaper"><div id="guidedMarked" class="coachMarked" aria-label="已批改的原文" hidden onpointerover="guidedMarkHover(event)" onclick="guidedMarkClick(event)" onkeydown="guidedMarkKey(event)" onscroll="guidedCloseCorrection()"></div><textarea id="guidedText" aria-label="当前段落英文写作" maxlength="12000" spellcheck="false" autocorrect="off" autocomplete="off" autocapitalize="off" placeholder="" oninput="guidedInput(this.value)">'+esc(p.text)+'</textarea></div><div id="guidedCorrection" class="coachCorrection" role="dialog" aria-label="纠错提示" hidden></div><div class="coachBottomHint"><p>'+esc(hint[1])+'</p>'+(notes.length?'<details><summary>我之前记录的思路</summary>'+notes.map(v=>'<p>'+esc(v)+'</p>').join('')+'</details>':'')+'</div><div id="guidedReview"></div><div class="coachActions"><div>'+(i>0?'<button onclick="guidedGo('+(i-1)+')">← 上一段</button>':'')+(coachPlan()&&i===state.steps.length-2&&state.steps.length<7?'<button onclick="guidedAddReason()">＋ 增加一个理由</button>':'')+'</div><div><button id="guidedSubmit" class="go" onclick="guidedCheck()">提交本段 · Check →</button></div></div><p id="guidedStatus" class="coachFeedback" aria-live="polite"></p></section></div>');
- guidedSyncPrompt(p,i,state);$('#guidedText').value=p.text;guidedCount();
+ show('<div class="coachStudio"><div class="coachTop"><span class="coachOverline">QUILL / WRITING COACH · GRADE '+d.g+' · '+esc(skill()[0])+'</span><button type="button" onclick="setup()" style="font-size:12px;padding:6px 10px">返回选题</button></div><h1 class="coachTitle">'+esc(topic())+'</h1>'+guidedTimeline(state)+'<section class="coachSurface"><div class="coachTop"><small>STEP '+String(i+1).padStart(2,'0')+' / '+String(state.steps.length).padStart(2,'0')+'</small><small id="guidedCount"></small></div><h2 class="coachStepName">'+esc(p.name)+'</h2><p class="coachPrompt">'+esc(p.label)+'</p><div id="guidedAngles">'+guidedAngleHTML(p,i,state)+'</div><div id="guidedReviewBar" class="coachReviewBar" hidden><span>悬停或点击高亮词语查看纠错提示</span><button onclick="guidedEdit()">继续修改</button></div><div class="coachPaper"><div id="guidedMarked" class="coachMarked" aria-label="已批改的原文" hidden onpointerover="guidedMarkHover(event)" onclick="guidedMarkClick(event)" onkeydown="guidedMarkKey(event)" onscroll="guidedCloseCorrection()"></div><textarea id="guidedText" aria-label="当前段落英文写作" maxlength="12000" spellcheck="false" autocorrect="off" autocomplete="off" autocapitalize="off" placeholder="" oninput="guidedInput(this.value)">'+esc(p.text)+'</textarea></div><div id="guidedCorrection" class="coachCorrection" role="dialog" aria-label="纠错提示" hidden></div><div class="coachBottomHint"><p>'+esc(hint[1])+'</p>'+(notes.length?'<details><summary>我之前记录的思路</summary>'+notes.map(v=>'<p>'+esc(v)+'</p>').join('')+'</details>':'')+'</div><div id="guidedReview"></div><div class="coachActions"><div>'+(i>0?'<button onclick="guidedGo('+(i-1)+')">← 上一段</button>':'')+(coachPlan()&&i===state.steps.length-2&&state.steps.length<7?'<button onclick="guidedAddReason()">＋ 增加一个理由</button>':'')+'</div><div class="coachNextActions"><button id="guidedSubmit" type="button" onclick="guidedCheck()">批改本段 · Check</button><button id="guidedNext" type="button" class="go" disabled onclick="guidedAdvance()">'+(i===state.steps.length-1?'完成写作 · Finish →':'下一段 · Next →')+'</button></div></div><p id="guidedStatus" class="coachFeedback" aria-live="polite"></p></section></div>');
+ guidedSyncPrompt(p,i,state);$('#guidedText').value=p.text;guidedCount();guidedUpdateActions(p);
  if(p.reviewed===p.text&&p.reviewed!==null)showGuidedReview(p,scan(p.text));
 }
 function guidedCount(){
@@ -1314,7 +1319,7 @@ function guidedCount(){
 }
 function guidedInput(v){
  const state=guidedState(),p=state.steps[state.index];p.text=v;p.approved=false;p.reviewed=null;
- d.a=guidedEssay(state);save();guidedCount();guidedCloseCorrection();$('#guidedReview').innerHTML='';$('#guidedSubmit').hidden=false;$('#guidedStatus').textContent='修改后请重新提交本段。';
+ d.a=guidedEssay(state);save();guidedCount();guidedCloseCorrection();$('#guidedReview').innerHTML='';guidedUpdateActions(p);$('#guidedStatus').textContent='修改后请重新批改本段。';
  const stage=document.querySelector('.coachStage[aria-current=step]');if(stage){stage.dataset.done='false';stage.querySelector('.coachDot').textContent=String(state.index+1).padStart(2,'0')}document.querySelectorAll('.coachTimeline .coachStage').forEach((el,i)=>{el.disabled=i===state.steps.length?!state.steps.every(guidedApproved):!guidedAccessible(state,i)})
 }
 // Rule findings, not validated mistakes. Count maximum simultaneous occurrences per
@@ -1393,9 +1398,22 @@ function downloadGuidedReport(index=null){
  const blob=new Blob([reportText(report,entry?.title||topic())],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),link=document.createElement('a');
  link.href=url;link.download='Quill-writing-report.txt';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)
 }
+function guidedCanCheck(p){return (p.text.match(/[A-Za-z]+(?:['-][A-Za-z]+)*/g)||[]).length>=3}
+function guidedCanAdvance(p){return guidedCanCheck(p)&&p.reviewed===p.text}
+function guidedUpdateActions(p){
+ const check=$('#guidedSubmit'),next=$('#guidedNext');
+ if(check)check.disabled=!guidedCanCheck(p);
+ if(next)next.disabled=!guidedCanAdvance(p)
+}
+function guidedAdvance(){
+ const state=guidedState(),p=state.steps[state.index];
+ if(!guidedCanAdvance(p))return;
+ if(guidedIssues.length&&!confirm('当前仍有 '+guidedIssues.length+' 条批改提示。确认已复核并继续吗？'))return;
+ guidedApprove()
+}
 function guidedCheck(){
  const state=guidedState(),p=state.steps[state.index];
- if((p.text.match(/[A-Za-z]+(?:['-][A-Za-z]+)*/g)||[]).length<3){ $('#guidedStatus').textContent='请先尝试写一个至少三个英文单词的句子。';$('#guidedText').focus();return }
+ if(!guidedCanCheck(p)){ $('#guidedStatus').textContent='请先尝试写一个至少三个英文单词的句子。';$('#guidedText').focus();return }
  const issues=scan(p.text);recordGuidedReview(p,issues);p.reviewed=p.text;p.approved=false;d.seen=[...new Set([...d.seen,...issues.map(x=>x.id)])];
  d.spellWords??=[];for(const x of issues)if(x.id===6&&usual.has(x.w.toLowerCase())&&!d.spellWords.includes(x.w.toLowerCase()))d.spellWords.push(x.w.toLowerCase());
  d.a=guidedEssay(state);save();showGuidedReview(p,issues);$('#guidedReviewBar').scrollIntoView({block:'nearest',behavior:'smooth'})
@@ -1458,12 +1476,12 @@ function showGuidedReview(p,issues){
  const state=guidedState();guidedIssues=issues;guidedCloseCorrection();
  const marked=$('#guidedMarked'),t=$('#guidedText');
  marked.innerHTML=guidedHighlightHTML(p.text,issues);marked.hidden=false;t.hidden=true;$('#guidedReviewBar').hidden=false;
- $('#guidedReview').innerHTML='<div class="coachReview"><h3>Review this paragraph.</h3><small>本地规则检查 · 可能漏检或误报</small>'+guidedLegend(issues)+(issues.length?'<details><summary>查看全部 '+issues.length+' 条纠错提示</summary>'+issues.map((x,j)=>'<div class="coachIssue"><div><button onclick="guidedLocate('+j+')">'+esc(x.w)+'</button><small class="issueType">'+esc(guidedCategoryLabel(guidedCategory(x)))+' / '+esc(x.name)+'</small></div><p>'+esc(x.msg)+(x.ignore?' <button onclick="guidedIgnore('+j+')">加入个人词典</button>':'')+'</p></div>').join('')+'</details>':'<p>当前规则未发现明显的拼写或语法问题。</p>')+'<div class="coachSelf">'+esc(guidedStructure(p,state))+'</div><p class="coachFeedback">直接悬停或点击原文高亮词语，查看纠错原因；选择「修改此处」自行修改，再提交检查。若确认提示不适用，可以保留自己的表达。</p><div class="coachActions"><button onclick="guidedEdit()">返回修改</button><button class="go" onclick="guidedApprove()">'+(issues.length?'我已逐项复核，继续 →':state.index===state.steps.length-1?'完成本段 →':'确认并进入下一段 →')+'</button></div></div>';
- $('#guidedSubmit').hidden=true;$('#guidedStatus').textContent=''
+ $('#guidedReview').innerHTML='<div class="coachReview"><h3>Review this paragraph.</h3><small>本地规则检查 · 可能漏检或误报</small>'+guidedLegend(issues)+(issues.length?'<details><summary>查看全部 '+issues.length+' 条纠错提示</summary>'+issues.map((x,j)=>'<div class="coachIssue"><div><button onclick="guidedLocate('+j+')">'+esc(x.w)+'</button><small class="issueType">'+esc(guidedCategoryLabel(guidedCategory(x)))+' / '+esc(x.name)+'</small></div><p>'+esc(x.msg)+(x.ignore?' <button onclick="guidedIgnore('+j+')">加入个人词典</button>':'')+'</p></div>').join('')+'</details>':'<p>当前规则未发现明显的拼写或语法问题。</p>')+'<div class="coachSelf">'+esc(guidedStructure(p,state))+'</div><p class="coachFeedback">直接悬停或点击原文高亮词语，查看纠错原因；选择「修改此处」自行修改，再提交检查。若确认提示不适用，可以保留自己的表达。</p></div>';
+ guidedUpdateActions(p);$('#guidedStatus').textContent=issues.length?'请复核高亮提示，修改后可再次批改；确认后点击下一段。':'本段已批改，可以点击下一段。'
 }
 function guidedApprove(){
  const state=guidedState(),p=state.steps[state.index];
- if(p.reviewed!==p.text||(p.text.match(/[A-Za-z]+(?:['-][A-Za-z]+)*/g)||[]).length<3)return;
+ if(!guidedCanAdvance(p))return;
  p.approved=true;d.a=guidedEssay(state);save();
  const next=state.steps.findIndex(v=>!guidedApproved(v));
  if(next<0){guidedFinal();return}
