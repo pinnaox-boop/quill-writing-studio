@@ -1,8 +1,9 @@
-<!doctype html><html lang="zh"><meta charset=utf-8><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Quill · 英文写作室</title>
+<!doctype html><html lang="zh"><meta charset=utf-8><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Quill · 英文写作室</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f7f6ef;color:#183f36;font:15px/1.65 Arial,"PingFang SC",sans-serif}main,nav{width:min(1040px,91%);margin:auto}nav,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}nav{padding:18px 0;border-bottom:1px solid #d7ddd4}b.logo{font:bold italic 32px Georgia;letter-spacing:-2px}button,select,input{font:inherit;color:inherit;padding:11px 16px;border:1px solid #d2d9cf;background:white;border-radius:12px;cursor:pointer}button:hover,select:hover{border-color:#26765b;background:#edf6e9}button.on,.go{background:#174d3d;color:white;border-color:#174d3d}.go:hover{background:#276b54}button:disabled{opacity:.45;cursor:default}h1{font:normal clamp(36px,5vw,58px)/1.1 Georgia;margin:14px 0}h2{font-size:19px;margin:26px 0 12px}small,label{font-size:13px;color:#587268}em{color:#da653a}header{position:relative;padding:34px 0 12px}svg{position:absolute;right:3%;top:15px;width:205px}section{background:white;padding:26px;border-radius:20px;border:1px solid #dee3da;margin:16px 0}article{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}article button{text-align:left;padding:20px;font:22px/1.3 Georgia;min-height:140px;display:flex;flex-direction:column;gap:14px}article button:nth-child(2){background:#fff0d7}article button:nth-child(3){background:#e8e7fc}article button.choice{box-shadow:inset 0 0 0 2px #225a45;background:#def1de}input{width:100%;cursor:text;margin:12px 0}footer{margin:17px 0 45px}.paper{position:relative;height:340px;margin:18px 0;border-block:1px solid #ddd}textarea,#mirror{position:absolute;inset:0;width:100%;height:100%;overflow:auto;white-space:pre-wrap;overflow-wrap:break-word;padding:18px 5px;border:0;margin:0;font:20px/1.85 Georgia;resize:none;background:transparent;color:#193a32}textarea{color:transparent;caret-color:#164737}textarea::placeholder{color:#94a59d}mark{background:#ffe1bb;text-decoration:underline #da653a 2px;text-underline-offset:4px;color:inherit}#tip{position:fixed;width:min(310px,90vw);padding:15px;background:#163c32;color:white;border-radius:12px;pointer-events:none;z-index:3}p{margin:10px 0;overflow-wrap:anywhere}.hint{background:#eef5ea;border-radius:10px;padding:13px;margin:10px 0}.hint button{padding:4px 10px}strong{font:normal 26px Georgia}details{white-space:pre-wrap;overflow-wrap:anywhere} @media(max-width:720px){svg{display:none}article{grid-template-columns:1fr}article button{min-height:0;font-size:19px;gap:4px}section{padding:15px}button{padding:9px}nav{gap:4px}}
-</style>
-<nav><b class=logo>Quill<em>.</em></b><a style="color:#285f4c;font-size:13px" href="./ai.html">启用 AI 批改 ↗</a><div><button onclick="setup()">写作室</button> <button id=bank onclick="library()"></button></div></nav><main></main><div id=tip hidden></div>
+.cat0{background:#ffeadb}.cat1{background:#e4ebff}.cat2{background:#faf0c9}mark.cat0{text-decoration-color:#d05b24}mark.cat1{text-decoration-color:#5674ca}mark.cat2{text-decoration-color:#b58a17}#notes span{padding:4px 12px;border-radius:8px}#notes .hint{overflow-wrap:anywhere}#notes button{white-space:normal;overflow-wrap:anywhere;max-width:100%}#mirror{pointer-events:none}#tip{overflow-wrap:anywhere}#notes small{font-size:13px}textarea::selection{background:#88babb55;color:transparent}details{cursor:pointer}</style>
+<nav><b class=logo>Quill<em>.</em></b><small>本地检查 · 作文不上传</small><div><button onclick="setup()">写作室</button> <button id=bank onclick="library()"></button></div></nav><main></main><div id=tip hidden></div>
+<script src="./lexicon.js"></script>
 <script>
 const $=s=>document.querySelector(s),M=$('main'),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 let d={g:5,k:0,i:0,t:'',a:'',seen:[],queue:[],history:[]},saved=true
@@ -21,7 +22,7 @@ function topic(){return d.t.trim()||skill()[2+d.i]}
 function setup(){let a=skill();show(`<header><small>01　/　写作准备</small><h1>Find your <em>voice.</em></h1>选一个你想聊的话题，用英文写下自己的想法。
 <svg viewBox="0 0 220 150"><circle cx="110" cy="80" r="62" fill="#ffdd83"/><g stroke="#173f35" stroke-width="3" stroke-linejoin="round"><path fill="white" d="M18 102L187 19L135 132L86 105L60 129L64 100Z"/><path fill="#89bf9b" d="M60 129L64 100L187 19L86 105Z"/><path fill="none" d="M21 130Q30 110 47 133T87 138" stroke-dasharray="5 5"/><path d="M36 31v26M23 44h26M193 85v18M184 94h18"/></g></svg></header>
 <section><div class=row><select aria-label="年级" onchange="d.g=+this.value;d.k=d.i=0;d.t='';setup()">${Array.from({length:12},(_,j)=>`<option value=${j+1} ${d.g===j+1?'selected':''}>Grade ${j+1}</option>`).join('')}</select><div>${group().map((v,j)=>`<button class="${j===d.k?'on':''}" onclick="d.k=${j};d.i=0;d.t='';setup()">${v[0]}</button>`).join(' ')}</div></div><p class=hint>本次目标　${a[1]}</p>
-<h2>选择一个题目</h2><article>${a.slice(2).map((v,j)=>`<button class="${!d.t.trim()&&d.i===j?'choice':''}" onclick="d.i=${j};d.t='';setup()"><small>0${j+1}　${!d.t.trim()&&d.i===j?'✓':''}</small>${v}</button>`).join('')}</article><input placeholder="或输入自己的英文题目…" oninput="d.t=this.value;document.querySelectorAll('article button').forEach((b,j)=>b.classList.toggle('choice',!d.t.trim()&&j===d.i));save()"></section><footer><small>${d.a?'已有草稿，切换题目会保留正文。': '建议写 '+(d.g*20)+' 词左右，可自由调整。'}</small><button class=go onclick="openWritingEditor()">${d.a?'继续':'开始'}写作　→</button></footer>`);$('input').value=d.t}
+<h2>选择一个题目</h2><article>${a.slice(2).map((v,j)=>`<button class="${!d.t.trim()&&d.i===j?'choice':''}" onclick="d.i=${j};d.t='';setup()"><small>0${j+1}　${!d.t.trim()&&d.i===j?'✓':''}</small>${v}</button>`).join('')}</article><input spellcheck=false placeholder="或输入自己的英文题目…" oninput="d.t=this.value;document.querySelectorAll('article button').forEach((b,j)=>b.classList.toggle('choice',!d.t.trim()&&j===d.i));save()"></section><footer><small>${d.a?'已有草稿，切换题目会保留正文。': '建议写 '+(d.g*20)+' 词左右，可自由调整。'}</small><button class=go onclick="openWritingEditor()">${d.a?'继续':'开始'}写作　→</button></footer>${wordPanel()}`);$('input').value=d.t}
 const rules=[
 ['句首大写',/(?:^|[.!?]\s+|\n)\s*([a-z])/g,'英文句子的第一个字母需要大写。','___ like music.','i','I'],
 ['代词大写',/\b(i)\b/g,'表示“我”的代词 I 在句中也要大写。','Sam and ___ ran home.','I','i'],
@@ -32,18 +33,182 @@ const rules=[
 ['拼写',/\b(teh|becuse|becaus|freind|recieve|alot|enviroment|definately|writting|schooll)\b/gi,'检查字母顺序或空格。','My best ___ is here.','friend','freind'],
 ['情态动词',/\b(?:can|must|should|will|could)\s+(to|goes|plays|likes|has|is|does|runs|helps|makes)\b/gi,'情态动词后通常直接接动词原形。','We should ___ others.','helps','help'],
 ['句末标点',/([a-z0-9])\s*$/i,'文章最后一句似乎缺少句末标点。','Where are you___','?','.']]
-const spell='the because because friend receive a_lot environment definitely writing school'.split(' ')
-function scan(s){let out=[];rules.forEach(([name,r,msg],id)=>{for(let m of s.matchAll(new RegExp(r.source,r.flags.includes('g')?r.flags:r.flags+'g'))){let w=m[1],p=m.index+m[0].lastIndexOf(w);if(id===6)msg='请对照正确拼写 '+spell[rules[6][1].source.split('(')[1].split(')')[0].split('|').indexOf(w.toLowerCase())].replace('_',' ')+'，看看哪些字母或空格不同。';out.push({p,w,id,msg,name})}});return out.sort((a,b)=>a.p-b.p)}
+const addRule=(name,why,q,right,wrong)=>rules.push([name,null,why,q,right,wrong])-1
+const aux=addRule('助动词后的原形','do、does、did 已经表示人称或时态，后面用动词原形。','Did he ___ home?','go','went')
+const past=addRule('过去时','说昨天已经完成的动作，要检查动词是否使用了过去式。','Yesterday I ___ to the park.','went','go')
+const count=addRule('名词单复数','大于一的整数后，可数名词通常用复数。','I have two ___.','boxes','box')
+const apost=addRule('缩写与撇号','缩写时用撇号标记省略的字母。','She ___ like rain.',"doesn't",'doesnt')
+const comp=addRule('比较级','使用 -er 比较级时，前面通常不再加 more。','This bag is ___ than mine.','smaller','more smaller')
+const progressive=addRule('进行时','描述正在发生的动作时，用 be 动词加动词的 -ing 形式。','I am ___ now.','running','run')
+const part=addRule('过去分词','完成时的 have、has 或 had 后要用过去分词。','He has ___ his lunch.','eaten','ate')
+const space=addRule('标点与空格','英文逗号、句点等通常紧贴前一个词，后面接下一个词时留空格。','Which is punctuated correctly?','Hi, Sam!','Hi ,Sam!')
+const conj=addRule('连接词','在同一句中表达因果通常选 because 或 so 之一，表达让步通常选 although 或 but 之一。','___ it was cold, we played outside.','Although','Although but')
+const cap=addRule('专有名词大写','英语里的星期、月份和语言名称等通常首字母大写。','We go swimming every ___.','Friday','friday')
+const join=addRule('句子连接','两句完整的话只用逗号连接时，试着分成两句，或加合适的连接词。','Which joins two sentences correctly?','It rained, so I stayed home.','It rained, I stayed home.')
+const irregular=addRule('不规则变化','有些动词过去式或名词复数不按常见规则变化。','One child, two ___.','children','childs')
+rules[0][3]='___ is my friend.';rules[0][4]='she';rules[0][5]='She'
+rules[3][2]='检查 be 动词与主语的搭配。现在时用 I am、he/she/it is、you/we/they are。'
+rules[6][2]='检查是否漏字母、重复字母或写反了顺序。'
+rules[7][2]='can、should、must 等情态动词后通常直接用动词原形。'
+rules[8][2]='陈述句用句号，直接问句用问号，感叹句可用感叹号。'
+rules[4][2]='根据下一个词开头的读音选择 a 或 an，元音音素前用 an。'
+rules[2][2]='一般现在时里 he、she、it 后的动词通常用第三人称单数，I、you、we、they 后用原形。'
+const dictOK=typeof lexicon!=='undefined'
+const splitSet=s=>new Set(s.split(' '))
+const extra=splitSet("her hers us hi ok monday tuesday wednesday thursday friday saturday sunday mondays tuesdays wednesdays thursdays fridays saturdays sundays january february april june july august september october november december english french spanish chinese japanese london canada australia christmas halloween thanksgiving america american americans british shenzhen hong kong new york china i i'm i'll i'd i've online internet smartphone smartphones wifi rainforest rainforests ecosystem ecosystems biodiversity photosynthesis deforestation nonfiction teammate teammates homework lunchtime classroom classrooms recess recycling teamwork playground playgrounds minecraft ebook ebooks screen screens touchscreen colour colours coloured colouring favourite favourites behaviour centre centres organise organised organising organisation realise realised travelling travelled neighbour neighbours theatre metre metres practise practised practising maths grey programme programmes learnt learnt whilst mould labour flavour recognise recognised honour defence cancelled counsellor mum maths football badminton youtube ipad iphone emoji emojis video videos wasn't weren't isn't aren't doesn't don't can't couldn't wouldn't shouldn't didn't hasn't haven't hadn't won't let's there's that's what's it's you're they're we're we've you've they've he's she's who’s who's")
+let personal=new Set(d.personal||[])
+function known(w){return extra.has(w)||personal.has(w)||dictOK&&lexicon.has(w)}
+const map=s=>new Map(s.split(' ').map(x=>x.split(':')))
+const usual=map("teh:the thier:their recieve:receive recieved:received wierd:weird freind:friend freinds:friends alot:a_lot becouse:because becuase:because beacuse:because becuse:because becaus:because becasue:because shcool:school schol:school schooll:school scool:school enviroment:environment definately:definitely writting:writing langauge:language grammer:grammar speling:spelling speeling:spelling spellling:spelling seperate:separate beautifull:beautiful beautifuly:beautifully beatiful:beautiful beutiful:beautiful buetiful:beautiful alway:always tommorow:tomorrow tomorow:tomorrow yesturday:yesterday importent:important imporant:important importnat:important diffcult:difficult familly:family realy:really studing:studying runing:running happyness:happiness adress:address libray:library libary:library happend:happened peaple:people poeple:people studnet:student studnets:students intresting:interesting wich:which whith:with plese:please exampel:example corect:correct enought:enough acheive:achieve successfull:successful")
+const contractions=map("dont:don't doesnt:doesn't isnt:isn't arent:aren't didnt:didn't shouldnt:shouldn't couldnt:couldn't wouldnt:wouldn't wont:won't havent:haven't hasnt:hasn't wasnt:wasn't werent:weren't im:I'm ive:I've theyre:they're youre:you're")
+const odd=map('goed:went eated:ate runned:ran writed:wrote buyed:bought maked:made taked:took goed:went comed:came bringed:brought thinked:thought seeed:saw speaked:spoke finded:found catched:caught teached:taught swimmed:swam childrens:children childs:children mouses:mice mans:men womans:women peoples:people tooths:teeth foots:feet')
+const base=splitSet('go do have like play want eat run need love think write watch walk read help make take drink study learn work live try use enjoy stay travel know see come feel look get start stop finish give tell buy bring swim sing dance speak sleep visit talk say believe teach ride jump listen understand ask prefer spend practice carry wear arrive leave keep win find drive grow put sit draw build clean rain seem mean matter protect choose agree disagree')
+const third=v=>({have:'has',do:'does',go:'goes'}[v]||(/[^aeiou]y$/.test(v)?v.slice(0,-1)+'ies':v+(/(s|ch|sh|x|z|o)$/.test(v)?'es':'s')))
+const thirds=new Map([...base].map(v=>[third(v),v]))
+const pastMap=map('go:went do:did have:had eat:ate run:ran think:thought write:wrote make:made take:took drink:drank know:knew see:saw come:came feel:felt get:got give:gave tell:told buy:bought bring:brought swim:swam sing:sang speak:spoke sleep:slept say:said teach:taught ride:rode spend:spent wear:wore leave:left keep:kept win:won find:found drive:drove grow:grew sit:sat draw:drew build:built choose:chose stop:stopped prefer:preferred')
+for(let v of base)if(!pastMap.has(v)&&!['put','read'].includes(v))pastMap.set(v,/[^aeiou]y$/.test(v)?v.slice(0,-1)+'ied':v.endsWith('e')?v+'d':v+'ed')
+const forms=new Map([...thirds,...[...pastMap].map(([v,t])=>[t,v]),['is','be'],['are','be'],['was','be'],['were','be'],['am','be']])
+const memo=new Map()
+function suggest(w){
+ if(usual.has(w))return usual.get(w).replace('_',' ')
+ if(!dictOK||w.length>23||w.length<3)return ''
+ if(memo.has(w))return memo.get(w)
+ const options=new Set()
+ function test(v){if(lexicon.has(v)&&!excluded.has(v)&&!v.includes("'")&&!/^(sex|porn|fuck|shit|dick|cunt|bitch|ass|slut)/.test(v))options.add(v)}
+ for(let j=0;j<=w.length;j++){
+ let a=w.slice(0,j),b=w.slice(j)
+ if(b.length>1)test(a+b[1]+b[0]+b.slice(2))
+ if(b.length)test(a+b.slice(1))
+ for(let ch of 'etaoinshrdlcumwfgypbvkjxqz'){test(a+ch+b);if(b.length)test(a+ch+b.slice(1))}
+ }
+ let answer=[...options].slice(0,3).join(' / ');memo.set(w,answer);return answer
+}
+function scan(s){
+ let out=[]
+ function add(id,p,w,detail='',soft=false,ignore=false){
+ if(!w||p<0||out.length>=160)return
+ let name=rules[id][0], msg=detail||rules[id][2]
+ out.push({id,p,w,msg,name,soft,ignore})
+ }
+ const run=(id,re,detail='',soft=false)=>{for(let m of s.matchAll(re))add(id,m.indices[1][0],m[1],detail,soft)}
+ run(0,/(?:^|[.!?][”"']?\s+|\n)\s*["“‘']?([a-z][a-z']*)/dg)
+ run(1,/\b(i)(?=\b|['’])/dg)
+ run(cap,/\b(monday|tuesday|wednesday|thursday|friday|saturday|sunday|january|february|april|june|july|august|september|october|november|december|english|french|spanish|chinese|japanese|london|canada|australia)\b/dg)
+ run(5,/\b([a-z]+)\s+(?=\1\b)/dgi,'这个词连续出现了两次。如果并非强调或特殊句式，可删去一次。',true)
+ run(8,/([a-z0-9])(?=[”"’')]*\s*(?:\n|$))/dgi)
+ run(space,/([，。！？；：、])/dg,'这里是中文标点。英文写作请使用半角标点，并检查后面的空格。')
+ run(space,/([,;:!?])(?=[a-z])/dgi)
+ run(space,/([.])(?=[A-Z](?:[a-z]|\b))/dg,'句点和下一句之间通常要留一个空格。',true)
+ run(space,/([ \t]+[,.;:!?])/dg)
+ run(space,/([!?]{2,}|,{2,})/dg,'正式写作中通常只需一个标点。',true)
+ run(comp,/\b((?:more|most)\s+(?:better|best|easier|easiest|bigger|biggest|smaller|smallest|faster|fastest|happier|happiest|worse|worst|taller|stronger|prettier))\b/dgi)
+ run(conj,/(?:^|[.!?]\s+)\s*(?:although|though)\b[^.!?\n,]{2,150},?\s+(but)\b/dgi,'句首已有 although 或 though，主句前通常不再加 but。',true)
+ run(conj,/(?:^|[.!?]\s+)\s*because\b[^.!?\n,]{2,150},?\s+(so)\s+(?=i|we|he|she|it|they|you|the)/dgi,'句首已有 because，检查是否还需要表示结果的 so。',true)
+ run(join,/\b(?:i|we|he|she|they|you|it)\s+(?:am|is|are|like|love|was|were|went|played|had|have|has|want|enjoy|think)\b[^,.!?\n]{0,100}(,)\s+(?=(?:i|we|he|she|they|you|it)\s+(?:am|is|are|like|love|was|were|went|played|had|have|has|want|enjoy|think)\b)/dgi,'',true)
+ run(count,/\b(?:two|three|four|five|six|seven|eight|nine|ten|[2-9]|[1-9]\d+|many|several|these|those)\s+(books?|dogs?|cats?|apples?|friends?|students?|teachers?|children|child|day|year|box|class|story|reason|example|idea|person|car|bird|tree|pencil|hour|minute|week|month|game|lesson|animal)\b(?![-\s]+(?:club|trip|plan|break|period|race|project|program|course)\b)/dgi,'检查这里的可数名词是否需要复数形式。',true)
+ out=out.filter(x=>x.id!==count||!/(s|children)$/i.test(x.w)||x.w.toLowerCase()==='class')
+ run(part,/\b(?:have|has|had)\s+(?:already\s+|never\s+|just\s+)?(went|ate|wrote|saw|took|gave|ran|broke|chose|drove|spoke|drank|swam|did|came)\b/dgi)
+ run(progressive,/\b(?:i|she|he|it|we|they|you)\s+(?:am|is|are|was|were)\s+(play|go|eat|walk|swim|study|watch|write|sleep|talk|run)\b/dgi,'若想说“正在做”，请把动作改为 -ing 形式。若是一般现在时，检查是否多加了 be 动词。',true)
+
+ run(2,/\b(?:my|your|his|her|the|our|their|a)\s+(?:brother|sister|mom|mum|dad|mother|father|friend|teacher|dog|cat|school|student|boy|girl)\s+(are|have|do|like|play|go|eat|want|enjoy|live|need|work|love|study|run|walk|don't)\b/dgi,'这里的主语看起来是单数。如果是一般现在时的陈述句，请检查 be 动词或实义动词的第三人称单数形式。',true)
+ out=out.filter(x=>x.id!==2||!/(?:\b(?:did|do|does|should|could|would|can|will|must|may|and|help|let|make|made|helps|helped)\s+)(?:my|your|his|her|the|our|their|a)\s+\w+\s+$/i.test(s.slice(0,x.p)))
+ run(2,/\b(?:my|your|his|her|the|our|their)\s+(?:parents|friends|teachers|dogs|cats|students|boys|girls|children|brothers|sisters)\s+(is|has|likes|plays|goes|eats|wants|loves|lives|needs|works|doesn't)\b/dgi,'主语看起来是复数。请检查是否应该使用 are、have 或动词原形。',true)
+ run(3,/\bthere\s+(is|was)\s+(?:many|several|two|three|four|five|six|seven|eight|nine|ten)\b/dgi,'后面是复数时，检查是否应该用 there are 或 there were。',true)
+ run(4,/\b(?:a|an)\s+(apples|oranges|cats|dogs|books|cars|students|children|friends|ideas|pencils|teachers)\b/dgi,'a 或 an 表示一个，后面通常需要单数可数名词。')
+ run(8,/(?:^|[.!?]\s+|\n)\s*(?:what|why|when|where|who|how|which|can|do|does|did|should|would|could)\s+(?:do|does|did|can|is|are|was|were|you|he|she|they|we|i)\b[^.!?\n]{1,140}(\.)/dgi,'这看起来像直接问句。读一遍，看看结尾是否需要问号。',true)
+ const tokens=[...s.matchAll(/[A-Za-z]+(?:['’][A-Za-z]+)*/g)]
+ for(let i=0;i<tokens.length;i++){
+ let m=tokens[i],p=m.index,raw=m[0],w=raw.toLowerCase().replaceAll('’',"'")
+ function near(n){let t=tokens[i+n];if(!t)return '';let gap=n<0?s.slice(t.index+t[0].length,p):s.slice(p+raw.length,t.index);return /^[ \tA-Za-z'’]*$/.test(gap)?t[0].toLowerCase().replaceAll('’',"'"):''}
+ let prev=near(-1),before=near(-2),next=near(1),sub=prev
+ let hit=(id,detail,soft=false,ignore=false)=>add(id,p,raw,detail,soft,ignore)
+ if(/^(always|never|usually|often|sometimes|really|also|already|just|not)$/.test(prev))sub=before
+ if(odd.has(w)&&!['peoples','mans','mouses'].includes(w)){hit(irregular,'这个形式不规则，请对照 '+odd.get(w)+' 检查。');continue}
+ if(contractions.has(w)&&raw!=='IM'&&w!=='wont'){hit(apost,'想表达缩写 '+contractions.get(w)+' 吗？撇号代表省略的字母。');continue}
+ if((w==='a'||w==='an')&&next&&next.length>1&&!/^(few|lot)$/.test(next)&&!usual.has(next)&&!/^[A-Z]{2}/.test(tokens[i+1][0])){
+ let vowel=/^(hour|honest|honor|honour|heir|[aeiou])/.test(next)&&!/^(uni(vers|form|corn|t|on|que)|use|usual|user|euro|one|once|ufo|ewe)/.test(next)
+ if((w==='an')!==vowel)hit(4,'请读出 '+tokens[i+1][0]+' 的开头，按读音判断应使用 '+(vowel?'an':'a')+'。',true)
+ }
+ if(/^(can|could|should|will|would|might|must|may|shall|can't|couldn't|shouldn't|won't|wouldn't|mustn't)$/.test(sub)&&(forms.has(w)||w==='to')&&!(sub==='will'&&prev==='will'&&raw==='I'))hit(7,rules[7][2]+(forms.has(w)?'这里检查一下 '+forms.get(w)+'。':''),true)
+ if(/^(doesn't|don't|didn't|did|does|do)$/.test(sub)&&forms.has(w)&&!['was','were','is','are','am'].includes(w))hit(aux,rules[aux][2]+'试试 '+forms.get(w)+'。')
+ let single=/^(she|he|it)$/.test(sub),plural=/^(we|they|you|i)$/.test(sub)
+ let context=s.slice(Math.max(0,p-100),p).split(/[.!?\n]/).pop()
+ let question=/\b(?:do|does|did|can|could|would|will|should|might|must|may|shall|why don't|didn't|doesn't|don't|let|make|made|help|helped|suggest that|insist that|important that)\s+(?:he|she|it|you|we|they|i)\s+(?:\w+\s+)?$/i.test(context)
+ let timed=/\b(?:yesterday|last (?:night|week|year|month))\b/i.test(context+s.slice(p,p+100).split(/[.!?\n]/)[0])
+ if((single||plural)&&!question&&!/\band (?:i|she|he|it|they|you|we)\s+$/i.test(context)){
+ let verb=thirds.get(w)||w
+ if(timed&&pastMap.has(verb)&&!/\b(?:when|because|that|if|since|before|after|but)\b/i.test(context))hit(past,'句中有过去时间提示。如果描述当时的动作，请检查是否应写 '+pastMap.get(verb)+'。',true)
+ else if(single&&(base.has(w)||w==="don't")&&w!=='read')hit(2,'若是一般现在时，'+sub+' 后的 '+w+' 通常要改成 '+(w==="don't"?"doesn't":third(w))+'。',true)
+ else if(plural&&(thirds.has(w)||w==="doesn't"))hit(2,'主语是 '+(sub==='i'?'I':sub)+'，这里通常用 '+(thirds.get(w)||"don't")+'。')
+ else if((single&&/^(am|are)$/.test(w))||(sub==='i'&&/^(is|are)$/.test(w))||(/^(you|we|they)$/.test(sub)&&/^(am|is|was)$/.test(w)))hit(3)
+ }
+ if(/^(he|she|it|they|i|we|you)$/.test(prev)&&/^(playing|going|eating|running|reading|writing|swimming|studying|watching|walking)$/.test(w)&&!question&&!/^(am|is|are|was|were)$/.test(before))hit(progressive,'描述正在做的事时，-ing 前可能缺少 am、is 或 are。',true)
+ if(/^(us|we|he|she|they|you|i|it)$/.test(w)&&raw==='i'&&out.some(x=>x.id===0&&x.p===p))out=out.filter(x=>x.id!==1||x.p!==p)
+ if(raw.length<2||/^([A-Z]{2,}|[A-Z][a-z]+[A-Z])/.test(raw)||/[0-9]/.test(s[p-1]||'')||!dictOK||personal.has(w))continue
+ if(!usual.has(w)&&(known(w)||proper.has(raw)||known(w.replace(/'s$/,''))||proper.has(raw.replace(/['’]s$/,''))||/^[A-Z]/.test(raw)&&!/(?:^|[.!?]\s*|\n)\s*$/.test(s.slice(0,p))))continue
+ if(out.length>=160)continue;let guess=suggest(w)
+ hit(6,(usual.has(w)?'常见拼写错误。':'词典未收录这个拼法。')+(guess?'可对照 '+guess+'。':'请检查字母顺序。')+'人名或术语可以加入个人词典。',!usual.has(w),true)
+ }
+ return out.sort((a,b)=>a.p-b.p||Number(a.soft)-Number(b.soft)||b.w.length-a.w.length)
+}
+function writing(s){
+ const words=s.match(/[a-z]+(?:['’][a-z]+)*/gi)||[], sentences=s.replace(/\b(Mr|Mrs|Dr|Ms|Prof)\./gi,'$1').split(/[.!?]+[”"']*\s+|\n+/).filter(v=>/[a-z]/i.test(v)),paras=s.split(/\n+/).filter(v=>/[a-z]/i.test(v)), tips=[]
+ const style=skill()[0],limit=d.g<=2?14:d.g<=5?25:35
+ const long=sentences.find(v=>(v.match(/[a-z]+/ig)||[]).length>limit)
+ if(long)tips.push('“'+long.trim().slice(0,46)+'…” 超过 '+limit+' 词。朗读一遍，看看是否有两个可以分开的意思。')
+ if(words.length>=Math.max(70,d.g*16)&&paras.length<2)tips.push('目前只有一段。换到第二个理由、新场景或结论时，可以另起一段。')
+ if(sentences.some((v,i)=>i>1&&sentences.slice(i-2,i+1).every(x=>x.trim().split(/\s/)[0].toLowerCase()===v.trim().split(/\s/)[0].toLowerCase())))tips.push('连续三句开头相同。可以用时间、地点或原因开头，也可以保留有意的重复。')
+ if(/观点|议论/.test(style)){
+ if(!/\b(think|believe|should|prefer|agree|disagree|opinion|must|better|support|oppose)\b/i.test(sentences[0]||''))tips.push('第一句能看出你的立场吗？试着用一句话直接回答题目。')
+ if(!/\b(because|since|reason|so|therefore|as a result|first|helps?|allows?)\b/i.test(s))tips.push('为什么支持这个观点？给出一个理由，再解释它如何支持你的立场。')
+ if(d.g>=4&&!/\b(for example|for instance|such as|when|once|like|according to)\b|\d/i.test(s))tips.push('给理由配一个具体例子。可以写一次亲身经历，说明当时发生了什么。')
+ if(d.g>=5&&sentences.length>=3)tips.push('读一遍末句，它有没有回到开头的观点，并说清这个观点为什么重要？')
+ }else if(style==='叙事'){
+ if(!/\b(then|after|before|later|when|finally|next|suddenly|once|until|first)\b/i.test(s))tips.push('读者能跟上事件顺序吗？在关键转折处试着加一个时间提示。')
+ if(d.g>=5&&!/["“”]/.test(s))tips.push('挑一个重要场景，试着用一句对话或一个动作表现人物的感受。')
+ }else if(style==='说明'||style==='分析')tips.push(style==='分析'?'两种观点各有具体例子吗？最后解释这个差异为什么重要。':'每一段是否解释了一个要点？为最难懂的一点补一个具体例子。')
+ else tips.push('选择一个看得见、听得到或摸得到的细节，让读者想象出画面。')
+ return {stats:words.length+' 词 · '+sentences.length+' 句 · '+paras.length+' 段',tips}
+}
+function ignoreWord(j){
+ let w=hits[j].w.toLowerCase().replaceAll('’',"'")
+ d.spellWords=(d.spellWords||[]).filter(v=>v!==w);personal.add(w);d.personal=[...personal]
+ check(false)
+ if(!hits.some(x=>x.id===6)&&!d.spellFixed)d.seen=d.seen.filter(i=>i!==6)
+ save()
+}
+function removePersonal(i){personal.delete(d.personal[i]);d.personal=[...personal];save();setup()}
+function wordPanel(){
+ return '<details style="margin-bottom:32px"><summary style="cursor:pointer">个人词典 · '+personal.size+'</summary><p>检查时可把人名或术语加入本浏览器的词典。点下面的词可移除。</p>'+[...personal].map((v,i)=>'<button onclick="removePersonal('+i+')">'+esc(v)+' ×</button>').join(' ')+'</details>'
+}
+function check(record=true){
+ checked=true;hits=scan(d.a)
+ let p=0,h=''
+ hits.forEach((x,j)=>{
+ if(x.p<p)return
+ h+=esc(d.a.slice(p,x.p))+'<mark class="cat'+category(x)+'" data-j='+j+'>'+esc(x.w)+'</mark>';p=x.p+x.w.length
+ })
+ $('#mirror').innerHTML=h+esc(d.a.slice(p))+'\n';sync()
+ let ok=/[a-z]/i.test(d.a);$('#send').disabled=!ok
+ let info=writing(d.a)
+ $('#notes').innerHTML=!ok?'请先写下英文内容。':'<h2>本地检查</h2>'+(hits.length>=160?'<p>先显示 160 条提示，请分段检查。</p>':'')+'<div class=row>'+['拼写','语法','写作规范'].map((label,i)=>'<span class="cat'+i+'">'+label+' · '+hits.filter(x=>category(x)===i).length+'</span>').join(' ')+'<small>'+info.stats+'</small></div>'+
+ (hits.length?hits.map((x,j)=>`<div class="hint cat${category(x)}"><button onclick="locate(${j})">${x.name} · ${esc(x.w)}</button>　${x.soft?'请复核 · ':''}${esc(x.msg)} ${x.ignore?'<button onclick="ignoreWord('+j+')">加入个人词典</button>':''}</div>`).join(''):'<p>当前规则没有发现问题。再读一遍，确认表达符合你的本意。</p>')+
+ '<h2>写作自查</h2><small>根据篇幅和关键词提供建议，不计入错误。</small>'+ (info.tips.map(t=>'<p class=hint>'+esc(t)+'</p>').join('')||'<p>'+esc(skill()[1])+'</p>')
+ if(ok&&record){
+ d.spellWords??=[]
+ for(const x of hits)if(x.id===6&&usual.has(x.w.toLowerCase())&&!d.spellWords.includes(x.w.toLowerCase()))d.spellWords.push(x.w.toLowerCase())
+ d.seen=[...new Set([...d.seen,...hits.map(x=>x.id)])];save()}
+}
+function category(x){return [6,apost].includes(x.id)?0:[0,1,5,8,space,cap,join].includes(x.id)?2:1}
 let hits=[],checked=false
-function openWritingEditor(){show(`<header><small>02　/　Grade ${d.g}　·　${skill()[0]}</small><p><strong>${esc(topic())}</strong></p>${skill()[1]}</header><section><div class=row><small id=count></small><button onclick="check()">基础检查</button></div><div class=paper><div id=mirror aria-hidden=true></div><textarea aria-label="英文作文" spellcheck=false placeholder="Start writing here…" oninput="updateEssay()" onscroll="sync()" onmousemove="hover(event)" onclick="hover(event)" onmouseleave="$('#tip').hidden=true"></textarea></div><small>本地规则检查 · 仅覆盖部分常见错误。悬停或点按高亮查看提示，可自行判断是否采纳。</small><div id=notes></div></section><footer><button onclick="setup()">← 选题</button><button id=send class=go disabled onclick="submitDraft()">提交文章 →</button></footer>`);$('textarea').value=d.a;checked=false;updateEssay()}
+function openWritingEditor(){show(`<header><small>02　/　Grade ${d.g}　·　${skill()[0]}</small><p><strong>${esc(topic())}</strong></p>${skill()[1]}</header><section><div class=row><small id=count></small><button onclick="check()">检查文章</button></div><div class=paper><div id=mirror aria-hidden=true></div><textarea aria-label="英文作文" spellcheck=false autocorrect=off autocomplete=off autocapitalize=off maxlength=20000 placeholder="Start writing here…" oninput="updateEssay()" onscroll="sync()" onmousemove="hover(event)" onclick="hover(event)" onmouseleave="$('#tip').hidden=true"></textarea></div><small>${dictOK?"本地词典已加载":"词典未加载，请刷新。当前仅检查语法和写作规范。"} · 规则可能漏检或误报。悬停或点按高亮查看提示，可自行判断是否采纳。</small><div id=notes></div></section><footer><button onclick="setup()">← 选题</button><button id=send class=go disabled onclick="submitDraft()">提交文章 →</button></footer>`);$('textarea').value=d.a;checked=false;updateEssay()}
 function sync(){$('#mirror').scrollTop=$('textarea').scrollTop}
-function updateEssay(){d.a=$('textarea').value;save();$('#tip').hidden=true;$('#count').textContent=(d.a.match(/[A-Za-z]+(?:['-][A-Za-z]+)*/g)||[]).length+' words · '+(saved?'本浏览器自动保存':'仅本次有效');if(checked)check(false);else $('#mirror').textContent=d.a+'\n';sync()}
-function check(record=true){checked=true;hits=scan(d.a);let p=0,h='';hits.forEach((x,j)=>{if(x.p<p)return;h+=esc(d.a.slice(p,x.p))+'<mark data-j='+j+'>'+esc(x.w)+'</mark>';p=x.p+x.w.length});$('#mirror').innerHTML=h+esc(d.a.slice(p))+'\n';sync();let ok=/[a-z]/i.test(d.a);$('#send').disabled=!ok;$('#notes').innerHTML=!ok?'请先写下英文内容。':hits.length?hits.map((x,j)=>`<div class=hint><button onclick="locate(${j})">${x.name} · ${esc(x.w)}</button>　${x.msg}</div>`).join(''):'<p>本次检查未发现匹配的错误。再读一遍，看看是否完成了写作目标。</p>';if(ok&&record){d.seen=[...new Set([...d.seen,...hits.map(x=>x.id)])];save()}}
+function updateEssay(){if(checked&&hits.some(x=>x.id===6)&&d.seen.includes(6))d.spellFixed=true;d.a=$('textarea').value;save();$('#tip').hidden=true;$('#count').textContent=(d.a.match(/[A-Za-z]+(?:['-][A-Za-z]+)*/g)||[]).length+' words · '+(saved?'本浏览器自动保存':'仅本次有效');if(checked)check(false);else $('#mirror').textContent=d.a+'\n';sync()}
 function locate(j){let x=hits[j],t=$('textarea');t.focus();t.setSelectionRange(x.p,x.p+x.w.length);let m=$('mark[data-j="'+j+'"]');if(m)t.scrollTop=m.offsetTop-80}
 function hover(e){let t=$('#tip');t.hidden=true;for(let m of document.querySelectorAll('mark')){let r=m.getBoundingClientRect();if(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom){let x=hits[m.dataset.j];t.textContent=x.name+' · '+x.msg;t.hidden=false;t.style.left=Math.max(5,Math.min(innerWidth-t.offsetWidth-8,r.left))+'px';t.style.top=(r.bottom+130>innerHeight?r.top-t.offsetHeight-6:r.bottom+6)+'px';break}}}
-function submitDraft(){check();if(hits.length&&!confirm('还有 '+hits.length+' 处提示，确认已复核并提交吗？'))return;d.queue=[...new Set([...d.queue,...d.seen])];d.history.unshift({title:topic(),a:d.a,seen:d.seen,left:hits.map(x=>x.id),goal:skill()[1]});d.a='';d.seen=[];library(true)}
-function library(report=false){let u=d.history[0];show(`<header><small>03　/　回顾与训练</small><h1>${report?'Nicely <em>done.</em>':'Practice <em>room.</em>'}</h1></header>${report&&u?`<section><strong>${esc(u.title)}</strong><p>写作自评 · ${u.goal}</p><h2>本次需巩固</h2>${u.seen.map(i=>rules[i][0]+' · '+(u.left.includes(i)?'仍有提示':'修改后未再检出')).join('<br>')||'未检出已覆盖的常见问题。'}<p>检查中出现过的知识点已加入再练习。</p></section>`:''}<section><div class=row><h2>待练习 · ${d.queue.length}</h2><button onclick="setup()">返回写作室</button></div>${d.queue.map(i=>`<p><button onclick="quiz(${i})">${rules[i][0]}　→</button></p>`).join('')||'暂无待练习项目。'}</section><h2>已提交的文章</h2>${d.history.map(u=>`<section><details><summary>${esc(u.title)}</summary>${esc(u.a)}</details></section>`).join('')}`)}
-function quiz(i){let r=rules[i];show(`<h2>${r[0]}</h2><section><strong>${r[3]}</strong><p>${[4,5].sort(()=>Math.random()-.5).map(j=>`<button onclick="answer(${i},${j})">${r[j]}</button>`).join(' ')}</p><div id=result></div></section><button onclick="library()">返回练习</button>`)}
-function answer(i,j){if(j!==[5,4,4,5,4,5,4,5,4][i]){$('#result').textContent='再试一次。'+rules[i][2];return}d.queue=d.queue.filter(k=>k!==i);save();$('section').innerHTML='答对了！ '+rules[i][2]+(d.queue.length?'<p><button onclick="quiz(d.queue[0])">下一题 →</button></p>':' 本轮练习已完成。')}
+function submitDraft(){check();if(hits.length&&!confirm('还有 '+hits.length+' 处提示，确认已复核并提交吗？'))return;d.queue=[...new Set([...d.queue,...d.seen])];d.history.unshift({title:topic(),a:d.a,seen:d.seen,left:hits.map(x=>x.id),goal:skill()[1],review:writing(d.a)});d.a='';d.seen=[];d.spellFixed=false;library(true)}
+function library(report=false){let u=d.history[0];show(`<header><small>03　/　回顾与训练</small><h1>${report?'Nicely <em>done.</em>':'Practice <em>room.</em>'}</h1></header>${report&&u?`<section><strong>${esc(u.title)}</strong><p>写作自评 · ${u.goal}</p><p>${esc(u.review?.stats||"")}</p><h2>本次复习重点</h2>${u.seen.map(i=>rules[i][0]+' · '+(u.left.includes(i)?'仍有提示':'本次未再检出')).join('<br>')||'未检出已覆盖的常见问题。'}<p>检查中出现的提示已加入再练习，供你巩固。</p></section>`:''}<section><div class=row><h2>待练习 · ${d.queue.length}</h2><button onclick="setup()">返回写作室</button></div>${d.queue.map(i=>`<p><button onclick="quiz(${i})">${rules[i][0]}　→</button></p>`).join('')||'暂无待练习项目。'}</section><h2>已提交的文章</h2>${d.history.map(u=>`<section><details><summary>${esc(u.title)}</summary>${esc(u.a)}<p>${esc(u.review?.stats||"")}</p>${(u.review?.tips||[]).map(t=>"<p>"+esc(t)+"</p>").join("")}</details></section>`).join('')}`)}
+function quiz(i){let r=rules[i];if(i===6&&d.spellWords?.length&&usual.has(d.spellWords[0])){let w=d.spellWords[0];r=[...r];r[3]='Which spelling is correct?';r[4]=usual.get(w).replace('_',' ');r[5]=w}show(`<h2>${r[0]}</h2><section><strong>${r[3]}</strong><p>${[4,5].sort(()=>Math.random()-.5).map(j=>`<button onclick="answer(${i},${j})">${esc(r[j])}</button>`).join(' ')}</p><div id=result></div></section><button onclick="library()">返回练习</button>`)}
+function answer(i,j){if(j!==([5,4,4,5,4,5,4,5,4][i]??4)){$('#result').textContent='再试一次。'+rules[i][2];return}if(i===6&&d.spellWords?.length){d.spellWords.shift();if(d.spellWords.length){save();quiz(i);return}}d.queue=d.queue.filter(k=>k!==i);save();$('section').innerHTML='答对了！ '+rules[i][2]+(d.queue.length?'<p><button onclick="quiz(d.queue[0])">下一题 →</button></p>':' 本轮练习已完成。')}
 setup()
 </script></html>
