@@ -31,129 +31,80 @@
 .planHead p{margin:0 0 6px;font-size:14px}
 #planProgress{display:flex;align-items:center;gap:12px;font-size:14px;font-weight:600}
 #planProgress progress{accent-color:#247559;width:128px;height:10px}
-.planning{gap:20px}
+main:has(.planning){width:min(896px,93%)}
 .planning>div,.writing>div{min-width:0}
-.canvas{background-color:#fbfcf9;background-image:radial-gradient(#d7ded5 0.85px,transparent 1px);background-size:15px 15px;padding:21px 12px;border:1px solid #dbe1d5;border-radius:20px}
-.topicNode{position:relative;background:#194f40;color:#fffefa;border-radius:16px;font:21px/1.24 Georgia;text-align:center;padding:12px 22px;width:fit-content;max-width:96%;margin:0 auto 17px;overflow-wrap:anywhere}
-.ideaTree{--line:#94ab9e;--stem:17px;--rail:1.5px;--gap:10px;--paper:#e0f0e5;--ink:#22553f;white-space:normal;cursor:default}
-.stem{position:relative;width:64%;margin:auto}
-.fork{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));position:relative;margin-top:calc(2 * var(--stem))}
-.fork:before,.finish:after{content:'';position:absolute;left:calc(50% / var(--n));right:calc(50% / var(--n));height:var(--rail);background:var(--line);top:calc(-1 * var(--stem))}
-.stem:first-child:after,.limb:before,.finish:before,.limb .idea+.idea:before,.topicNode:after{content:'';width:var(--rail);background:var(--line);height:calc(var(--stem) + 1px);position:absolute;left:50%;bottom:100%}
-.topicNode:after{top:100%;height:17px;width:1.5px;background:#94ab9e}
-.stem:first-child:after{top:100%}
-.limb{position:relative;padding:0 var(--gap);--paper:#fff0d8;--ink:#814922}
-.limb:nth-child(2){--paper:#e8e7fa;--ink:#4c477e}
-.limb:nth-child(3){--paper:#dfedf8;--ink:#264c6c}
-.limb .idea+.idea{margin-top:var(--stem)}
-.idea{position:relative;border-radius:14px;background:var(--paper);color:var(--ink);padding:10px 14px 12px;overflow-wrap:anywhere}
-.ideaTop{display:flex;gap:8px;align-items:center;font-size:14px}
-.ideaTop span{font:italic bold 14px Georgia;opacity:.8}
-.ideaTop small{margin-left:auto;font-weight:bold}
-.idea label{display:block;color:inherit;line-height:1.4;margin:3px 0 7px}
-.idea textarea{position:static;display:block;height:54px;padding:6px 9px;font:15px/1.4 Arial,sans-serif;background:#ffffffed;color:#153f37;border:1px solid #0001;border-radius:8px;resize:vertical;min-height:52px}
+.canvas{background:#fbfcf9 radial-gradient(#d7ded5 0.85px,transparent 1px) 0 0/15px 15px;padding:20px clamp(12px,3vw,32px);border:1px solid #dbe1d5;border-radius:20px}
+.topicNode{background:#194f40;color:#fffefa;border-radius:16px;font:21px/1.24 Georgia;text-align:center;padding:12px 22px;width:fit-content;max-width:100%;margin:auto;overflow-wrap:anywhere}
+.ideaTree{--paper:#e0f0e5;--ink:#22553f;--space:23px;--line:#93ab9f;white-space:normal;cursor:default;display:flex;flex-direction:column;gap:var(--space)}
+.largeTree{margin-top:var(--space)}
+.limb{display:flex;flex-direction:column;gap:var(--space);min-width:0}
+.limb:nth-child(3n+2){--paper:#fff0d8;--ink:#814922}
+.limb:nth-child(3n+3){--paper:#e8e7fa;--ink:#4c477e}
+.limb:nth-child(3n+1){--paper:#dfedf8;--ink:#264c6c}
+.idea{position:relative;border-radius:14px;background:var(--paper);color:var(--ink);padding:12px 16px;overflow-wrap:anywhere}
+.idea:before,.idea:after{content:'';position:absolute;left:50%;pointer-events:none}
+.idea:before{height:calc(var(--space) - 5px);background:var(--line);width:2px;bottom:calc(100% + 5px);margin-left:-1px}
+.idea:after{width:6px;height:6px;bottom:calc(100% + 5px);border:solid var(--line);border-width:0 2px 2px 0;transform:translateX(-50%) rotate(45deg)}
+.smallTree>.idea:first-child:before,.smallTree>.idea:first-child:after{display:none}
+.ideaTop{display:flex;flex-wrap:wrap;gap:7px;align-items:center;font-size:14px}
+.ideaTop span{font:italic bold 15px Georgia;opacity:.84}
+.ideaTop small{margin-left:auto;font-weight:bold;color:inherit}
+.idea label{display:block;color:inherit;line-height:1.45;margin:4px 0 0}
+.idea textarea{position:static;display:block;height:58px;padding:6px 9px;font:15px/1.4 Arial,sans-serif;background:#ffffffed;color:#153f37;border:1px solid #0001;border-radius:8px;resize:vertical;min-height:52px}
 .idea textarea:focus{outline:1px solid var(--ink)}
 .idea textarea::selection{color:white;background:#28694d}
 .idea textarea::placeholder{color:#778884;font-family:Georgia;font-style:italic}
-.pins{display:flex;flex-wrap:wrap;gap:4px}
-.pins>*{background:#ffffffbc;color:var(--ink);padding:3px 8px;margin-top:6px;font:14px/1.25 Georgia;border:1px solid #0001;border-radius:14px;overflow-wrap:anywhere;max-width:100%}
-.finish{margin-top:calc(2 * var(--stem))}
-.finish:after{left:11%;right:11%}
-.fork:has(+.finish) .limb:after{content:'';position:absolute;top:100%;left:50%;width:var(--rail);background:var(--line);height:calc(var(--stem) + 1px)}
-.fork:has(+.finish) .limb{display:flex;flex-direction:column}
-.fork:has(+.finish) .limb .idea:last-child{flex:1}
-.entry button[aria-pressed=true]{background:#205845;color:white}
-.reference{margin-bottom:14px;border:1px solid #d7ded6;background:#fffefa;padding:10px 14px;border-radius:16px}
-.reference button,.drafts button{font-size:13px;padding:6px 10px;overflow-wrap:anywhere}
-#overview{max-height:38vh;overflow:auto;scrollbar-width:thin;padding:8px 0 2px}
-.smallTree{--stem:10px;--gap:5px}
-.smallTree .idea{padding:6px 10px;border-radius:9px}
-.smallTree .ideaTop,.smallTree .ideaTop span{font-size:12px}
-.smallTree p{font:16px/1.3 Georgia;margin:1px 0;white-space:pre-wrap}
-.smallTree .pins span{font-size:13px;margin-top:3px}
-.drafts{margin:0 0 18px}
-.drafts button{display:block;margin:7px 0;text-align:left}
-.planning footer{position:sticky;bottom:0;background:#f7f6eff5;padding:10px 0;z-index:2}
-main:has(.writing) header:not(.planHead){padding:18px 0 0}
-@media(max-width:860px){
- .planning{display:block}
- .planning footer{gap:6px}
- .planning #planHint{font-size:12px}
-}
-@media(max-width:620px){
- .canvas{padding:14px 9px}
- .ideaTree{--stem:12px;--gap:0px}
- .stem{width:100%}
- .fork{display:block;border-left:2px solid var(--line);margin:0 0 0 12px;padding:12px 0 12px 14px}
- .fork:before,.finish:after,.finish:before,.stem:first-child:after,.fork:has(+.finish) .limb:after{display:none}
- .limb:before{top:18px;left:-14px;height:2px;width:14px}
- .limb+.limb{margin-top:12px}
- .limb .idea+.idea{margin-left:15px}
- .finish{margin:0}
- .planning footer{position:static}
- .planning #planHint{order:-1;flex-basis:100%}
- .topicNode{font-size:19px}
- .smallTree .fork{padding:8px 0 8px 10px}
- .smallTree .limb:before{width:10px;left:-10px}
- .smallTree .ideaTop{gap:4px}
- #overview{max-height:33vh}
-}
-@media(max-width:620px){.idea textarea{font-size:16px}.planning footer{padding-bottom:14px}}
-main:has(.planning){width:min(1120px,94%)}
-.planning .canvas{padding:20px 22px}
-.planning .stem{max-width:580px}
 .idea:focus-within{outline:2px solid var(--ink);outline-offset:1px}
-.ideaTop{flex-wrap:wrap;gap:6px}
 .arrange{display:flex;gap:2px;align-items:center}
 .arrange button,.removePart{font-size:12px;padding:3px 6px;color:inherit;border:0;background:transparent;border-radius:6px}
 .arrange button:hover,.removePart:hover{background:#ffffffba}
-.addPart{align-self:center;display:block;margin:9px auto 0;border:1px dashed currentColor;color:var(--ink);background:#fffefa;padding:5px 15px;border-radius:20px;font-size:13px}
-.planning .limb{display:flex;flex-direction:column;min-width:0}
-.planning .limb .idea{flex-grow:1}
-.planning footer{margin:0 0 28px;backdrop-filter:blur(12px)}
+.addPart{align-self:flex-end;margin:-17px 0 0;border:1px dashed currentColor;color:var(--ink);background:#fffefa;padding:4px 13px;border-radius:20px;font-size:13px}
+.pins{display:flex;flex-wrap:wrap;gap:4px}
+.pins>*{background:#ffffffbc;color:var(--ink);padding:3px 8px;margin-top:6px;font:14px/1.25 Georgia;border:1px solid #0001;border-radius:14px;overflow-wrap:anywhere;max-width:100%}
+.reference{margin-bottom:14px;border:1px solid #d7ded6;background:#fffefa;padding:10px 14px;border-radius:16px}
+.reference button,.drafts button{font-size:13px;padding:6px 10px;overflow-wrap:anywhere}
+#overview{max-height:38vh;overflow:auto;scrollbar-width:thin;padding:8px 0 2px}
+.smallTree{--space:12px}
+.smallTree .idea{padding:6px 10px;border-radius:9px;display:grid;grid-template-columns:minmax(110px,23%) minmax(0,1fr);column-gap:10px;align-items:baseline}
+.smallTree .idea:after{width:4px;height:4px;bottom:calc(100% + 3px)}
+.smallTree .ideaTop,.smallTree .ideaTop span{font-size:12px}
+.smallTree p{font:16px/1.3 Georgia;margin:0;white-space:pre-wrap}
+.smallTree .pins{grid-column:2}
+.smallTree .pins span{font-size:13px;margin-top:3px}
+details .smallTree{margin:14px auto 20px}
+.drafts{margin:0 0 18px}
+.drafts button{display:block;margin:7px 0;text-align:left}
+.planning footer{position:sticky;bottom:0;background:#f7f6eff5;padding:10px 0;z-index:2;margin:0 0 28px;backdrop-filter:blur(12px)}
 .plusBranch{border:1px solid #27654e;background:#e1f0dc;font-weight:600}
 #planHint{margin-left:auto}
-.idea label{overflow-wrap:anywhere}
-.idea textarea{height:58px}
-@media(min-width:621px){
- .count3 .finish{width:80%}
- .count3 .finish:after{left:8.333%;right:8.333%}
- .planning .count3 .finish{max-width:none}
- .count2 .finish{width:50%;max-width:none}
- .count2 .finish:after{left:0;right:0}
-}
-.stacked .fork{display:block;margin:0 4%;padding:15px 0 15px 20px;border-left:2px solid var(--line)}
-.stacked .stem{margin:0 4%;width:92%;max-width:none}
-.stacked .fork:before,.stacked .stem:after,.stacked .finish:before,.stacked .limb:after{display:none}
-.stacked .limb{margin:0;padding:0}
-.stacked .limb+.limb{margin-top:16px}
-.stacked .limb:before{width:20px;height:2px;left:-20px;top:22px}
-.stacked .limb:nth-child(3n+1){--paper:#fff0d8;--ink:#814922}
-.stacked .limb:nth-child(3n+2){--paper:#e8e7fa;--ink:#4c477e}
-.stacked .limb:nth-child(3n){--paper:#dfedf8;--ink:#264c6c}
+.planning textarea,.planning .addPart,.planning .arrange button{scroll-margin-bottom:110px}
+main:has(.writing) header:not(.planHead){padding:18px 0 0}
 @media(min-width:761px){
- .stacked .fork .limb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:9px 24px;align-items:start}
- .stacked .limb .idea:first-child{grid-column:1;grid-row:1}
- .stacked .limb .idea+.idea{grid-column:2;margin:0}
- .stacked .limb .idea+.idea:before{top:22px;left:-24px;width:24px;height:2px}
- .stacked .limb .idea:nth-child(n+3):before{width:12px;left:-12px}
- .stacked .limb .idea:nth-child(n+3):after{content:'';position:absolute;width:2px;height:calc(100% + 9px);bottom:calc(100% - 22px);left:-12px;background:var(--line)}
- .stacked .addPart{grid-column:2;margin:0 auto}
+ .largeTree .idea{display:grid;grid-template-columns: minmax(270px,38%) minmax(0,1fr);column-gap:20px;align-content:center}
+ .largeTree .ideaTop{align-self:end}
+ .largeTree textarea{grid-row:1/3;grid-column:2;align-self:center}
 }
 @media(max-width:760px){
- .planning .canvas{padding:15px 7px}
- .planning footer{display:grid;grid-template-columns:auto 1fr auto;gap:6px;position:sticky;bottom:0}
+ .planning footer{display:grid;grid-template-columns:auto 1fr auto;gap:6px}
  .planning footer button{font-size:13px;padding:9px 7px}
- .planning #planHint{grid-row:1;grid-column:1/-1;margin:auto}
+ .planning #planHint{grid-row:1;grid-column:1/-1;margin:auto;font-size:12px}
  .planning #writeNow{grid-column:3}
  .planning .idea{padding:10px}
- .stacked .fork{margin-left:12px;margin-right:0;padding-left:14px}
- .stacked .stem{width:100%;margin:0}
- .stacked .limb:before{left:-14px;width:14px}
- .planning textarea{scroll-margin-bottom:110px}
+ .planning textarea{font-size:16px;margin-top:7px}
+ .topicNode{font-size:19px}
+ .largeTree{--space:19px}
+ .addPart{margin-top:-13px}
+ #overview{max-height:33vh}
 }
-.planning .limb .idea{flex-grow:0}
-.planning textarea,.planning .addPart,.planning .arrange button{scroll-margin-bottom:110px}
+@media(max-width:480px){
+ .smallTree .idea{display:block}
+ .smallTree p{margin-top:2px}
+ .canvas{padding:12px 8px}
+}
+.largeTree .limb{position:relative}
+.largeTree .limb:not(:last-child):after{content:"";position:absolute;bottom:0;left:calc(50% - 1px);width:2px;height:37px;background:var(--line);pointer-events:none}
+.largeTree .addPart{line-height:20px;min-height:31px}
+@media(max-width:360px){.largeTree .addPart{font-size:12px;padding-inline:7px}}
 </style>
 <nav><b class=logo>Quill<em>.</em></b><small>本地检查 · 作文不上传</small><div><button onclick="setup()">写作室</button> <button id=bank onclick="library()"></button></div></nav><main></main><div id=tip hidden></div>
 <script src="./lexicon.js"></script>
@@ -249,8 +200,8 @@ function toolsForBranch(k){
  const plan=getPlan(),type=branchType(),n=plan.branches.length,label=type+ordinal(k+1)
  if(!type)return ''
  return '<div class="arrange">'+
- (k?'<button title="前移" aria-label="前移'+label+'" onclick="reviseMap(\'earlier\','+k+')">前移</button>':'')+
- (k<n-1?'<button title="后移" aria-label="后移'+label+'" onclick="reviseMap(\'later\','+k+')">后移</button>':'')+
+ (k?'<button title="上移" aria-label="上移'+label+'" onclick="reviseMap(\'earlier\','+k+')">上移</button>':'')+
+ (k<n-1?'<button title="下移" aria-label="下移'+label+'" onclick="reviseMap(\'later\','+k+')">下移</button>':'')+
  (n>2?'<button aria-label="移除'+label+'" onclick="reviseMap(\'drop\','+k+')">移除</button>':'')+'</div>'
 }
 function reviseMap(op,k,j){
@@ -308,7 +259,7 @@ function promptFor(plan,i){
  return plan.labels[i][1]
 }
 function treeHTML(plan,edit=false,interactive=false){
- const count=plan.branches.length,wide=count>3,base=edit?outline():null
+ const base=edit?outline():null
  function piece(i,k=-1,j=-1){
  const [label]=plan.labels[i],note=plan.notes[i]||''
  const removable=edit&&k>=0&&j>=(base.branches[k]||base.branches[0]).length
@@ -321,14 +272,14 @@ function treeHTML(plan,edit=false,interactive=false){
  const title=plan.labels[col[0]][0],noun=childType(),hint=(col.length>1&&branchType()?'再举一个例子':'补充'+noun)
  return `<div class="limb">${col.map((i,j)=>piece(i,k,j)).join('')}${edit?`<button class=addPart aria-label="为${esc(title)}${hint}" onclick="reviseMap('add',${k})">＋ ${hint}</button>`:''}</div>`
  }
- return `<div class="ideaTree ${edit?'largeTree':'smallTree'} ${wide?'stacked':''} count${count}"><div class="stem">${piece(0)}</div><div class="fork" style="--n:${count}">${plan.branches.map(colHTML).join('')}</div>${plan.end?'<div class="stem finish">'+piece(plan.end)+'</div>':''}</div>`
+ return `<div class="ideaTree ${edit?'largeTree':'smallTree'}" role="group" aria-label="按正文顺序排列的思维导图">${piece(0)}${plan.branches.map(colHTML).join('')}${plan.end?piece(plan.end):''}</div>`
 }
 function planLesson(){
  switchProject()
  let a=getPlan(),type=branchType()
  show(`<header class=planHead><small>02　/　思维导图　·　Grade ${d.g}　·　${skill()[0]}</small>
  <div class=row><h1>Map your <em>ideas.</em></h1><div id=planProgress aria-live=polite></div></div>
- <p>${mapTip()}</p></header>
+ <p>按正文顺序从上往下写。　${mapTip()}</p></header>
  <div class="planning"><div class="canvas"><div class="topicNode" lang="en">${esc(topic())}</div><div id="mapBody">${treeHTML(a,true)}</div></div>
  <footer><button onclick="setup()">← 返回选题</button>${type?`<button class=plusBranch onclick="reviseMap('branch')">＋ 添加${type}</button>`:''}<small id=planHint></small><button id=writeNow class=go onclick="openWritingEditor()">${d.a?'继续':'开始'}写作 →</button></footer></div>`)
  refreshProgress()
