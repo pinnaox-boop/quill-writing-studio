@@ -1,7 +1,32 @@
 <!doctype html><html lang="zh"><meta charset=utf-8><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Quill · 英文写作室</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f7f6ef;color:#183f36;font:15px/1.65 Arial,"PingFang SC",sans-serif}main,nav{width:min(1040px,91%);margin:auto}nav,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}nav{padding:18px 0;border-bottom:1px solid #d7ddd4}b.logo{font:bold italic 32px Georgia;letter-spacing:-2px}button,select,input{font:inherit;color:inherit;padding:11px 16px;border:1px solid #d2d9cf;background:white;border-radius:12px;cursor:pointer}button:hover,select:hover{border-color:#26765b;background:#edf6e9}button.on,.go{background:#174d3d;color:white;border-color:#174d3d}.go:hover{background:#276b54}button:disabled{opacity:.45;cursor:default}h1{font:normal clamp(36px,5vw,58px)/1.1 Georgia;margin:14px 0}h2{font-size:19px;margin:26px 0 12px}small,label{font-size:13px;color:#587268}em{color:#da653a}header{position:relative;padding:34px 0 12px}svg{position:absolute;right:3%;top:15px;width:205px}section{background:white;padding:26px;border-radius:20px;border:1px solid #dee3da;margin:16px 0}article{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}article button{text-align:left;padding:20px;font:22px/1.3 Georgia;min-height:140px;display:flex;flex-direction:column;gap:14px}article button:nth-child(2){background:#fff0d7}article button:nth-child(3){background:#e8e7fc}article button.choice{box-shadow:inset 0 0 0 2px #225a45;background:#def1de}input{width:100%;cursor:text;margin:12px 0}footer{margin:17px 0 45px}.paper{position:relative;height:340px;margin:18px 0;border-block:1px solid #ddd}textarea,#mirror{position:absolute;inset:0;width:100%;height:100%;overflow:auto;white-space:pre-wrap;overflow-wrap:break-word;padding:18px 5px;border:0;margin:0;font:20px/1.85 Georgia;resize:none;background:transparent;color:#193a32}textarea{color:transparent;caret-color:#164737}textarea::placeholder{color:#94a59d}mark{background:#ffe1bb;text-decoration:underline #da653a 2px;text-underline-offset:4px;color:inherit}#tip{position:fixed;width:min(310px,90vw);padding:15px;background:#163c32;color:white;border-radius:12px;pointer-events:none;z-index:3}p{margin:10px 0;overflow-wrap:anywhere}.hint{background:#eef5ea;border-radius:10px;padding:13px;margin:10px 0}.hint button{padding:4px 10px}strong{font:normal 26px Georgia}details{white-space:pre-wrap;overflow-wrap:anywhere} @media(max-width:720px){svg{display:none}article{grid-template-columns:1fr}article button{min-height:0;font-size:19px;gap:4px}section{padding:15px}button{padding:9px}nav{gap:4px}}
-.cat0{background:#ffeadb}.cat1{background:#e4ebff}.cat2{background:#faf0c9}mark.cat0{text-decoration-color:#d05b24}mark.cat1{text-decoration-color:#5674ca}mark.cat2{text-decoration-color:#b58a17}#notes span{padding:4px 12px;border-radius:8px}#notes .hint{overflow-wrap:anywhere}#notes button{white-space:normal;overflow-wrap:anywhere;max-width:100%}#mirror{pointer-events:none}#tip{overflow-wrap:anywhere}#notes small{font-size:13px}textarea::selection{background:#88babb55;color:transparent}details{cursor:pointer}</style>
+.cat0{background:#ffeadb}.cat1{background:#e4ebff}.cat2{background:#faf0c9}mark.cat0{text-decoration-color:#d05b24}mark.cat1{text-decoration-color:#5674ca}mark.cat2{text-decoration-color:#b58a17}#notes span{padding:4px 12px;border-radius:8px}#notes .hint{overflow-wrap:anywhere}#notes button{white-space:normal;overflow-wrap:anywhere;max-width:100%}#mirror{pointer-events:none}#tip{overflow-wrap:anywhere}#notes small{font-size:13px}textarea::selection{background:#88babb55;color:transparent}details{cursor:pointer}main:has(.writing){width:min(1180px,94%)}
+.writing{display:grid;grid-template-columns:minmax(0,1fr) 344px;align-items:start;gap:25px;margin:10px 0 32px}
+.writing section{margin:0;padding:21px 25px}
+.writing footer{margin:12px 0}
+.writing .paper{height:clamp(345px,49vh,620px);margin:12px 0}
+#bankPanel{position:sticky;top:12px;border-radius:19px;background:#edf1e7;border:1px solid #dbe1d4;padding:16px 19px;max-height:calc(100vh - 24px);overflow:auto;scrollbar-width:thin}
+#bankPanel .row b{font-size:17px}
+#bankPanel .row small{font:bold 11px Arial;letter-spacing:2px}
+#themeSelect{font-size:14px;padding:8px 10px;margin:10px 0;width:100%;background:#fffefa;border-radius:9px}
+.switch{display:flex;gap:3px;padding:3px;border-radius:11px;background:#dce6d8}
+.switch button{font-weight:600;font-size:13px;padding:6px;flex:1;background:none;border:0;border-radius:8px}
+.switch button[aria-pressed=true]{background:#194f40;color:white}
+.groupTitle{color:#547266;font-size:12px;font-weight:600;margin:13px 0 0;letter-spacing:1px}
+.entry{padding:9px 0;border-bottom:1px solid #d0dccc}
+.entry>div{display:flex;align-items:center;justify-content:space-between;gap:5px}
+.entry b{font:600 19px/1.2 Georgia;color:#173e34}
+.entry button,#undoTerm{padding:4px 9px;font-size:12px;white-space:nowrap;border-radius:20px}
+.entry p{font:15px/1.38 Georgia;color:#3e554e;margin:3px 0}
+.entry em{color:#9b431f;font-weight:600}
+#usage{display:block;padding-top:11px;font-size:12px}
+#wordStatus{color:#2c7253;overflow-wrap:anywhere}
+.wordActions{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.writing header{padding-top:0}
+@media(max-width:860px){.writing{display:flex;flex-direction:column;gap:6px}.writing>div,.writing aside{width:100%}#bankPanel{position:static;max-height:none;order:2}.writing section{padding:14px}.writing .paper{height:36vh;min-height:210px}.writing footer{margin:10px 0}.writing section>.row{gap:7px}.writing section>.row>button{padding:8px 11px}.entry button{padding:8px 12px}}
+@media(min-width:861px){.writing #toWords{display:none}}
+</style>
 <nav><b class=logo>Quill<em>.</em></b><small>本地检查 · 作文不上传</small><div><button onclick="setup()">写作室</button> <button id=bank onclick="library()"></button></div></nav><main></main><div id=tip hidden></div>
 <script src="./lexicon.js"></script>
 <script>
@@ -201,7 +226,240 @@ function check(record=true){
 }
 function category(x){return [6,apost].includes(x.id)?0:[0,1,5,8,space,cap,join].includes(x.id)?2:1}
 let hits=[],checked=false
-function openWritingEditor(){show(`<header><small>02　/　Grade ${d.g}　·　${skill()[0]}</small><p><strong>${esc(topic())}</strong></p>${skill()[1]}</header><section><div class=row><small id=count></small><button onclick="check()">检查文章</button></div><div class=paper><div id=mirror aria-hidden=true></div><textarea aria-label="英文作文" spellcheck=false autocorrect=off autocomplete=off autocapitalize=off maxlength=20000 placeholder="Start writing here…" oninput="updateEssay()" onscroll="sync()" onmousemove="hover(event)" onclick="hover(event)" onmouseleave="$('#tip').hidden=true"></textarea></div><small>${dictOK?"本地词典已加载":"词典未加载，请刷新。当前仅检查语法和写作规范。"} · 规则可能漏检或误报。悬停或点按高亮查看提示，可自行判断是否采纳。</small><div id=notes></div></section><footer><button onclick="setup()">← 选题</button><button id=send class=go disabled onclick="submitDraft()">提交文章 →</button></footer>`);$('textarea').value=d.a;checked=false;updateEssay()}
+const shelf=[["课业与休息", "homework assignment assignments workload 作业 课业", ["balance", "n. 平衡", "A short break can help us find a ~ between study and play."],
+["overwhelmed", "adj. 应接不暇的", "I feel ~ when three projects are due on the same day."],
+["catch up on sleep", "补足睡眠", "A free evening could help tired students ~."],
+["put ideas into practice", "把想法付诸实践", "A science project lets us ~."]],
+["阅读与屏幕", "paper screen screens reading read ebook ebooks library 阅读 电子书 屏幕", ["concentrate", "v. 集中注意力", "I can ~ better when I turn off notifications."],
+["distraction", "n. 干扰注意力的事物", "A flashing message can be a ~."],
+["keep track of", "记录、掌握", "Bookmarks help me ~ important passages."],
+["at my own pace", "按自己的节奏", "I enjoy reading ~."]],
+["宠物与照护", "pet pets cat cats dog dogs puppy kitten rabbit hamster 宠物 小狗 小猫", ["gentle", "adj. 温柔的", "My puppy is ~ with small children."],
+["curious", "adj. 好奇的", "Our hamster is ~ about every new sound."],
+["take turns", "轮流", "We could ~ feeding the fish."],
+["look after", "照顾", "Who will ~ the rabbit during the holidays?"]],
+["神秘之门", "midnight door mystery mysterious magic adventure 午夜 神秘 冒险", ["creak", "n. 嘎吱声", "A faint ~ broke the silence."],
+["hesitated", "v. 犹豫了", "I ~ before turning the handle."],
+["out of nowhere", "突然出现，毫无预兆", "A tiny light appeared ~."],
+["hold my breath", "屏住呼吸", "I tried to ~ as the door swung open."]],
+["挑战与坚持", "race quit challenge fail failure marathon perseverance courage 比赛 坚持 挑战", ["determination", "n. 决心", "It took ~ to finish the last lap."],
+["exhausted", "adj. 筋疲力尽的", "I was ~ before I reached the hill."],
+["on the verge of", "濒临，几乎就要", "I was ~ giving up when I heard my name."],
+["keep going", "坚持下去", "A cheer from the crowd helped me ~."]],
+["线索与发现", "note secret clue letter diary treasure discovery 纸条 秘密 宝藏", ["faded", "adj. 褪色的", "A ~ map lay between the pages."],
+["uncover", "v. 揭开、发现", "The initials helped me ~ a family secret."],
+["catch a glimpse of", "瞥见", "I managed to ~ a tiny signature."],
+["piece together", "拼凑出", "I began to ~ the story behind the note."]],
+["雨林与生态", "rainforest rainforests biodiversity ecosystem ecosystems wildlife habitat habitats jungle forest forests deforestation 雨林 生态 森林", ["biodiversity", "n. 生物多样性", "The wide variety of frogs is one sign of the forest’s ~."],
+["habitat", "n. 栖息地", "A single tree can provide a ~ for many insects."],
+["depend on", "依赖", "Some plants ~ bats to spread their seeds."],
+["play a vital role in", "在……中起重要作用", "Bees ~ helping plants reproduce."]],
+["合作与学习", "teamwork team teams cooperation collaborate collaboration group groups 合作 团队", ["contribute", "v. 贡献", "Each student can ~ a different idea."],
+["perspective", "n. 看问题的角度", "My partner offered a fresh ~ on the problem."],
+["build on", "在……的基础上改进", "We can ~ each other’s ideas."],
+["work toward a common goal", "为共同目标努力", "A clear plan helps us ~."]],
+["运动与身心", "exercise mood health healthy fitness sport sports running cycling badminton soccer basketball football tennis stress 运动 心情 健康 羽毛球 足球", ["relieve", "v. 缓解", "A short walk can ~ stress."],
+["energized", "adj. 精力充沛的", "I feel ~ after a bike ride."],
+["lift my spirits", "让我的心情好起来", "A game with friends can ~."],
+["clear my mind", "理清思绪", "I take a walk to ~ before studying."]],
+["手机与科技", "phone phones smartphone smartphones technology devices internet online social media computer computers tablet 手机 科技 网络", ["restrict", "v. 限制", "Some schools ~ phone use during lessons."],
+["accessible", "adj. 容易获取的", "A phone can make dictionaries more ~."],
+["set clear boundaries", "划定明确界限", "Teachers can ~ for phone use."],
+["at the expense of", "以牺牲……为代价", "Convenience should not come ~ privacy."]],
+["交通与城市", "buses bus transport transportation transit traffic cities city subway bicycle 公交 交通 城市", ["affordable", "adj. 负担得起的", "Lower fares make travel more ~."],
+["congestion", "n. 交通拥堵", "Fewer cars could reduce ~ near schools."],
+["expand access to", "扩大获得……的机会", "Free buses could ~ public libraries."],
+["ease the burden on", "减轻……的负担", "Lower fares could ~ families."]],
+["人工智能", "ai artificial intelligence chatbot chatgpt robots robot 人工智能 机器人", ["reliable", "adj. 可靠的", "An answer can sound convincing without being ~."],
+["verify", "v. 核实", "Students should ~ facts before using them."],
+["think independently", "独立思考", "Students need time to ~ before asking for hints."],
+["rely too heavily on", "过度依赖", "Writers may ~ instant suggestions."]],
+["自由与责任", "freedom responsibility rights duties choice 自由 责任 权利", ["accountability", "n. 对行为负责", "Greater freedom often comes with greater ~."],
+["autonomy", "n. 自主权", "Choosing a project gives students more ~."],
+["weigh the consequences", "权衡后果", "We should ~ before making a decision."],
+["strike a balance between", "在两者之间取得平衡", "Rules can help us ~ freedom and safety."]],
+["竞争与协作", "competition competitive compete rival rivalry 竞争 竞赛", ["motivation", "n. 动力", "A friendly contest can increase ~."],
+["rivalry", "n. 竞争关系", "A fierce ~ can make teamwork difficult."],
+["bring out the best in", "激发……最好的一面", "A fair challenge can ~ both teams."],
+["share the credit", "共享功劳", "Partners should ~ for a successful project."]],
+["叙述与视角", "narrator narrators viewpoint character characters literature fiction novel author 叙述 小说 人物", ["bias", "n. 偏见、倾向", "The narrator’s ~ shapes our view of the stranger."],
+["reveal", "v. 揭示", "Small details can ~ a character’s motives."],
+["from the perspective of", "从……的视角", "The story is told ~ a child."],
+["cast doubt on", "使人怀疑", "The missing details ~ his account."]],
+["玩具与物品", "toy toys doll teddy lego 玩具", ["fluffy", "adj. 毛茸茸的", "My bear has ~ ears."],
+["precious", "adj. 珍贵的", "This toy is ~ to me."],
+["soft as a cloud", "像云一样柔软", "My toy rabbit is as ~."],
+["close to my heart", "对我很珍贵", "I keep my old bear ~."]],
+["雨天与天气", "rain rainy weather snow snowy storm winter summer spring autumn sunny 天气 下雨 雨天", ["drizzle", "n. 毛毛雨", "A light ~ fell on my face."],
+["puddle", "n. 小水洼", "I jumped over a ~."],
+["splash through", "踩着水花穿过", "I love to ~ puddles."],
+["one by one", "一个接一个", "Drops fell ~ from the leaves."]],
+["牙齿与成长", "tooth teeth dentist 牙齿 掉牙", ["wobbly", "adj. 摇摇晃晃的", "My tooth felt ~."],
+["grin", "n. 咧嘴笑", "I showed Dad my new ~."],
+["fall out", "掉下来", "My tooth was about to ~."],
+["to my surprise", "让我惊讶的是", "Then, ~, it fell out!"]],
+["游泳与水", "swim swimming pool beach lake sea 游泳 海边", ["float", "v. 漂浮", "I learned to ~ on my back."],
+["brave", "adj. 勇敢的", "I felt ~ in the pool."],
+["take a deep breath", "深吸一口气", "I had to ~ before I jumped."],
+["little by little", "一点一点地", "I swam farther ~."]],
+["有趣的经历", "funny morning joke laugh silly 早晨 趣事", ["giggle", "v. 咯咯笑", "My socks made Dad ~."],
+["silly", "adj. 滑稽的", "My hat looked ~."],
+["burst out laughing", "突然大笑", "We both ~."],
+["in a hurry", "匆匆忙忙", "I put on my shoes ~."]],
+["寻找失物", "lunchbox missing lost disappear wallet 迷路 丢失", ["relieved", "adj. 如释重负的", "I felt ~ when I saw my teacher."],
+["search", "v. 搜寻", "We began to ~ the playground."],
+["retrace my steps", "沿原路返回寻找", "I decided to ~."],
+["nowhere in sight", "不见踪影", "My bag was ~."]],
+["友谊与善意", "friend friends friendship kind kindness bullying kindness classmates 朋友 友谊 善良", ["thoughtful", "adj. 体贴的", "It was ~ of her to save me a seat."],
+["encourage", "v. 鼓励", "Good friends ~ each other."],
+["make someone feel welcome", "让人感到受欢迎", "A smile can ~."],
+["lend a hand", "帮一把", "I stopped to ~ when his books fell."]],
+["课间休息", "recess playground break breaks 课间", ["refreshing", "adj. 令人精神一振的", "A short walk outside is ~."],
+["focus", "v. 专注", "A break helps me ~ in class."],
+["stretch our legs", "活动一下腿脚", "We need time to ~."],
+["return to class", "回到课堂", "We ~ ready to learn."]],
+["植物与花园", "seed seeds grows garden plants plant flowers gardening 花园 植物 种子", ["sprout", "v. 发芽", "The beans began to ~."],
+["moisture", "n. 水分", "Seeds need ~ to grow."],
+["take root", "扎根", "New plants need time to ~."],
+["grow into", "长成", "A tiny seed can ~ a tall tree."]],
+["游戏与规则", "games game chess hobby hobbies 游戏 爱好", ["strategy", "n. 策略", "My favorite ~ is to protect the center."],
+["opponent", "n. 对手", "My ~ moved a piece."],
+["follow the rules", "遵守规则", "All players must ~."],
+["take a turn", "轮到时行动", "Each player can ~."]],
+["环境保护", "environment pollution litter climate recycle recycling plastic waste earth energy oceans ocean conservation environment water 环保 环境 污染 地球 海洋", ["conserve", "v. 节约、保护", "We can ~ water by fixing leaks."],
+["sustainable", "adj. 可持续的", "Cycling is a ~ way to travel."],
+["cut down on", "减少", "Refillable bottles help us ~ plastic waste."],
+["make a difference", "产生积极影响", "Even a small change can ~."]],
+["家庭与记忆", "family parents mother father sister brother grandma grandpa home parents childhood memory memories 家庭 父母 妈妈 爸爸 童年", ["cherish", "v. 珍惜", "I ~ the time we spend together."],
+["tradition", "n. 传统", "Making dumplings is a family ~."],
+["look back on", "回顾", "I often ~ our summer together."],
+["pass down", "传给下一代", "Grandparents can ~ family stories."]],
+["旅行与地方", "travel trip journey vacation holiday country place hiking mountains japan museum weekend 旅行 旅游 假期", ["explore", "v. 探索", "We set out to ~ the village."],
+["breathtaking", "adj. 令人惊叹的", "The view from the hill was ~."],
+["off the beaten path", "远离热门路线", "We found a quiet beach ~."],
+["take in the view", "欣赏景色", "We stopped to ~."]],
+["音乐与艺术", "piano flute music art dance dancing painting draw concert 音乐 钢琴 长笛 舞蹈 艺术", ["rhythm", "n. 节奏", "I tapped my foot to the ~."],
+["expressive", "adj. 富有表现力的", "Her playing was soft but ~."],
+["bring to life", "生动呈现", "The dancers ~ a story about the sea."],
+["in harmony", "和谐地", "The two voices blended ~."]],
+["食物与饮食", "food meal cooking lunch breakfast dinner fruit diet nutrition cook 食物 饮食 美食", ["nutritious", "adj. 有营养的", "We made a ~ lunch."],
+["aroma", "n. 香气", "The ~ of fresh bread filled the kitchen."],
+["rich in", "富含", "Beans are ~ protein."],
+["from scratch", "从头做起", "We made the soup ~."]],
+["学校与学习", "school schools classes classroom learning study education teacher teachers students lessons uniforms exams library 校园 学校 学习 老师", ["confidence", "n. 信心", "Practice gave me the ~ to speak up."],
+["improve", "v. 改善", "Short reviews can ~ our memory."],
+["make progress", "取得进步", "Small goals help us ~."],
+["learn from mistakes", "从错误中学习", "A second draft helps writers ~."]],
+["书籍与故事", "book books stories story tale 书籍 故事", ["vivid", "adj. 生动的", "The writer paints a ~ picture of the sea."],
+["suspense", "n. 悬念", "The sudden silence creates ~."],
+["turn the page", "翻页", "I could hardly wait to ~."],
+["come to life", "变得栩栩如生", "The details make the characters ~."]]], moves=[["观察与感受", "early", ["tiny", "adj. 微小的", "I saw a ~ shell."],
+["bright", "adj. 明亮的", "The sun was ~."],
+["all of a sudden", "突然", "Then, ~, I heard a bell."],
+["at last", "终于", "We got home ~."]],
+["事情经过", "youngstory", ["nervous", "adj. 紧张的", "I felt ~ at first."],
+["finally", "adv. 终于", "I ~ found my seat."],
+["a moment later", "片刻之后", "Just ~, I heard a familiar voice."],
+["before I knew it", "不知不觉间", "Then, ~, the day was over."]],
+["表达理由", "youngop", ["helpful", "adj. 有帮助的", "A map can be ~."],
+["prefer", "v. 更喜欢", "I ~ working with a partner."],
+["one reason is that", "一个原因是", "One reason is that we need more space."],
+["for example", "例如", "For example, we could share a desk."]],
+["说明步骤", "youngex", ["gently", "adv. 轻轻地", "Press down ~."],
+["carefully", "adv. 仔细地", "Read each step ~."],
+["to begin with", "首先", "To begin with, gather your supplies."],
+["the next step is to", "下一步是", "The next step is to check your work."]],
+["观点与论据", "opinion", ["benefit", "n. 益处", "One ~ of a later start is more sleep."],
+["drawback", "n. 不利之处", "One ~ is that families may need to change their plans."],
+["for instance", "举一个具体例子", "For instance, my brother reads on the bus."],
+["on the other hand", "另一方面，引出不同看法", "On the other hand, some students enjoy extra practice."]],
+["叙事与转折", "story", ["startled", "adj. 吃了一惊的", "I was ~ by a sudden noise."],
+["gradually", "adv. 逐渐地", "The sound ~ faded."],
+["without warning", "毫无预兆地", "The lights went out ~."],
+["for the first time", "第一次", "I felt brave ~ that day."]],
+["解释与因果", "explain", ["essential", "adj. 必不可少的", "Water is ~ for life."],
+["affect", "v. 影响", "Small changes can ~ the whole system."],
+["as a result", "因此，引出结果", "As a result, fewer seeds reach the ground."],
+["one reason for this is", "其中一个原因是", "One reason for this is the lack of sunlight."]],
+["论证与回应", "debate", ["compelling", "adj. 有说服力的", "She makes a ~ case for change."],
+["counterargument", "n. 反方论点", "One ~ is that the plan costs too much."],
+["it could be argued that", "引出一种可讨论的观点", "It could be argued that the policy is unfair."],
+["in light of", "考虑到某项证据", "In light of these findings, we should reconsider the rule."]],
+["比较与分析", "analysis", ["contrast", "n. 明显的差异", "The two accounts offer a striking ~."],
+["underlying", "adj. 潜在的、深层的", "The ~ cause is a lack of trust."],
+["in contrast", "相比之下", "In contrast, the second speaker welcomes change."],
+["to a greater extent", "在更大程度上", "The second account relies on memory ~."]]]
+let wordView=0,chosenTheme=-1,activeWords=[],undoWord=null
+function chooseTheme(title){
+ let text=title.toLowerCase(), tokens=new Set(text.match(/[a-z]+/g)||[])
+ let best=-1,score=0
+ shelf.forEach(([name,keys],i)=>{
+ let n=[...new Set(keys.split(' '))].reduce((total,key)=>total+(/[a-z]/.test(key)?tokens.has(key):text.includes(key)),0)
+ if(n&&keys.includes('competition ')&&tokens.has('competition'))n++
+ if(n>score){score=n;best=i}
+ })
+ return best
+}
+function voice(){
+ return moves[d.g<3?0:d.g<5?[1,2,3][d.k]:d.g<=6?4+d.k:7+d.k]
+}
+function goToWords(){$('#bankPanel').scrollIntoView({block:'start'})}
+function bankHTML(){
+ return `<aside id="bankPanel"><div class="row"><b>表达助手</b><small lang="en">WORD BANK</small></div>
+ <select id="themeSelect" aria-label="词汇主题" onchange="chosenTheme=+this.value;paintWords()"><option value="-1">按文体推荐 · 选择主题</option>${shelf.map(([title],idx)=>'<option value="'+idx+'">'+title+'</option>').join('')}</select>
+ <div class="switch"><button id="tabWords" onclick="wordView=0;paintWords()">进阶单词</button><button id="tabPhrases" onclick="wordView=1;paintWords()">实用短语</button></div>
+ <div id="wordList"></div><small id="usage">先读例句，挑一两个贴切的表达就好。插入前请把光标放在想写的位置。</small></aside>`
+}
+function paintWords(){
+ $('#themeSelect').value=chosenTheme
+ $('#tabWords').setAttribute('aria-pressed',wordView===0)
+ $('#tabPhrases').setAttribute('aria-pressed',wordView===1)
+ const pair=voice(),specific=shelf[chosenTheme]
+ activeWords=[]
+ function groupHTML(group,label){
+ let start=2+2*wordView
+ return '<div class="groupTitle">'+label+'</div>'+group.slice(start,start+2).map(([term,meaning,example])=>{
+ let i=activeWords.push(term)-1
+ let sentence=example.replace('~',term),j=sentence.toLowerCase().indexOf(term.toLowerCase())
+ let sample=j<0?esc(sentence):esc(sentence.slice(0,j))+'<em>'+esc(sentence.slice(j,j+term.length))+'</em>'+esc(sentence.slice(j+term.length))
+ return `<div class="entry"><div><b lang="en">${esc(term)}</b><button type="button" aria-label="插入 ${esc(term)}" title="把表达插入正文" onmousedown="event.preventDefault()" onclick="putWord(${i})">＋ 插入</button></div><small>${esc(meaning)}</small><p lang="en">${sample}</p></div>`
+ }).join('')
+ }
+ $('#wordList').innerHTML=(specific?groupHTML(specific,'主题用语'):'<small>未匹配到具体主题，可从上方手动选择。</small>')+groupHTML(pair,'G'+d.g+' · '+pair[0])
+}
+function prepareWordBank(){
+ wordView=0;chosenTheme=chooseTheme(topic());undoWord=null
+ paintWords()
+}
+function insertedText(value,pos,term){
+ let before=value.slice(0,pos),after=value.slice(pos)
+ let start=/(?:^|[.!?]\s*|\n)\s*["“]?$/.test(before)
+ let text=start?term[0].toUpperCase()+term.slice(1):term
+ if(start&&['for example','for instance','on the other hand','as a result','in contrast','to begin with','a moment later','to my surprise','little by little','at last','before I knew it','all of a sudden','without warning'].includes(term)&&!/^\s*,/.test(after))text+=','
+ return (/[a-z0-9”")\]]$/i.test(before)||/[,;:!?\.]$/.test(before)?' ':'')+text+(/^[a-z0-9“"(]/i.test(after)?' ':'')
+}
+function putWord(i){
+ const t=$('textarea'),p=t.selectionEnd,term=activeWords[i],text=insertedText(t.value,p,term)
+ if(t.value.length+text.length>t.maxLength){$('#wordStatus').textContent='文章已达长度限制。';return}
+ undoWord={value:t.value,start:t.selectionStart,end:p,scroll:t.scrollTop}
+ t.focus({preventScroll:true});t.setRangeText(text,p,p,'end')
+ updateEssay()
+ $('#wordStatus').textContent='已插入 '+term
+ $('#undoTerm').hidden=false
+ t.focus()
+ if(innerWidth<861)t.scrollIntoView({block:'center'})
+}
+function restoreWord(){
+ if(!undoWord)return
+ const t=$('textarea'),u=undoWord
+ t.value=u.value;t.focus();t.setSelectionRange(u.start,u.end);t.scrollTop=u.scroll
+ updateEssay();resetWordUndo()
+}
+function resetWordUndo(){
+ undoWord=null;$('#wordStatus').textContent='';$('#undoTerm').hidden=true
+}
+
+function openWritingEditor(){show(`<header><small>02　/　Grade ${d.g}　·　${skill()[0]}</small><p><strong>${esc(topic())}</strong></p>${skill()[1]}</header><div class="writing"><div><section><div class=row><small id=count></small><div class=wordActions><button id=toWords onclick="goToWords()">表达助手 ↓</button><button onclick="check()">检查文章</button></div></div><div class=paper><div id=mirror aria-hidden=true></div><textarea aria-label="英文作文" spellcheck=false autocorrect=off autocomplete=off autocapitalize=off maxlength=20000 placeholder="Start writing here…" oninput="resetWordUndo();updateEssay()" onscroll="sync()" onmousemove="hover(event)" onclick="hover(event)" onmouseleave="$('#tip').hidden=true"></textarea></div><div class=wordActions><small id=wordStatus aria-live=polite></small><button hidden id=undoTerm onclick="restoreWord()">撤销插入</button></div><small>${dictOK?"本地词典已加载":"词典未加载，请刷新。当前仅检查语法和写作规范。"} · 规则可能漏检或误报。悬停或点按高亮查看提示，可自行判断是否采纳。</small><div id=notes></div></section><footer><button onclick="setup()">← 选题</button><button id=send class=go disabled onclick="submitDraft()">提交文章 →</button></footer></div>${bankHTML()}</div>`);$('textarea').value=d.a;checked=false;updateEssay();prepareWordBank()}
 function sync(){$('#mirror').scrollTop=$('textarea').scrollTop}
 function updateEssay(){if(checked&&hits.some(x=>x.id===6)&&d.seen.includes(6))d.spellFixed=true;d.a=$('textarea').value;save();$('#tip').hidden=true;$('#count').textContent=(d.a.match(/[A-Za-z]+(?:['-][A-Za-z]+)*/g)||[]).length+' words · '+(saved?'本浏览器自动保存':'仅本次有效');if(checked)check(false);else $('#mirror').textContent=d.a+'\n';sync()}
 function locate(j){let x=hits[j],t=$('textarea');t.focus();t.setSelectionRange(x.p,x.p+x.w.length);let m=$('mark[data-j="'+j+'"]');if(m)t.scrollTop=m.offsetTop-80}
