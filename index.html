@@ -319,7 +319,7 @@ function reviseMap(op,k,j){
    items.push(item);return items.length-1
  }))
  if(end){a.end=items.length;items.push(end)}
- a.labels=items.map(v=>v.label);a.notes=items.map(v=>v.text);a.pins=items.map(v=>v.pins)
+ a.labels=items.map(v=>v.label);a.notes=items.map(v=>v.text);a.pins=items.map(v=>v.pins);delete a.writeConfirm
  save();$('#mapBody').innerHTML=treeHTML(a,true);refreshProgress()
  if(target){
   const el=$('#idea'+items.indexOf(target))
@@ -437,7 +437,7 @@ function coachPanel(){
  return `<details class="coachPanel"><summary>需要灵感？ · Think first</summary><p>先自己想，再选择一个角度。下面不是答案。</p><p lang="en">Who is affected? What might change? Why would it matter? What might someone who disagrees say?</p><details><summary>关键词提示 · Keywords</summary><p lang="en">people · time · learning · feelings · consequences · fairness</p></details><details><summary>句式提示 · Sentence starters</summary><p lang="en">One reason is… / For example… / This matters because…</p></details></details><details class="coachPanel"><summary>写作前自查 · Review your plan</summary><p id="coachFeedback"></p><p>自己检查：理由是否来自不同角度？例子是否具体？推理是否解释了例子与观点的关系？</p><small>本地检查只识别空项和完全重复的理由，不判断内容质量。</small></details>`
 }
 function noteIdea(i,v){
- let a=getPlan();a.notes[i]=v
+ let a=getPlan();a.notes[i]=v;delete a.writeConfirm
  const col=a.branches.find(b=>b[0]===i)
  if(col&&branchType())for(let j of col.slice(1))$('#guide'+j).textContent=promptFor(a,j)
  save();refreshProgress()
@@ -922,9 +922,8 @@ function activeWritingSection(value,caret,sections){
 // Local structural signals, not a semantic grading model. Separate sentences prevent one cue
 // from satisfying every part of an argument. Students can confirm implied or paraphrased ideas.
 function structureSignals(text,kind,notes=[]){
- const completed=paragraphWritten(text);
- if(!completed)return kind==='body'?[false,false,false]:[false];
  const sentences=(text.match(/[^.!?]+[.!?]+["'”’)]*/g)||[]).map(v=>v.trim()).filter(paragraphWritten);
+ if(!sentences.length)return kind==='body'?[false,false,false]:[false];
  const opinion=/\b(should|shouldn't|must|must not|ought to|believe|think|agree|disagree|prefer|in my view|in my opinion|better|support|oppose)\b/i;
  const example=/\b(for example|for instance|such as|to illustrate|imagine|last (week|year|month|summer)|one (day|time)|when i|when we|when students|a student who|a student might)\b/i;
  const reasoning=/\b(this (means|shows|matters|helps|allows|leads|would|could|can)|as a result|therefore|consequently|because of this|which (means|helps|allows|leads)|that is why|so that|in turn|for this reason)\b/i;
@@ -937,11 +936,24 @@ function structureSignals(text,kind,notes=[]){
  }
  if(kind==='intro')return [sentences.some(x=>opinion.test(x)||matchesNote(x,notes[0]))];
  if(kind==='end')return [sentences.some(x=>conclusion.test(x)||opinion.test(x)||matchesNote(x,notes[0]))];
- if(kind!=='body')return [true];
+ if(kind!=='body')return [paragraphWritten(text)];
  const first=sentences.findIndex(x=>!example.test(x)&&!reasoning.test(x)&&(reason.test(x)||matchesNote(x,notes[0])));
  const ex=sentences.findIndex((x,i)=>i>first&&i!==first&&(example.test(x)||matchesNote(x,notes[1])));
  const why=sentences.findIndex((x,i)=>first>=0&&i>Math.max(first,ex)&&reasoning.test(x));
  return [first>=0,ex>=0,why>=0]
+}
+function mappedParagraphs(value,groups,opinionMode){
+ const paragraphs=essayParagraphs(value),mapped=Array(groups.length).fill(null);
+ paragraphs.slice(0,groups.length).forEach((p,i)=>mapped[i]=p);
+ if(opinionMode&&paragraphs.length>1&&groups.length>=3){
+  const last=paragraphs[paragraphs.length-1];
+  if(/^\s*(in conclusion|to conclude|to sum up|in summary|overall|all in all|for these reasons|in short|to summarize|ultimately)\b/i.test(last.text)){
+   const original=mapped.indexOf(last);
+   if(original>=0&&original!==groups.length-1)mapped[original]=null;
+   mapped[groups.length-1]=last;
+  }
+ }
+ return mapped
 }
 function groupKind(a,g){
  if(!coachPlan())return 'generic';
@@ -963,7 +975,7 @@ function groupStates(a,g,paragraph,index){
  return {signature,states:components.map((c,j)=>({...c,status:!text?'empty':confirmation?.signature===signature&&confirmation.values?.[j]?'confirmed':signals[j]?'detected':'missing'}))};
 }
 function confirmWritingComponent(index,j,checked){
- const a=getPlan(),g=writingSections(a)[index],p=essayParagraphs($('textarea').value)[index];
+ const a=getPlan(),groups=writingSections(a),g=groups[index],p=mappedParagraphs($('textarea').value,groups,coachPlan())[index];
  if(!g||!p||!paragraphWritten(p.text))return;
  const state=groupStates(a,g,p,index);
  a.writeConfirm??={};let saved=a.writeConfirm[index];
@@ -971,7 +983,7 @@ function confirmWritingComponent(index,j,checked){
  saved.values[j]=checked;save();refreshWritingOutline()
 }
 function jumpWritingStep(index){
- const t=$('textarea'),groups=writingSections(getPlan()),p=essayParagraphs(t.value),target=p[index];
+ const t=$('textarea'),groups=writingSections(getPlan()),p=essayParagraphs(t.value),target=mappedParagraphs(t.value,groups,coachPlan())[index];
  if(target){t.focus();t.setSelectionRange(target.start,target.start);const mirror=$('#mirror');if(mirror){const ratio=t.value.length?target.start/t.value.length:0;t.scrollTop=Math.max(0,ratio*(t.scrollHeight-t.clientHeight));sync()}refreshWritingOutline();return}
  if(index===p.length&&index<groups.length&&p.length&&paragraphWritten(p[p.length-1].text)&&!/\n\s*$/.test(t.value)){t.value+='\n\n';t.setSelectionRange(t.value.length,t.value.length);updateEssay()}
  t.focus();t.setSelectionRange(t.value.length,t.value.length);refreshWritingOutline()
@@ -989,8 +1001,9 @@ function writingRail(a){
 let activeGuide=-1,activeGuideKey='';
 function refreshWritingOutline(){
  const t=$('textarea');if(!t||!$('#writeProgress'))return;
- const a=getPlan(),groups=writingSections(a),paragraphs=essayParagraphs(t.value);
- const active=activeWritingSection(t.value,t.selectionStart,groups);
+ const a=getPlan(),groups=writingSections(a),paragraphs=mappedParagraphs(t.value,groups,coachPlan());
+ const mappedActive=paragraphs.findIndex(p=>p&&t.selectionStart>=p.start&&t.selectionStart<=p.end);
+ const active=mappedActive>=0?mappedActive:activeWritingSection(t.value,t.selectionStart,groups);
  let done=0,current;
  groups.forEach((g,i)=>{
   const result=groupStates(a,g,paragraphs[i],i);
